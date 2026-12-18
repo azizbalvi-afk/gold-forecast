@@ -1,6 +1,6 @@
 /* Keeps the app opening fast and offline. Always tries the network first,
    so the price and analysis are never stale while online. */
-const CACHE = 'gold-v1';
+const CACHE = 'gold-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -21,6 +21,8 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(e.request).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
+      // A data file that was removed (e.g. data.enc.json after the lock is turned off) must not come back offline.
+      else if (res.status === 404 && typeof key === 'string') caches.open(CACHE).then(c => c.delete(key));
       return res;
     }).catch(() => caches.match(key, { ignoreSearch: true })
       .then(r => r || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
