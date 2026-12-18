@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توقع أسعار الذهب</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#a87b00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Archivo:wdth,wght@112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e5e5e5,#2a2a2a);--gold:light-dark(#a87b00,#e0b43a);--buy:light-dark(#0a7d3b,#3ccf7a);--sell:#e4002b;--wait:light-dark(#555,#aaa);--card:light-dark(#f6f6f4,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{border-top:6px solid var(--gold);padding:14px 0 6px}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:700}
+.upd{color:var(--mut);font-size:14px}
+.num{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.hero{padding:22px 0 30px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sig{font-size:clamp(64px,16vw,140px);line-height:1;font-weight:700;margin:0}
+.sig.buy{color:var(--buy)}.sig.sell{color:var(--sell)}.sig.wait{color:var(--wait)}
+.headline{font-size:clamp(20px,3vw,26px);line-height:1.35;margin:12px 0 8px;font-weight:500}
+.meta{color:var(--mut);font-size:15px}
+.price{font-size:clamp(44px,9vw,76px);line-height:1}
+.chg{font-size:18px;margin-top:4px}
+.gauge{margin-top:22px}
+.bar{position:relative;height:14px;border-radius:7px;background:linear-gradient(to left,var(--buy),light-dark(#ddd,#333) 50%,var(--sell))}
+.mark{position:absolute;top:-7px;width:4px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(50%)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.f b{font-weight:700}.f p{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}
+.dots{display:flex;gap:3px;direction:ltr}
+.dots i{width:16px;height:10px;border-radius:2px;background:var(--line)}
+.ev{background:var(--card);padding:16px;border-radius:10px}
+.ev .d{color:var(--gold);font-weight:700}
+.ev h3{margin:4px 0 8px;font-size:19px}
+.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0 0 8px;font-size:15px}
+.ev dt{color:var(--mut)}.ev dd{margin:0}
+.ev .if{font-size:14px;margin:4px 0}
+.odds .r{display:grid;grid-template-columns:8em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.odds .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
+.odds .t span{display:block;height:100%;background:var(--gold)}
+.lv{display:flex;flex-wrap:wrap;gap:10px}
+.lv span{padding:6px 12px;border-radius:6px;background:var(--card);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:500}
+.tag{font-weight:700}.tag.buy{color:var(--buy)}.tag.sell{color:var(--sell)}.tag.wait{color:var(--wait)}
+.src li{margin:6px 0}.src a{color:var(--ink)}
+.src button{margin-inline-start:8px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+input{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 200px;min-height:44px}
+button{font:inherit;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer}
+button.x{background:transparent;color:var(--sell);min-height:32px;padding:0 6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.warn{background:var(--card);border-inline-start:4px solid var(--sell);padding:14px 16px;font-size:15px}
+.empty{color:var(--mut)}
+footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap"><h1>توقع أسعار الذهب · XAU/USD</h1><span class="upd" id="upd">عم يحمّل آخر تحليل…</span></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="sig wait" id="sig">…</p>
+    <p class="headline" id="headline"></p>
+    <p class="meta" id="meta"></p>
+  </div>
+  <div>
+    <div class="meta">سعر الأونصة</div>
+    <div class="price num" id="price">—</div>
+    <div class="chg num" id="chg"></div>
+    <div class="gauge">
+      <div class="bar"><div class="mark" id="mark" style="right:50%"></div></div>
+      <div class="ends"><span>شراء قوي +100</span><span>انتظار 0</span><span>−100 بيع قوي</span></div>
+      <div class="meta" style="margin-top:6px">قوة الإشارة: <b class="num" id="score">0</b> · الثقة: <b id="conf">—</b></div>
+    </div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>ليش هالإشارة؟</h2>
+  <div id="factors" class="grid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>مستويات مهمة</h2>
+  <div class="lv" id="levels"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>الأخبار الجاية والمتوقع منها</h2>
+  <div id="events" class="grid"></div>
+</div></section>
+
+<section><div class="wrap grid">
+  <div class="odds">
+    <h2 id="fedT">قرار الفيدرالي الجاي</h2>
+    <div id="fed"></div>
+    <p class="meta" id="fedSrc"></p>
+  </div>
+  <div>
+    <h2>توقعات البنوك الكبرى</h2>
+    <table class="stack"><thead><tr><th>البنك</th><th>الهدف</th><th>المدة</th></tr></thead><tbody id="banks"></tbody></table>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>سجل الإشارات</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>الإشارة</th><th>القوة</th><th>السعر</th></tr></thead><tbody id="hist"></tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>المواقع اللي بيدرسها المساعد</h2>
+  <p class="meta">المساعد بيقرا هالمواقع كل ساعة. لتضيف موقع أو تشيله، اطلبه من Claude بالمحادثة.</p>
+  <ul class="src" id="srcs"></ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="warn">هاي الإشارة تجميع لتوقعات وتحليلات منشورة، وهي مش مضمونة ومش نصيحة مالية. الأسواق ممكن تتحرك عكس كل التوقعات، خصوصاً وقت الأخبار. استخدم دايماً وقف خسارة، وما تخاطر بمصاري محتاجها.</div>
+  <h3 style="margin-top:20px">مصادر آخر تحليل</h3>
+  <ul class="src" id="used"></ul>
+</div></section>
+
+<footer><div class="wrap">الصفحة بتجيب آخر تحليل كل 5 دقائق. التحليل نفسه بيتحدّث كل ساعة أيام التداول (الاثنين لـ الجمعة، بتوقيت تركيا).</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\//.test(String(u||''));
+const LBL={buy:'شراء',sell:'بيع',wait:'انتظار'};
+const CONF={low:'منخفضة',medium:'متوسطة',high:'عالية'};
+const fmtT=t=>{try{return new Date(t).toLocaleString('ar',{timeZone:'Europe/Istanbul',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return t}};
+const money=n=>n==null||n===''?'—':'$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+
+function dots(s){s=Math.max(-2,Math.min(2,Number(s)||0));let h='';for(let i=-2;i<=2;i++){if(i===0)continue;const on=(s>0&&i>0&&i<=s)||(s<0&&i<0&&i>=s);h+=`<i style="${on?'background:'+(s>0?'var(--buy)':'var(--sell)'):''}"></i>`}return h}
+
+function render(d){
+  if(!d){$('upd').textContent='لسا ما في تحليل محفوظ';return}
+  const s=['buy','sell','wait'].includes(d.signal)?d.signal:'wait';
+  $('sig').className='sig '+s;$('sig').textContent=LBL[s];
+  $('headline').textContent=d.headline||'';
+  $('meta').textContent=d.summary||'';
+  $('upd').textContent='آخر تحديث: '+fmtT(d.updatedAt);
+  $('price').textContent=money(d.price);
+  const c=Number(d.change24h);$('chg').textContent=isFinite(c)?(c>=0?'+':'')+c.toFixed(2)+'% خلال 24 ساعة':'';
+  $('chg').style.color=c>=0?'var(--buy)':'var(--sell)';
+  const sc=Math.max(-100,Math.min(100,Number(d.score)||0));
+  $('score').textContent=(sc>0?'+':'')+sc;
+  $('mark').style.right=(50-sc/2)+'%';
+  $('conf').textContent=CONF[d.confidence]||d.confidence||'—';
+  $('factors').innerHTML=(d.factors||[]).map(f=>`<div class="f"><b>${esc(f.name)}</b><span class="dots">${dots(f.score)}</span><p>${esc(f.note)}</p></div>`).join('')||'<p class="empty">—</p>';
+  const L=d.levels||{};
+  $('levels').innerHTML=[...(L.resistance||[]).map(v=>`<span>مقاومة <b class="num">${esc(money(v))}</b></span>`),...(L.support||[]).map(v=>`<span>دعم <b class="num">${esc(money(v))}</b></span>`),L.note?`<span>${esc(L.note)}</span>`:''].join('');
+  $('events').innerHTML=(d.events||[]).map(e=>`<div class="ev"><div class="d">${esc(e.date)}</div><h3>${esc(e.name)}</h3><dl><dt>المتوقع</dt><dd>${esc(e.forecast||'لسا ما انتشر')}</dd><dt>السابق</dt><dd>${esc(e.previous||'—')}</dd>${e.nowcast?`<dt>تقدير مبكر</dt><dd>${esc(e.nowcast)}</dd>`:''}</dl>${e.ifAbove?`<p class="if">إذا طلع أعلى: ${esc(e.ifAbove)}</p>`:''}${e.ifBelow?`<p class="if">إذا طلع أقل: ${esc(e.ifBelow)}</p>`:''}</div>`).join('')||'<p class="empty">ما في أخبار مهمة قريبة</p>';
+  const F=d.fed||{};$('fedT').textContent='قرار الفيدرالي · '+(F.date||'');
+  $('fed').innerHTML=(F.odds||[]).map(o=>{const p=Math.max(0,Math.min(100,Number(o.p)||0));return `<div class="r"><span>${esc(o.label)}</span><div class="t"><span style="width:${p}%"></span></div><b class="num">${p}%</b></div>`}).join('');
+  $('fedSrc').textContent=F.note||'';
+  $('banks').innerHTML=(d.banks||[]).map(b=>`<tr><td>${esc(b.name)}</td><td class="num">${esc(money(b.target))}</td><td>${esc(b.horizon)}</td></tr>`).join('');
+  $('used').innerHTML=(d.sources||[]).map(x=>`<li>${okUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</li>`).join('');
+}
+function renderHist(h){
+  const rows=(h&&h.items||[]).slice().reverse();
+  $('hist').innerHTML=rows.map(r=>{const s=['buy','sell','wait'].includes(r.signal)?r.signal:'wait';return `<tr><td>${esc(fmtT(r.t))}</td><td class="tag ${s}">${LBL[s]}</td><td class="num">${esc(r.score)}</td><td class="num">${esc(money(r.price))}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">لسا ما في سجل</td></tr>';
+}
+function renderSrc(list){
+  $('srcs').innerHTML=list.map(x=>`<li>${okUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</li>`).join('')||'<li class="empty">ما في مواقع</li>';
+}
+async function load(){
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const d=await r.json();
+    render(d.latest||null);renderHist(d.history||null);renderSrc((d.sources&&d.sources.list)||[]);
+  }catch(e){$('upd').textContent='ما قدرت حمّل آخر تحليل. جرّب بعد شوي.'}
+}
+load();setInterval(load,5*60*1000);
+}
+</script>
+</body>
+</html>
