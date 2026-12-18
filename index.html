@@ -43,6 +43,16 @@ html{scroll-padding-top:60px}
 .lp.up{color:var(--buy)}.lp.dn{color:var(--sell)}
 .lchg{font-size:18px;text-align:end}
 .lsrc{grid-column:1/-1;color:var(--mut);font-size:13px}
+.lp{font-size:clamp(30px,7vw,48px)!important}
+.brk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.brk label{font-weight:700}
+.brk select,.brk input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.brk input{flex:1 1 220px}
+.tvq{grid-column:1/-1;min-height:110px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--card);border-radius:10px;padding:12px 14px}
+.kpis b{display:block;font-size:26px}
+.kpis small{color:var(--mut);font-size:13px}
 
 .hero{padding:22px 0 30px;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
@@ -167,8 +177,14 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 <button class="alert wait" id="alert" type="button" aria-live="assertive">…</button>
 
 <div class="live"><div class="wrap">
+  <div class="brk">
+    <label for="brk">سعر وسيطك بـ MetaTrader</label>
+    <select id="brk"></select>
+    <input id="brkC" dir="ltr" placeholder="أو اكتب الرمز، متل OANDA:XAUUSD" aria-label="رمز الوسيط">
+  </div>
+  <div class="tvq" id="tvq"><p class="empty">عم يحمّل سعر الوسيط…</p></div>
   <div>
-    <div class="lbl"><span class="dot" id="ldot"></span><span id="llbl">سعر الذهب الحالي</span></div>
+    <div class="lbl"><span class="dot" id="ldot"></span><span id="llbl">سعر مرجعي لحظي (PAXG)</span></div>
     <div class="lp num" id="lp">—</div>
   </div>
   <div class="lchg num" id="lchg"></div>
@@ -176,7 +192,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </div></div>
 
 <nav class="scroll" aria-label="أقسام الصفحة">
-  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#hist-sec">السجل</a>
+  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#pre">الذهب قبل الأخبار</a><a href="#hist-sec">السجل</a>
 </nav>
 
 <div class="hero"><div class="wrap">
@@ -292,6 +308,32 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
     <h2>توقعات البنوك الكبرى</h2>
     <table class="stack"><thead><tr><th>البنك</th><th>الهدف</th><th>المدة</th><th>عن السعر الحالي</th></tr></thead><tbody id="banks"></tbody></table>
   </div>
+</div></section>
+
+<section id="tech"><div class="wrap">
+  <h2>التحليل الفني التلقائي</h2>
+  <p class="lead">مؤشرات محسوبة من السعر نفسه، مش من مقالات. بتتحدّث لحالها كل دقيقة.</p>
+  <div class="tabs" role="group" aria-label="الإطار الزمني"><button type="button" id="tf1h" aria-pressed="true">ساعة</button><button type="button" id="tf1d" aria-pressed="false">يوم</button></div>
+  <p class="verdict" id="tVerd"></p>
+  <div class="kpis" id="tK"></div>
+  <p class="meta" id="tSrc"></p>
+</div></section>
+
+<section id="acc"><div class="wrap">
+  <h2>قديش الإشارات كانت صح؟</h2>
+  <p class="lead">بعد كل تحديث، الموقع بيشوف شو صار بالسعر بعد 4 ساعات و24 ساعة، وبيحسب إذا ميل الإشارة كان بالاتجاه الصح.</p>
+  <div class="kpis" id="aK"></div>
+  <p class="meta" id="aNote"></p>
+</div></section>
+
+<section id="pre"><div class="wrap">
+  <h2>الذهب قبل الأخبار</h2>
+  <p class="lead">هون بنختبر فكرة إنه الأسعار بتسبق الأخبار: قديش تحرّك الذهب بالـ 48 ساعة قبل كل خبر، وهل كمّل بنفس الاتجاه بعده.</p>
+  <h3>الخبر الجاي: شو عم يعمل السعر من هلأ؟</h3>
+  <div class="kpis" id="pNow"></div>
+  <h3>الأخبار اللي صارت</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>الخبر</th><th>النتيجة</th><th>قبل الخبر (48 ساعة)</th><th>بعد الخبر (4 ساعات)</th><th>سبق الخبر؟</th></tr></thead><tbody id="pPast"></tbody></table></div>
+  <p class="meta" id="pNote"></p>
 </div></section>
 
 <section id="hist-sec"><div class="wrap">
@@ -462,10 +504,10 @@ async function gemini(){
 
 /* ---------- TradingView ---------- */
 function loadTV(){
-  const box=$('tv');if(box.dataset.done)return;box.dataset.done=1;
+  const box=$('tv');if(box.dataset.done===SYM())return;box.dataset.done=SYM();
   box.innerHTML='<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>';
   const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;
-  s.textContent=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:'60',timezone:'Europe/Istanbul',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'ar_AE',allow_symbol_change:false,hide_side_toolbar:true,support_host:'https://www.tradingview.com'});
+  s.textContent=JSON.stringify({autosize:true,symbol:SYM(),interval:'60',timezone:'Europe/Istanbul',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'ar_AE',allow_symbol_change:false,hide_side_toolbar:true,support_host:'https://www.tradingview.com'});
   s.onerror=()=>{box.innerHTML='<p class="empty" style="padding:16px">ما قدر يحمّل الشارت المباشر.</p>'};
   box.firstChild.appendChild(s);
 }
@@ -568,11 +610,92 @@ function checkChange(d){
 }
 function srcs(list){$('srcs').innerHTML=list.map(x=>`<li>${okUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</li>`).join('')||'<li class="empty">ما في مواقع</li>'}
 
+/* ---------- broker price ---------- */
+const BROKERS=[['OANDA:XAUUSD','OANDA'],['ICMARKETS:XAUUSD','IC Markets'],['PEPPERSTONE:XAUUSD','Pepperstone'],['FOREXCOM:XAUUSD','FOREX.com'],['FXCM:XAUUSD','FXCM'],['FPMARKETS:XAUUSD','FP Markets'],['CAPITALCOM:GOLD','Capital.com'],['VANTAGE:XAUUSD','Vantage'],['EIGHTCAP:XAUUSD','Eightcap'],['TICKMILL:XAUUSD','Tickmill'],['TVC:GOLD','سعر عام (TVC)']];
+const SYM=()=>{const c=(store.get('gold.sym')||'').trim();return /^[A-Z0-9_.]+:[A-Z0-9_.!]+$/i.test(c)?c.toUpperCase():'OANDA:XAUUSD'};
+$('brk').innerHTML=BROKERS.map(([v,n])=>`<option value="${v}">${esc(n)}</option>`).join('')+'<option value="">وسيط تاني (اكتب الرمز)</option>';
+function syncBrk(){const s=SYM(),hit=BROKERS.some(b=>b[0]===s);$('brk').value=hit?s:'';$('brkC').value=hit?'':s;$('brkC').hidden=hit}
+function loadQuote(){
+  const box=$('tvq');box.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
+  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';s.async=true;
+  s.textContent=JSON.stringify({symbol:SYM(),width:'100%',isTransparent:true,colorTheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',locale:'ar_AE'});
+  s.onerror=()=>{box.innerHTML='<p class="empty">ما قدر يحمّل سعر الوسيط.</p>'};
+  box.firstChild.appendChild(s);
+}
+function setSym(v){store.set('gold.sym',v);syncBrk();loadQuote();const box=$('tv');if(box.dataset.done){box.dataset.done='';loadTV()}}
+$('brk').addEventListener('change',e=>{if(e.target.value)setSym(e.target.value);else{$('brkC').hidden=false;$('brkC').focus()}});
+$('brkC').addEventListener('change',e=>{const v=e.target.value.trim();if(/^[A-Z0-9_.]+:[A-Z0-9_.!]+$/i.test(v))setSym(v)});
+syncBrk();loadQuote();
+
+/* ---------- technicals ---------- */
+let TF='1h',techD=null;
+const sma=(a,n)=>a.length>=n?a.slice(-n).reduce((x,y)=>x+y,0)/n:null;
+function rsi(c,n=14){if(c.length<=n)return null;let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=n;l/=n;for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100}
+function atr(k,n=14){if(k.length<=n)return null;const tr=k.slice(1).map((x,i)=>Math.max(x.h-x.l,Math.abs(x.h-k[i].c),Math.abs(x.l-k[i].c)));return sma(tr,n)}
+function showTech(t,src){
+  if(!t){$('tVerd').textContent='ما في بيانات فنية هلأ.';$('tK').innerHTML='';return}
+  const p=t.price,up=[p>t.s20,p>t.s50,t.s20>t.s50,t.rsi>50].filter(Boolean).length;
+  const v=up>=3?['الاتجاه الفني صاعد','var(--buy)']:up<=1?['الاتجاه الفني هابط','var(--sell)']:['الاتجاه الفني محايد','var(--mut)'];
+  $('tVerd').textContent=v[0]+(t.rsi>=70?' · RSI عالي: ممكن تصحيح لتحت':t.rsi<=30?' · RSI منخفض: ممكن ارتداد لفوق':'');$('tVerd').style.color=v[1];
+  const k=(n,val,note,c)=>`<div><small>${n}</small><b class="num" style="color:${c||'inherit'}">${val}</b><small>${note}</small></div>`;
+  const f=x=>x==null?'—':money(x);
+  $('tK').innerHTML=[k('RSI 14',t.rsi==null?'—':t.rsi.toFixed(1),t.rsi>=70?'تشبّع شراء':t.rsi<=30?'تشبّع بيع':'طبيعي',t.rsi>=70?'var(--sell)':t.rsi<=30?'var(--buy)':''),
+   k('متوسط 20',f(t.s20),p>t.s20?'السعر فوقه (إيجابي)':'السعر تحته (سلبي)',p>t.s20?'var(--buy)':'var(--sell)'),
+   k('متوسط 50',f(t.s50),p>t.s50?'السعر فوقه (إيجابي)':'السعر تحته (سلبي)',p>t.s50?'var(--buy)':'var(--sell)'),
+   t.s200!=null?k('متوسط 200',f(t.s200),p>t.s200?'فوقه: الاتجاه البعيد صاعد':'تحته: الاتجاه البعيد هابط',p>t.s200?'var(--buy)':'var(--sell)'):'',
+   t.atr!=null?k('متوسط الحركة (ATR)',f(t.atr),'حط وقف الخسارة أبعد من هالمسافة'):'',
+   t.hi!=null?k('أعلى 20 شمعة',f(t.hi),'سقف النطاق الحالي'):'',t.lo!=null?k('أدنى 20 شمعة',f(t.lo),'أرضية النطاق الحالي'):''].join('');
+  $('tSrc').textContent=src;
+}
+async function liveTech(){
+  try{
+    const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${TF}&limit=250`);if(!r.ok)throw 0;
+    const k=(await r.json()).map(x=>({h:+x[2],l:+x[3],c:+x[4]})),c=k.map(x=>x.c),last=k.slice(-20);
+    showTech({price:c[c.length-1],rsi:rsi(c),s20:sma(c,20),s50:sma(c,50),s200:sma(c,200),atr:atr(k),hi:Math.max(...last.map(x=>x.h)),lo:Math.min(...last.map(x=>x.l))},`محسوب مباشرة من شموع ${TF==='1h'?'الساعة':'اليوم'} لـ PAXG (Binance). آخر حساب: ${new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})}`);
+  }catch(e){
+    const t=D&&D.tech;if(t)showTech({price:N(D.price),rsi:N(t.rsi),s20:N(t.sma20),s50:N(t.sma50),s200:N(t.sma200),atr:N(t.atr),hi:N(t.hi20),lo:N(t.lo20)},'من آخر تحليل (شموع يومية). ما قدر يتصل بالحساب المباشر.');else showTech(null);
+  }
+}
+function setTF(t){TF=t;$('tf1h').setAttribute('aria-pressed',t==='1h');$('tf1d').setAttribute('aria-pressed',t==='1d');liveTech()}
+$('tf1h').addEventListener('click',()=>setTF('1h'));$('tf1d').addEventListener('click',()=>setTF('1d'));
+setInterval(liveTech,60000);
+
+/* ---------- accuracy ---------- */
+function priceAt(items,t){let best=null,bd=Infinity;for(const x of items){const d=Math.abs(Date.parse(x.t)-t);if(d<bd){bd=d;best=x}}return bd<=90*60*1000?best:null}
+function accuracy(){
+  const it=((H&&H.items)||[]).filter(x=>N(x.price)!=null&&Date.parse(x.t));
+  const res=h=>{let lean=0,leanOk=0,strict=0,strictOk=0;for(const x of it){const t=Date.parse(x.t)+h*36e5;if(t>Date.now())continue;const y=priceAt(it,t);if(!y)continue;const mv=y.price-x.price;const sc=N(x.score)||0;
+    if(Math.abs(sc)>=15){lean++;if(Math.sign(mv)===Math.sign(sc))leanOk++}
+    if(x.signal==='buy'||x.signal==='sell'){strict++;if((x.signal==='buy')===(mv>0))strictOk++}}return{lean,leanOk,strict,strictOk}};
+  const a4=res(4),a24=res(24),pc=(o,n)=>n?Math.round(o/n*100)+'%':'—';
+  const k=(n,v,note,good)=>`<div><small>${n}</small><b class="num" style="color:${good==null?'inherit':good?'var(--buy)':'var(--sell)'}">${v}</b><small>${note}</small></div>`;
+  $('aK').innerHTML=[k('ميل الإشارة بعد 4 ساعات',pc(a4.leanOk,a4.lean),`صح ${a4.leanOk} من ${a4.lean}`,a4.lean?a4.leanOk/a4.lean>=.55:null),
+    k('ميل الإشارة بعد 24 ساعة',pc(a24.leanOk,a24.lean),`صح ${a24.leanOk} من ${a24.lean}`,a24.lean?a24.leanOk/a24.lean>=.55:null),
+    k('إشارات شراء/بيع بعد 24 ساعة',pc(a24.strictOk,a24.strict),a24.strict?`صح ${a24.strictOk} من ${a24.strict}`:'لسا ما طلعت إشارة شراء أو بيع',a24.strict?a24.strictOk/a24.strict>=.55:null)].join('');
+  $('aNote').textContent='"ميل الإشارة" يعني لما القوة فوق +15 أو تحت −15 حتى لو الإشارة "انتظار". النتيجة ما بتصير موثوقة قبل عشرات الإشارات، يعني بعد كم أسبوع. أي نسبة تحت 55% يعني الإشارة مش أحسن من الحظ.';
+}
+
+/* ---------- pre-news drift ---------- */
+function preNews(){
+  const it=((H&&H.items)||[]).filter(x=>N(x.price)!=null),pct=(a,b)=>a&&b?((b.price-a.price)/a.price*100):null,f=v=>v==null?'—':(v>=0?'+':'')+v.toFixed(2)+'%',col=v=>v==null?'inherit':v>=0?'var(--buy)':'var(--sell)';
+  const ev=nextEv;
+  if(ev){const now=it[it.length-1],t=Date.parse(ev.at),from=priceAt(it,Math.max(Date.now()-48*36e5,Date.parse(it[0]?.t||0))),mv=pct(from,now),hrs=Math.round((t-Date.now())/36e5);
+    const e=ev.edge,exp=e&&e.gold?(e.gold==='up'?1:e.gold==='down'?-1:0):0,agree=mv==null||!exp?'':Math.sign(mv)===exp?'السعر عم يتحرك بنفس اتجاه توقع المساعد: السوق يمكن بلّش يسعّر المفاجأة.':'السعر عم يتحرك عكس توقع المساعد: يا التوقع غلط، يا السوق لسا ما سعّر المفاجأة.';
+    $('pNow').innerHTML=`<div><small>${esc(ev.name)}</small><b class="num">${hrs>48?Math.round(hrs/24)+' يوم':hrs+' ساعة'}</b><small>لنزول الخبر</small></div><div><small>حركة الذهب آخر 48 ساعة</small><b class="num" style="color:${col(mv)}">${f(mv)}</b><small>${esc(agree)}</small></div>`;}
+  else $('pNow').innerHTML='<div class="empty">ما في خبر قريب محدد الوقت.</div>';
+  const past=(D&&D.past)||[];
+  $('pPast').innerHTML=past.map(p=>{const t=Date.parse(p.at),b=pct(priceAt(it,t-48*36e5),priceAt(it,t-36e5)),a=pct(priceAt(it,t),priceAt(it,t+4*36e5)),led=b==null||a==null?'لسا ما في بيانات كفاية':Math.sign(b)===Math.sign(a)?'إيه: السعر تحرك بنفس الاتجاه قبل الخبر':'لأ';
+    const SUR={above:'أعلى من المتوقع',below:'أقل من المتوقع',inline:'متل المتوقع'};
+    return `<tr><td>${esc(p.name)}<br><span class="meta">${esc(fmtT(p.at))}</span></td><td>${esc(p.actual||'—')} (المتوقع ${esc(p.forecast||'—')})<br><b>${esc(SUR[p.surprise]||'')}</b></td><td class="num" style="color:${col(b)}">${f(b)}</td><td class="num" style="color:${col(a)}">${f(a)}</td><td>${led}</td></tr>`}).join('');
+  $('pPast').closest('.scroll').hidden=!past.length;
+  $('pNote').textContent=(past.length?'':'لسا ما صار أي خبر من وقت ما بلّش المساعد. أول خبر رح يكون PCE يوم 23 ديسمبر. ')+'الأرقام محسوبة من سجل أسعار المساعد كل ساعة. مع الوقت، هالجدول رح يبين إذا فعلاً الذهب بيسبق الأخبار، وبأي أخبار أكتر.';
+}
+
 async function load(){
   try{
     const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const j=await r.json();D=j.latest||null;
-    render(D);renderHist(j.history||null);srcs((j.sources&&j.sources.list)||[]);checkChange(D);
+    render(D);renderHist(j.history||null);srcs((j.sources&&j.sources.list)||[]);checkChange(D);accuracy();preNews();liveTech();
     if(live==null&&D&&$('lp').textContent==='—')$('lp').textContent=money(D.price);
   }catch(e){$('upd').textContent='ما قدرت حمّل آخر تحليل. جرّب بعد شوي.'}
 }
