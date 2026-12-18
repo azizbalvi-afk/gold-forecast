@@ -83,6 +83,12 @@ button[aria-pressed=true]{background:var(--gold);color:#111}
 section{padding:32px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px}
 .lead{color:var(--mut);margin:0 0 18px;max-width:60ch}
+.drv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.drv>div{background:var(--card);border-radius:12px;padding:10px 12px}
+.drv h3{margin:0 0 2px;font-size:16px}.drv .rel{font-size:13px;color:var(--mut);margin:0 0 6px}
+.drv .w{min-height:170px}
+.cal{min-height:520px;background:var(--card);border-radius:12px;overflow:hidden}
+.bt-bar{height:10px;border-radius:5px;background:var(--line,#8883);overflow:hidden;margin-top:6px}.bt-bar i{display:block;height:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 
 /* balance of forces */
@@ -190,7 +196,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </div></div>
 
 <nav class="scroll" aria-label="أقسام الصفحة">
-  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#pre">الذهب قبل الأخبار</a><a href="#hist-sec">السجل</a>
+  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#drivers">المحركات</a><a href="#cal">التقويم</a><a href="#pre">الذهب قبل الأخبار</a><a href="#bt">اختبار سنة</a><a href="#hist-sec">السجل</a>
 </nav>
 
 <div class="hero"><div class="wrap">
@@ -324,6 +330,19 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <p class="meta" id="aNote"></p>
 </div></section>
 
+<section id="drivers"><div class="wrap">
+  <h2>لوحة المحركات المباشرة</h2>
+  <p class="lead">هدول الأسواق اللي بتحرّك الذهب. أسعارهم مباشرة، وتحت كل واحد مكتوب شو معناه للذهب.</p>
+  <div class="drv" id="drv"></div>
+  <p class="meta">الأسعار من TradingView. إذا ما ظهرت، جرّب تحدّث الصفحة.</p>
+</div></section>
+
+<section id="cal"><div class="wrap">
+  <h2>التقويم الاقتصادي المباشر</h2>
+  <p class="lead">كل الأخبار الأمريكية المهمة الجاية، مع التوقعات والنتيجة الفعلية أول ما تطلع.</p>
+  <div class="cal" id="calW"><p class="empty">عم يحمّل التقويم...</p></div>
+</div></section>
+
 <section id="pre"><div class="wrap">
   <h2>الذهب قبل الأخبار</h2>
   <p class="lead">هون بنختبر فكرة إنه الأسعار بتسبق الأخبار: قديش تحرّك الذهب بالـ 48 ساعة قبل كل خبر، وهل كمّل بنفس الاتجاه بعده.</p>
@@ -332,6 +351,16 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <h3>الأخبار اللي صارت</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>الخبر</th><th>النتيجة</th><th>قبل الخبر (48 ساعة)</th><th>بعد الخبر (4 ساعات)</th><th>سبق الخبر؟</th></tr></thead><tbody id="pPast"></tbody></table></div>
   <p class="meta" id="pNote"></p>
+</div></section>
+
+<section id="bt"><div class="wrap">
+  <h2>اختبار الفكرة على سنة ماضية</h2>
+  <p class="lead">جرّبنا فكرة "الأسعار بتسبق الأخبار" على آخر سنة: إذا الذهب طلع أو نزل باليومين قبل الخبر، هل كمّل بنفس الاتجاه بعد الخبر؟</p>
+  <div class="kpis" id="btK"></div>
+  <p id="btVerd" style="font-weight:700"></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الخبر</th><th>يومين قبل</th><th>بعد الخبر</th><th>كمّل؟</th></tr></thead><tbody id="btT"></tbody></table></div>
+  <button class="ghost" id="btMore" type="button" hidden>عرض كل الأخبار</button>
+  <p class="meta" id="btNote"></p>
 </div></section>
 
 <section id="hist-sec"><div class="wrap">
@@ -666,6 +695,29 @@ async function load(){
       }catch(e){$('upd').textContent='ما قدرت حمّل آخر تحليل. جرّب بعد شوي.'}
 }
 load();setInterval(load,2*60*1000);
+/* ---------- drivers board ---------- */
+const DRV=[['TVC:DXY','الدولار (DXY)','الدولار يطلع ← الذهب غالباً ينزل'],['TVC:US10Y','عائد السندات 10 سنين','العائد يطلع ← الذهب غالباً ينزل'],['TVC:US02Y','عائد السندات سنتين','بيعكس توقعات الفايدة: يطلع ← ضغط على الذهب'],['OANDA:XAGUSD','الفضة','بتمشي غالباً مع الذهب: تأكيد للاتجاه'],['TVC:USOIL','النفط','النفط يطلع ← تضخم أعلى ← دعم للذهب'],['FOREXCOM:SPXUSD','الأسهم الأمريكية S&P 500','خوف بالأسهم ← طلب على الذهب كملاذ'],['TVC:VIX','مؤشر الخوف VIX','VIX يطلع ← خوف ← الذهب غالباً يستفيد'],['FX:USDJPY','الدولار/الين','الين يقوى (الرقم ينزل) ← غالباً دعم للذهب']];
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+function tvEmbed(box,file,cfg){box.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/'+file;sc.async=true;sc.textContent=JSON.stringify(cfg);sc.onerror=()=>{box.innerHTML='<p class="empty">ما قدر يحمّل.</p>'};box.firstChild.appendChild(sc)}
+function loadDrivers(){$('drv').innerHTML=DRV.map(([s,n,r],i)=>`<div><h3>${esc(n)}</h3><p class="rel">${esc(r)}</p><div class="w" id="dw${i}"></div></div>`).join('');
+  DRV.forEach(([s],i)=>tvEmbed($('dw'+i),'embed-widget-mini-symbol-overview.js',{symbol:s,width:'100%',height:170,locale:'ar_AE',dateRange:'1D',colorTheme:dark()?'dark':'light',isTransparent:true,autosize:false,chartOnly:false,noTimeScale:false}))}
+function loadCal(){tvEmbed($('calW'),'embed-widget-events.js',{colorTheme:dark()?'dark':'light',isTransparent:true,width:'100%',height:520,locale:'ar_AE',importanceFilter:'0,1',countryFilter:'us'})}
+function lazy(id,fn){const el=$(id);if(!('IntersectionObserver' in window))return fn();const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();fn()}},{rootMargin:'400px'});o.observe(el)}
+lazy('drivers',loadDrivers);lazy('cal',loadCal);
+
+/* ---------- one-year backtest ---------- */
+async function loadBT(){
+  try{const r=await fetch('backtest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const B=await r.json(),S=B.summary;
+    const k=(n,o,note)=>{const c=o.pct>=60?'var(--buy)':o.pct<=40?'var(--sell)':'var(--mut)';return `<div><small>${n}</small><b class="num" style="color:${c}">${o.pct}%</b><small>${o.same} من ${o.n} ${note||''}</small><div class="bt-bar"><i style="width:${o.pct}%;background:${c}"></i></div></div>`};
+    $('btK').innerHTML=k('كل الأخبار',S.all,'كمّلت')+k('الوظائف NFP',S.NFP,'كمّلت')+k('التضخم CPI',S.CPI,'كمّلت')+k('الفيدرالي FOMC',S.FOMC,'كمّلت')+k('لما الحركة قبل كانت كبيرة (+1.5%)',S.big,'كمّلت');
+    $('btVerd').innerHTML='الخلاصة: الفكرة <b>ما كانت قاعدة ثابتة</b> بآخر سنة. بأغلب المرات الحركة قبل الخبر <b>انعكست</b> بعده، خصوصاً مع الفيدرالي ('+S.FOMC.pct+'% بس كمّلت). يعني لما الذهب يطلع كتير قبل اجتماع الفيدرالي، انتبه من "اشتري الإشاعة وبيع الخبر". مع التضخم CPI النتيجة أحسن شوي ('+S.CPI.pct+'%).';
+    $('btT').innerHTML=B.rows.slice().reverse().map(x=>{const f=v=>`<span class="num" style="color:${v>0?'var(--buy)':v<0?'var(--sell)':'inherit'}">${v>0?'+':''}${v.toFixed(2)}%</span>`;return `<tr><td data-l="التاريخ">${esc(x.d)}</td><td data-l="الخبر">${esc(x.n)}</td><td data-l="يومين قبل">${f(x.pre)}</td><td data-l="بعد الخبر">${f(x.post)}</td><td data-l="كمّل؟">${x.same?'✅ كمّل':'↩️ انعكس'}</td></tr>`}).join('');
+    const tr=[...$('btT').children];tr.forEach((x,i)=>x.hidden=i>=6);if(tr.length>6){$('btMore').hidden=false;$('btMore').onclick=()=>{tr.forEach(x=>x.hidden=false);$('btMore').hidden=true}}
+    $('btNote').textContent='الطريقة: '+B.method+'. عينة صغيرة ('+S.all.n+' خبر)، فالنتيجة مؤشر مش ضمان. آخر تحديث '+B.updated+'.';
+  }catch(e){$('btVerd').textContent='ما قدر يحمّل نتائج الاختبار.'}
+}
+loadBT();
+
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
 </script>
