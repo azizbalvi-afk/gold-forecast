@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>توقع أسعار الذهب</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="توقع الذهب">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#a87b00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 46h48l-8-18H16z' fill='%23d4a017'/%3E%3Cpath d='M18 26h28l-6-14H24z' fill='%23f0c64a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Archivo:wdth,wght@112,800&display=swap" rel="stylesheet">
@@ -89,6 +94,14 @@ h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px}
 .drv .w{min-height:170px}
 .cal{min-height:520px;background:var(--card);border-radius:12px;overflow:hidden}
 .bt-bar{height:10px;border-radius:5px;background:var(--line,#8883);overflow:hidden;margin-top:6px}.bt-bar i{display:block;height:100%}
+.instBtn{background:var(--gold);color:#111;border-color:var(--gold)}
+.inst ol.steps{list-style:none;counter-reset:st;margin:0;padding:0}
+.inst ol.steps li{counter-increment:st;position:relative;padding:10px 44px 10px 10px;margin-bottom:8px;background:var(--card);border-radius:12px;line-height:1.55}
+.inst ol.steps li::before{content:counter(st);position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#111;font-weight:800;display:grid;place-items:center;font-family:Archivo,sans-serif}
+.inst .tr{direction:ltr;unicode-bidi:isolate;font-weight:800;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.inst .tabs{display:flex;gap:6px;margin:10px 0}.inst .tabs button{flex:1;background:var(--card);color:var(--ink)}.inst .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.inst .body{padding:14px 18px;overflow-y:auto;flex:1}
+.inst .note{color:var(--mut);font-size:14px;margin:10px 0 0}
 .off{display:none!important}
 .layBtn{min-height:40px;padding:0 14px;font-size:15px;font-weight:700;border:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}header h1{flex:1 1 auto}
@@ -206,7 +219,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<header><div class="wrap"><h1>توقع أسعار الذهب · XAU/USD</h1><span class="upd" id="upd">عم يحمّل آخر تحليل…</span><button type="button" class="ghost layBtn" id="layOpen" aria-haspopup="dialog">⚙ رتّب الصفحة</button></div></header>
+<header><div class="wrap"><h1>توقع أسعار الذهب · XAU/USD</h1><span class="upd" id="upd">عم يحمّل آخر تحليل…</span><button type="button" class="ghost layBtn" id="layOpen" aria-haspopup="dialog">⚙ رتّب الصفحة</button><button type="button" class="layBtn instBtn" id="instOpen" aria-haspopup="dialog" hidden>📲 نزّل كتطبيق</button></div></header>
 
 <button class="alert wait" id="alert" type="button" aria-live="assertive">…</button>
 
@@ -411,6 +424,53 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <div><div class="big" id="popBig"></div><p id="popTxt"></p><button type="button" id="popClose">تمام، شفته</button></div>
 </div>
 
+<dialog class="lay inst" id="inst" aria-labelledby="instT">
+  <form method="dialog">
+    <div class="lh"><h2 id="instT">حوّل الموقع لتطبيق على تلفونك</h2><p>بيصير إلو أيقونة على الشاشة الرئيسية، وبيفتح بشاشة كاملة متل أي تطبيق.</p></div>
+    <div class="body">
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tabS" aria-selected="true" data-t="s">Safari</button><button type="button" role="tab" id="tabC" aria-selected="false" data-t="c">Chrome</button><button type="button" role="tab" id="tabA" aria-selected="false" data-t="a">أندرويد</button></div>
+      <ol class="steps" data-p="s">
+        <li>افتح الموقع بـ <b>Safari</b>.</li>
+        <li>اكبس زر المشاركة (مربع وطالع منه سهم لفوق) بأسفل الشاشة.</li>
+        <li>انزل بالقائمة واختار <span class="tr">Ana Ekrana Ekle</span> (بالعربي: "إضافة إلى الشاشة الرئيسية").</li>
+        <li>اكبس <span class="tr">Ekle</span> فوق عاليمين.</li>
+        <li>افتح التطبيق من أيقونة <b>توقع الذهب</b>، واكبس <b>فعّل التنبيهات</b> ووافق.</li>
+      </ol>
+      <ol class="steps" data-p="c" hidden>
+        <li>بـ <b>Chrome</b>، اكبس زر المشاركة جنب العنوان فوق.</li>
+        <li>اختار <span class="tr">Ana Ekrana Ekle</span> (بالعربي: "إضافة إلى الشاشة الرئيسية").</li>
+        <li>اكبس <span class="tr">Ekle</span>.</li>
+        <li>افتح التطبيق من أيقونة <b>توقع الذهب</b>، واكبس <b>فعّل التنبيهات</b> ووافق.</li>
+      </ol>
+      <ol class="steps" data-p="a" hidden>
+        <li>اكبس الزر تحت <b>"نزّل هلأ"</b>، أو من قائمة Chrome (⋮) اختار <b>تثبيت التطبيق</b>.</li>
+        <li>افتح التطبيق من أيقونة <b>توقع الذهب</b>، واكبس <b>فعّل التنبيهات</b> ووافق.</li>
+      </ol>
+      <p class="note">بدو iOS 16.4 أو أحدث. التنبيهات بتوصل وقت التطبيق مفتوح أو قبل شوي مسكّر. للتنبيه الأكيد وهو مسكّر، بيضل يوصلك إشعار من Claude.</p>
+    </div>
+    <div class="lf"><button type="button" id="instNow" hidden>نزّل هلأ</button><button type="submit">تمام</button></div>
+  </form>
+</dialog>
+
+<script>
+/* ---------- install as app ---------- */
+{
+const $=i=>document.getElementById(i);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const crios=/CriOS/.test(navigator.userAgent);
+let deferred=null;
+if(!standalone)$('instOpen').hidden=false;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instNow').hidden=false});
+window.addEventListener('appinstalled',()=>{$('instOpen').hidden=true});
+function tab(t){for(const b of document.querySelectorAll('.inst [role=tab]'))b.setAttribute('aria-selected',b.dataset.t===t);for(const o of document.querySelectorAll('.inst ol.steps'))o.hidden=o.dataset.p!==t}
+document.querySelector('.inst .tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)tab(b.dataset.t)});
+$('instOpen').addEventListener('click',()=>{tab(ios?(crios?'c':'s'):(/Android/.test(navigator.userAgent)?'a':'s'));const d=$('inst');d.showModal?d.showModal():d.setAttribute('open','')});
+$('instNow').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('instNow').hidden=true});
+}
+</script>
+
 <dialog class="lay" id="lay" aria-labelledby="layT">
   <form method="dialog">
     <div class="lh"><h2 id="layT">رتّب الصفحة على ذوقك</h2><p>حرّك أي قسم لفوق أو لتحت بالأسهم، أو اسحبه من ⋮⋮. شيل علامة "ظاهر" لتخبّي القسم. الترتيب بينحفظ على جهازك.</p></div>
@@ -482,6 +542,7 @@ const N=v=>{const n=Number(v);return isFinite(n)?n:null};
 const fmtT=t=>{try{return new Date(t).toLocaleString('ar',{timeZone:'Europe/Istanbul',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return t}};
 const money=(n,d=2)=>N(n)==null?'—':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+async function notify(t,o){o=Object.assign({icon:'icons/icon-192.png',badge:'icons/icon-192.png',lang:'ar',dir:'rtl'},o||{});try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(t,o);return}}catch(e){}try{new Notification(t,o)}catch(e){}}
 const ICONS={'الفائدة':'M6 30V14M14 30V8M22 30V18M30 30V4','الدولار':'M18 4v28M24 10c-2-3-12-3-12 2s12 4 12 9-10 5-12 2','السندات':'M6 6h24v24H6zM10 12h16M10 18h16M10 24h10','صناديق':'M6 14h24v16H6zM10 14V8h16v6','الوظائف':'M12 12a5 5 0 1 0 12 0a5 5 0 1 0-12 0M6 32c2-8 22-8 24 0','البنوك':'M4 14L18 5l14 9M7 14v14M13 14v14M23 14v14M29 14v14M4 30h28','الفني':'M4 28l8-10 7 6 13-16','توقعات':'M6 30h24M10 26V16M18 26V10M26 26V6','الجيو':'M18 4a14 14 0 1 0 0 28a14 14 0 1 0 0-28M4 18h28M18 4c-6 8-6 20 0 28M18 4c6 8 6 20 0 28','default':'M18 4a14 14 0 1 0 0 28a14 14 0 1 0 0-28M18 10v10l6 4'};
 const iconFor=n=>{for(const k in ICONS)if(String(n).includes(k))return ICONS[k];return ICONS.default};
 let D=null,H=null,audio=null,soundOn=store.get('gold.sound')==='1',live=null,liveOpen=null,nextEv=null;
@@ -666,10 +727,10 @@ function notifyState(){
   $('sound').setAttribute('aria-pressed',soundOn);$('sound').textContent=soundOn?'الصوت شغال':'صوت التنبيه';
 }
 $('notif').addEventListener('click',async()=>{
-  if(!('Notification' in window)){$('nmsg').textContent='متصفحك ما بيدعم التنبيهات. على الآيفون: ضيف الموقع للشاشة الرئيسية أول وافتحه من الأيقونة.';return}
+  if(!('Notification' in window)){$('nmsg').textContent='متصفحك ما بيدعم التنبيهات. على الآيفون: نزّل الموقع كتطبيق على الشاشة الرئيسية أول، وافتحه من الأيقونة.';if(!$('instOpen').hidden)$('instOpen').click();return}
   if(store.get('gold.notif')==='1'){store.set('gold.notif','0');notifyState();return}
   const r=await Notification.requestPermission().catch(()=>'denied');
-  if(r==='granted'){store.set('gold.notif','1');$('nmsg').textContent='تمام. خلي الصفحة مفتوحة، وأول ما تتغير الإشارة بيوصلك تنبيه.';try{new Notification('توقع أسعار الذهب',{body:'التنبيهات شغالة'})}catch(e){}}
+  if(r==='granted'){store.set('gold.notif','1');$('nmsg').textContent='تمام. خلي الصفحة مفتوحة، وأول ما تتغير الإشارة بيوصلك تنبيه.';notify('توقع أسعار الذهب',{body:'التنبيهات شغالة'})}
   else $('nmsg').textContent='ما انعطت الموافقة. فيك تسمح بالتنبيهات من إعدادات المتصفح.';
   notifyState();
 });
@@ -682,7 +743,7 @@ function checkChange(d){
   if(prev&&prev!==s&&prevT!==d.updatedAt){
     popUp(s,d);
     if(store.get('gold.notif')==='1'&&'Notification' in window&&Notification.permission==='granted'){
-      try{new Notification(s==='wait'?'انتظر':`${CALL[s]}! ${CALL[s]}! ${CALL[s]}!`,{body:`${money(d.price)} · قوة ${d.score} · ${d.headline||''}`,tag:'gold',renotify:true})}catch(e){}
+      notify(s==='wait'?'انتظر':`${CALL[s]}! ${CALL[s]}! ${CALL[s]}!`,{body:`${money(d.price)} · قوة ${d.score} · ${d.headline||''}`,tag:'gold',renotify:true})
     }
   }
 }

@@ -1,0 +1,17 @@
+{
+  "name": "توقع أسعار الذهب",
+  "short_name": "توقع الذهب",
+  "description": "إشارة شراء أو بيع أو انتظار للذهب، بتتحدّث كل ساعة، مع سعر الوسيط المباشر والأخبار الجاية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c160a",
+  "theme_color": "#a87b00",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
