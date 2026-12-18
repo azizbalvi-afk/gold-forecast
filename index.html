@@ -89,6 +89,31 @@ h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px}
 .drv .w{min-height:170px}
 .cal{min-height:520px;background:var(--card);border-radius:12px;overflow:hidden}
 .bt-bar{height:10px;border-radius:5px;background:var(--line,#8883);overflow:hidden;margin-top:6px}.bt-bar i{display:block;height:100%}
+.off{display:none!important}
+.layBtn{min-height:40px;padding:0 14px;font-size:15px;font-weight:700;border:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}header h1{flex:1 1 auto}
+nav .layChip{flex:none;min-height:0;padding:6px 12px;border-radius:20px;background:var(--gold);color:#111;font-size:14px;font-weight:700}
+section,.live,.hero,.next{scroll-margin-top:56px}
+dialog.lay{width:min(560px,100vw);max-width:100vw;max-height:100dvh;margin:auto;padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+@media(max-width:600px){dialog.lay{width:100vw;height:100dvh;border-radius:0}}
+dialog.lay::backdrop{background:#000a}
+.lay form{display:flex;flex-direction:column;height:100%;max-height:100dvh}
+.lay .lh{padding:16px 18px 8px;border-bottom:1px solid var(--line)}
+.lay .lh h2{margin:0 0 4px;font-size:22px}.lay .lh p{margin:0;color:var(--mut);font-size:14px}
+.lay ol{list-style:none;margin:0;padding:10px 12px;overflow-y:auto;flex:1}
+.lrow{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--card);border-radius:12px;margin-bottom:6px;border:2px solid transparent;touch-action:pan-y}
+.lrow.drag{border-color:var(--gold);box-shadow:0 6px 18px #0003;position:relative;z-index:2}
+.lrow.isoff .lname{color:var(--mut);text-decoration:line-through}
+.lrow .hd{flex:none;width:36px;min-height:44px;display:grid;place-items:center;font-size:20px;color:var(--mut);cursor:grab;touch-action:none;user-select:none}
+.lrow .n{flex:none;width:22px;text-align:center;color:var(--gold);font-weight:800}
+.lrow .lname{flex:1;font-weight:700;font-size:15px;line-height:1.3}
+.lrow button{flex:none;width:44px;min-height:44px;padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:18px}
+.lrow button:disabled{opacity:.3;cursor:default}
+.lrow label{flex:none;display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mut);min-height:44px;padding:0 4px;cursor:pointer}
+.lrow input{width:22px;height:22px;accent-color:var(--gold)}
+.lay .lf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lay .lf button{flex:1 1 140px}
+.flashk{animation:flk 1.6s}@keyframes flk{0%,40%{box-shadow:inset 0 0 0 4px var(--gold)}100%{box-shadow:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 
 /* balance of forces */
@@ -181,11 +206,11 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<header><div class="wrap"><h1>توقع أسعار الذهب · XAU/USD</h1><span class="upd" id="upd">عم يحمّل آخر تحليل…</span></div></header>
+<header><div class="wrap"><h1>توقع أسعار الذهب · XAU/USD</h1><span class="upd" id="upd">عم يحمّل آخر تحليل…</span><button type="button" class="ghost layBtn" id="layOpen" aria-haspopup="dialog">⚙ رتّب الصفحة</button></div></header>
 
 <button class="alert wait" id="alert" type="button" aria-live="assertive">…</button>
 
-<div class="live"><div class="wrap">
+<div class="live" id="price-sec" data-k="price"><div class="wrap">
   <div class="brk">
     <label for="brk">سعر وسيطك بـ MetaTrader</label>
     <select id="brk"></select>
@@ -199,7 +224,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#drivers">المحركات</a><a href="#cal">التقويم</a><a href="#pre">الذهب قبل الأخبار</a><a href="#bt">اختبار سنة</a><a href="#hist-sec">السجل</a>
 </nav>
 
-<div class="hero"><div class="wrap">
+<div class="hero" id="signal-sec" data-k="signal"><div class="wrap">
   <div>
     <p class="sig wait" id="sig">…</p>
     <p class="headline" id="headline"></p>
@@ -231,9 +256,9 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   </svg>
 </div></div>
 
-<div class="next" id="nextBox" hidden><div class="wrap"><span>الخبر المهم الجاي:</span><b id="nextName"></b><span class="cd num" id="cd"></span></div></div>
+<div class="next" id="nextBox" data-k="next" hidden><div class="wrap"><span>الخبر المهم الجاي:</span><b id="nextName"></b><span class="cd num" id="cd"></span></div></div>
 
-<section id="why"><div class="wrap">
+<section id="why" data-k="why"><div class="wrap">
   <h2>ليش هالإشارة؟</h2>
   <p class="verdict" id="verdict"></p>
   <p class="lead">كل عامل بيأثر على الذهب يا بيدفعه لفوق يا لتحت. الشريط بيبين مين أقوى هلأ.</p>
@@ -248,7 +273,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <p class="neutral" id="fNe"></p>
 </div></section>
 
-<section id="ladder"><div class="wrap">
+<section id="ladder" data-k="ladder"><div class="wrap">
   <h2>وين السعر هلأ؟</h2>
   <p class="lead">سعر آخر تحليل بالنسبة لمستويات الدعم والمقاومة. قارنه بسعر وسيطك فوق.</p>
   <div class="ladwrap">
@@ -257,7 +282,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   </div>
 </div></section>
 
-<section id="chart-sec"><div class="wrap">
+<section id="chart-sec" data-k="chart-sec"><div class="wrap">
   <h2>الشارت المباشر</h2>
   <div class="tabs" role="group" aria-label="نوع الشارت">
     <button type="button" id="tabLive" aria-pressed="true">شارت السوق المباشر</button>
@@ -270,19 +295,19 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   </div>
 </div></section>
 
-<section id="lead-sec"><div class="wrap">
+<section id="lead-sec" data-k="lead-sec"><div class="wrap">
   <h2>المؤشرات المبكرة</h2>
   <p class="lead">هاي البيانات بتطلع قبل الأخبار الرسمية وبتلمّح شو رح يكون الرقم. إذا اختلفت عن توقع السوق، غالباً الذهب بيبلش يتحرك قبل الخبر.</p>
   <div id="leads" class="grid"></div>
 </div></section>
 
-<section id="news"><div class="wrap">
+<section id="news" data-k="news"><div class="wrap">
   <h2>قبل ما تنزل الأخبار</h2>
   <p class="lead">الأسعار بتسبق الأخبار. لهيك المساعد بيقارن المؤشرات المبكرة (تقديرات لحظية، أسواق التنبؤ، بيانات بتطلع قبل) مع توقع السوق، ليعرف إذا الرقم رح يطلع مفاجأة قبل ما ينزل. وفيك تجرب بنفسك: اختار شو ممكن يطلع الرقم وشوف شو بيصير بالذهب.</p>
   <div id="events" class="grid"></div>
 </div></section>
 
-<section id="calc"><div class="wrap">
+<section id="calc" data-k="calc"><div class="wrap">
   <h2>حاسبة الصفقة</h2>
   <p class="lead">قبل ما تفوت، شوف قديش ممكن تربح أو تخسر. القيم الأولية مأخوذة من السعر الحالي والمستويات.</p>
   <div class="calc">
@@ -302,7 +327,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   </div>
 </div></section>
 
-<section id="fed-sec"><div class="wrap grid">
+<section id="fed-sec" data-k="fed-sec"><div class="wrap grid">
   <div class="odds">
     <h2 id="fedT">قرار الفيدرالي الجاي</h2>
     <div id="fed"></div>
@@ -314,7 +339,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   </div>
 </div></section>
 
-<section id="tech"><div class="wrap">
+<section id="tech" data-k="tech"><div class="wrap">
   <h2>التحليل الفني التلقائي</h2>
   <p class="lead">مؤشرات محسوبة من السعر نفسه، مش من مقالات. بتتحدّث لحالها كل دقيقة.</p>
   <div class="tabs" role="group" aria-label="الإطار الزمني"><button type="button" id="tf1h" aria-pressed="true">ساعة</button><button type="button" id="tf1d" aria-pressed="false">يوم</button></div>
@@ -323,27 +348,27 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <p class="meta" id="tSrc"></p>
 </div></section>
 
-<section id="acc"><div class="wrap">
+<section id="acc" data-k="acc"><div class="wrap">
   <h2>قديش الإشارات كانت صح؟</h2>
   <p class="lead">بعد كل تحديث، الموقع بيشوف شو صار بالسعر بعد 4 ساعات و24 ساعة، وبيحسب إذا ميل الإشارة كان بالاتجاه الصح.</p>
   <div class="kpis" id="aK"></div>
   <p class="meta" id="aNote"></p>
 </div></section>
 
-<section id="drivers"><div class="wrap">
+<section id="drivers" data-k="drivers"><div class="wrap">
   <h2>لوحة المحركات المباشرة</h2>
   <p class="lead">هدول الأسواق اللي بتحرّك الذهب. أسعارهم مباشرة، وتحت كل واحد مكتوب شو معناه للذهب.</p>
   <div class="drv" id="drv"></div>
   <p class="meta">الأسعار من TradingView. إذا ما ظهرت، جرّب تحدّث الصفحة.</p>
 </div></section>
 
-<section id="cal"><div class="wrap">
+<section id="cal" data-k="cal"><div class="wrap">
   <h2>التقويم الاقتصادي المباشر</h2>
   <p class="lead">كل الأخبار الأمريكية المهمة الجاية، مع التوقعات والنتيجة الفعلية أول ما تطلع.</p>
   <div class="cal" id="calW"><p class="empty">عم يحمّل التقويم...</p></div>
 </div></section>
 
-<section id="pre"><div class="wrap">
+<section id="pre" data-k="pre"><div class="wrap">
   <h2>الذهب قبل الأخبار</h2>
   <p class="lead">هون بنختبر فكرة إنه الأسعار بتسبق الأخبار: قديش تحرّك الذهب بالـ 48 ساعة قبل كل خبر، وهل كمّل بنفس الاتجاه بعده.</p>
   <h3>الخبر الجاي: شو عم يعمل السعر من هلأ؟</h3>
@@ -353,7 +378,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <p class="meta" id="pNote"></p>
 </div></section>
 
-<section id="bt"><div class="wrap">
+<section id="bt" data-k="bt"><div class="wrap">
   <h2>اختبار الفكرة على سنة ماضية</h2>
   <p class="lead">جرّبنا فكرة "الأسعار بتسبق الأخبار" على آخر سنة: إذا الذهب طلع أو نزل باليومين قبل الخبر، هل كمّل بنفس الاتجاه بعد الخبر؟</p>
   <div class="kpis" id="btK"></div>
@@ -363,18 +388,18 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <p class="meta" id="btNote"></p>
 </div></section>
 
-<section id="hist-sec"><div class="wrap">
+<section id="hist-sec" data-k="hist-sec"><div class="wrap">
   <h2>سجل الإشارات</h2>
   <div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>الإشارة</th><th>القوة</th><th>السعر</th></tr></thead><tbody id="hist"></tbody></table></div>
 </div></section>
 
-<section><div class="wrap">
+<section id="srcs-sec" data-k="srcs-sec"><div class="wrap">
   <h2>المواقع اللي بيدرسها المساعد</h2>
   <p class="meta">المساعد بيقرا هالمواقع كل ساعة. لتضيف موقع أو تشيله، اطلبه من Claude بالمحادثة.</p>
   <ul class="src" id="srcs"></ul>
 </div></section>
 
-<section><div class="wrap">
+<section id="warn-sec" data-k="warn-sec"><div class="wrap">
   <div class="warn">هاي الإشارة تجميع لتوقعات وتحليلات منشورة، وهي مش مضمونة ومش نصيحة مالية. الأسواق ممكن تتحرك عكس كل التوقعات، خصوصاً وقت الأخبار. استخدم دايماً وقف خسارة، وما تخاطر بمصاري محتاجها.</div>
   <h3 style="margin-top:20px">مصادر آخر تحليل</h3>
   <ul class="src" id="used"></ul>
@@ -385,6 +410,63 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 <div class="pop" id="pop" role="alertdialog" aria-modal="true" aria-labelledby="popBig">
   <div><div class="big" id="popBig"></div><p id="popTxt"></p><button type="button" id="popClose">تمام، شفته</button></div>
 </div>
+
+<dialog class="lay" id="lay" aria-labelledby="layT">
+  <form method="dialog">
+    <div class="lh"><h2 id="layT">رتّب الصفحة على ذوقك</h2><p>حرّك أي قسم لفوق أو لتحت بالأسهم، أو اسحبه من ⋮⋮. شيل علامة "ظاهر" لتخبّي القسم. الترتيب بينحفظ على جهازك.</p></div>
+    <ol id="layList"></ol>
+    <div class="lf"><button type="button" class="ghost" id="layReset">رجّع الترتيب الأصلي</button><button type="submit" id="layDone">خلصت</button></div>
+  </form>
+</dialog>
+
+<script>
+/* ---------- page layout control panel ---------- */
+{
+const $=i=>document.getElementById(i);
+const KEY='gold.layout';
+const NAMES={price:'سعر الوسيط المباشر',signal:'الإشارة: اشتري / بيع / انتظر',next:'عدّاد الخبر المهم الجاي',why:'ليش هالإشارة',ladder:'وين السعر (دعم ومقاومة)','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'الأخبار الجاية (قبل ما تنزل)',calc:'حاسبة الصفقة','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'لوحة المحركات',cal:'التقويم الاقتصادي',pre:'الذهب قبل الأخبار',bt:'اختبار الفكرة على سنة','hist-sec':'سجل الإشارات','srcs-sec':'المواقع اللي بيدرسها المساعد','warn-sec':'تحذير ومصادر آخر تحليل'};
+const CHIP={price:'السعر',signal:'الإشارة',why:'ليش هالإشارة',ladder:'وين السعر','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'قبل الأخبار',calc:'حاسبة الصفقة','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'المحركات',cal:'التقويم',pre:'الذهب قبل الأخبار',bt:'اختبار سنة','hist-sec':'السجل','srcs-sec':'المواقع','warn-sec':'تحذير'};
+const els=[...document.querySelectorAll('[data-k]')];
+const DEF=els.map(e=>e.dataset.k);
+const byK=Object.fromEntries(els.map(e=>[e.dataset.k,e]));
+const nav=document.querySelector('nav.scroll'),alertB=$('alert');
+function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  let order=Array.isArray(o?.order)?o.order.filter(k=>byK[k]):[];
+  DEF.forEach((k,i)=>{if(!order.includes(k)){const prev=DEF.slice(0,i).reverse().find(x=>order.includes(x));order.splice(prev?order.indexOf(prev)+1:0,0,k)}});
+  const hidden=new Set(Array.isArray(o?.hidden)?o.hidden.filter(k=>byK[k]):[]);return {order,hidden}}
+let L=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify({order:L.order,hidden:[...L.hidden]}))}catch(e){}}
+function nextReal(n){let x=n.nextElementSibling;while(x&&x===nav)x=x.nextElementSibling;return x}
+function apply(){
+  let prev=alertB;
+  for(const k of L.order){const el=byK[k];if(nextReal(prev)!==el)prev.after(el);prev=el;el.classList.toggle('off',L.hidden.has(k))}
+  const first=L.order.map(k=>byK[k]).find(e=>!e.classList.contains('off')&&!(e.hidden))||alertB;
+  if(first.nextElementSibling!==nav)first.after(nav);
+  nav.innerHTML='<button type="button" class="layChip" data-open>⚙ رتّب الصفحة</button>'+L.order.filter(k=>CHIP[k]&&!L.hidden.has(k)).map(k=>`<a href="#${byK[k].id}">${CHIP[k]}</a>`).join('');
+}
+apply();
+const list=$('layList'),dlg=$('lay');
+function render(focus){
+  list.innerHTML=L.order.map((k,i)=>{const off=L.hidden.has(k),nm=NAMES[k]||k;return `<li class="lrow${off?' isoff':''}" data-k="${k}"><span class="hd" aria-hidden="true" title="اسحب">⋮⋮</span><span class="n">${i+1}</span><span class="lname">${nm}</span><label><input type="checkbox" data-a="vis" ${off?'':'checked'} aria-label="إظهار ${nm}">ظاهر</label><button type="button" data-a="up" aria-label="ارفع ${nm} لفوق" ${i?'':'disabled'}>↑</button><button type="button" data-a="dn" aria-label="نزّل ${nm} لتحت" ${i<L.order.length-1?'':'disabled'}>↓</button></li>`}).join('');
+  if(focus){const b=list.querySelector(`[data-k="${focus[0]}"] [data-a="${focus[1]}"]`);if(b&&!b.disabled)b.focus();else list.querySelector(`[data-k="${focus[0]}"] [data-a="${focus[1]==='up'?'dn':'up'}"]`)?.focus()}
+}
+function commit(focus){save();apply();render(focus)}
+list.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=b.closest('li').dataset.k,i=L.order.indexOf(k),j=b.dataset.a==='up'?i-1:i+1;if(j<0||j>=L.order.length)return;L.order.splice(i,1);L.order.splice(j,0,k);commit([k,b.dataset.a])});
+list.addEventListener('change',e=>{const c=e.target.closest('input[data-a="vis"]');if(!c)return;const k=c.closest('li').dataset.k;c.checked?L.hidden.delete(k):L.hidden.add(k);commit([k,'vis']);list.querySelector(`[data-k="${k}"] input`)?.focus()});
+/* drag by the handle (touch + mouse) */
+let drag=null;
+list.addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;e.preventDefault();const li=h.closest('li');drag={li,k:li.dataset.k};li.classList.add('drag');h.setPointerCapture(e.pointerId)});
+list.addEventListener('pointermove',e=>{if(!drag)return;const y=e.clientY;const rows=[...list.children].filter(x=>x!==drag.li);let before=null;for(const r of rows){const b=r.getBoundingClientRect();if(y<b.top+b.height/2){before=r;break}}
+  if(before!==drag.li.nextElementSibling)list.insertBefore(drag.li,before);
+  const lb=list.getBoundingClientRect();if(y<lb.top+40)list.scrollTop-=12;else if(y>lb.bottom-40)list.scrollTop+=12});
+function endDrag(){if(!drag)return;drag.li.classList.remove('drag');L.order=[...list.children].map(x=>x.dataset.k);const k=drag.k;drag=null;commit(null);const li=list.querySelector(`[data-k="${k}"]`);li?.classList.add('flashk')}
+list.addEventListener('pointerup',endDrag);list.addEventListener('pointercancel',endDrag);
+function open(){render();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+document.addEventListener('click',e=>{if(e.target.closest('#layOpen,[data-open]'))open()});
+$('layReset').addEventListener('click',()=>{L={order:DEF.slice(),hidden:new Set()};commit(null)});
+dlg.addEventListener('close',()=>{const f=L.order.map(k=>byK[k]).find(e=>!e.classList.contains('off'));window.scrollTo({top:0,behavior:'smooth'})});
+}
+</script>
 
 <script>
 {
