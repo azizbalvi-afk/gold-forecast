@@ -48,9 +48,9 @@ html{scroll-padding-top:60px}
 .brk label{font-weight:700}
 .brk select,.brk input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .brk input{flex:1 1 220px}
-.tvq{grid-column:1/-1;min-height:210px;overflow:hidden}
-.tvq .tradingview-widget-container{width:62.5%;transform:scale(1.6);transform-origin:top right}
-@media(min-width:760px){.tvq{min-height:250px}.tvq .tradingview-widget-container{width:50%;transform:scale(2)}}
+.tvq{grid-column:1/-1;min-height:200px;overflow:hidden}
+.tradingview-widget-container iframe{color-scheme:light}
+@media(max-width:600px){.tvq .tradingview-widget-container{width:116%!important;transform:scale(.862);transform-origin:top right}.tvq{min-height:225px}}
 .brk label{font-size:20px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .kpis div{background:var(--card);border-radius:10px;padding:12px 14px}
@@ -505,7 +505,7 @@ function loadTV(){
   const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;
   s.textContent=JSON.stringify({autosize:true,symbol:SYM(),interval:'60',timezone:'Europe/Istanbul',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'ar_AE',allow_symbol_change:false,hide_side_toolbar:true,support_host:'https://www.tradingview.com'});
   s.onerror=()=>{box.innerHTML='<p class="empty" style="padding:16px">ما قدر يحمّل الشارت المباشر.</p>'};
-  box.firstChild.appendChild(s);
+  box.querySelector('.tradingview-widget-container').appendChild(s);
 }
 const tvObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){loadTV();tvObs.disconnect()}},{rootMargin:'300px'});tvObs.observe($('tv'));
 function tab(live){$('tabLive').setAttribute('aria-pressed',live);$('tabSig').setAttribute('aria-pressed',!live);$('paneLive').hidden=!live;$('paneSig').hidden=live;if(!live)draw()}
@@ -613,10 +613,10 @@ $('brk').innerHTML=BROKERS.map(([v,n])=>`<option value="${v}">${esc(n)}</option>
 function syncBrk(){const s=SYM(),hit=BROKERS.some(b=>b[0]===s);$('brk').value=hit?s:'';$('brkC').value=hit?'':s;$('brkC').hidden=hit}
 function loadQuote(){
   const box=$('tvq');box.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
-  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';s.async=true;
+  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js';s.async=true;
   s.textContent=JSON.stringify({symbol:SYM(),width:'100%',isTransparent:true,colorTheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',locale:'ar_AE'});
   s.onerror=()=>{box.innerHTML='<p class="empty">ما قدر يحمّل سعر الوسيط.</p>'};
-  box.firstChild.appendChild(s);
+  box.querySelector('.tradingview-widget-container').appendChild(s);
 }
 function setSym(v){store.set('gold.sym',v);syncBrk();loadQuote();const box=$('tv');if(box.dataset.done){box.dataset.done='';loadTV()}}
 $('brk').addEventListener('change',e=>{if(e.target.value)setSym(e.target.value);else{$('brkC').hidden=false;$('brkC').focus()}});
