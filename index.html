@@ -212,6 +212,34 @@ dialog.lay::backdrop{background:#000a}
 .res div{background:var(--card);border-radius:10px;padding:14px}
 .res b{font-size:28px;display:block}
 .res .g{color:var(--buy)}.res .r{color:var(--sell)}
+.upl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fileBtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--gold);color:#111;font-weight:700;cursor:pointer}
+.fileBtn input{position:absolute;width:1px;height:1px;opacity:0}
+.fileBtn:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+#mine h3{font-size:19px;margin:22px 0 8px}
+#mine .meta.r,#mine .r{color:var(--sell)}
+.how{margin-top:12px;background:var(--card);border-radius:12px;padding:10px 14px}
+.how summary{cursor:pointer;font-weight:700;min-height:28px}
+.how h3{font-size:17px!important;margin:12px 0 4px!important}.how ol{margin:0;padding-inline-start:22px}.how li{margin:3px 0}
+.mfilt{max-width:360px;margin:8px 0 12px}
+.mfilt button[aria-pressed=true]{background:var(--gold);color:#111}
+.mk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.mk b{font-size:22px}.mk b.g{color:var(--buy)}.mk b.r{color:var(--sell)}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tips li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:10px;padding:10px 12px}
+.tips li>span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;background:var(--wait)}
+.tips li.ok>span{background:#0a7d3b}.tips li.bad>span{background:#e4002b}
+.mchart{position:relative;background:var(--card);border-radius:12px;padding:8px}
+.mchart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.mchart .ln{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mchart .z{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;opacity:.6}
+.mchart .ax{fill:var(--mut);font:12px Archivo,sans-serif}
+.mchart .mtip[hidden]{display:none}
+.mchart .dot,.mchart .hdot{fill:var(--gold);stroke:var(--card);stroke-width:2}
+.mchart .hair{stroke:var(--mut);stroke-width:1}
+.mchart .mtip{position:absolute;top:8px;z-index:2;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;pointer-events:none;box-shadow:0 2px 8px #0002;white-space:nowrap}
+.tw{overflow-x:auto}.mt5{border-collapse:collapse;font-size:14px;min-width:720px;width:100%}
+.mt5 th,.mt5 td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
 .calc fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:10px;margin:0}
 .calc legend{padding:0 6px;font-weight:700}
 .rules{margin:18px 0 0;padding:14px 18px 14px 14px;background:var(--card);border-radius:12px}
@@ -278,7 +306,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </div></div>
 
 <nav class="scroll" aria-label="أقسام الصفحة">
-  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#drivers">المحركات</a><a href="#cal">التقويم</a><a href="#pre">الذهب قبل الأخبار</a><a href="#bt">اختبار سنة</a><a href="#hist-sec">السجل</a>
+  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#mine">صفقاتي</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#drivers">المحركات</a><a href="#cal">التقويم</a><a href="#pre">الذهب قبل الأخبار</a><a href="#bt">اختبار سنة</a><a href="#hist-sec">السجل</a>
 </nav>
 
 <div class="hero" id="signal-sec" data-k="signal"><div class="wrap">
@@ -400,6 +428,50 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
       <li>لا تزيد على صفقة خسرانة، ولا تبعّد وقف الخسارة لتهرب من الخسارة.</li>
       <li>انتبه للهامش: الرافعة العالية بتخلي حركة صغيرة تسكّرلك الحساب (Margin Call).</li>
     </ol>
+  </div>
+</div></section>
+
+<section id="mine" data-k="mine"><div class="wrap">
+  <h2>تحليل صفقاتي</h2>
+  <p class="lead">ارفع تقرير صفقاتك من الميتاتريدر، والموقع بيحسبلك نسبة الصح والغلط والمخاطرة وشو لازم تحسّن. الملف ما بينرفع لأي مكان: التحليل بيصير على جهازك بس، وبينحفظ عليه.</p>
+  <div class="upl">
+    <label class="fileBtn">📄 اختار ملف التقرير<input type="file" id="mFile" accept=".htm,.html,text/html"></label>
+    <button type="button" class="ghost" id="mClear" hidden>امسح صفقاتي من هالجهاز</button>
+  </div>
+  <p class="meta" id="mMsg" aria-live="polite"></p>
+  <details class="how">
+    <summary>كيف بطلّع ملف التقرير من الميتاتريدر؟</summary>
+    <h3>MetaTrader 5 عالكمبيوتر</h3>
+    <ol>
+      <li>افتح نافذة <b>Toolbox</b> من تحت (أو اكبس Ctrl+T).</li>
+      <li>روح على تبويب <b>History</b>.</li>
+      <li>كبسة يمين ← اختار <b>Positions</b>، وبعدها كبسة يمين ← <b>All History</b> (كل السجل).</li>
+      <li>كبسة يمين ← <b>Report</b> ← <b>HTML</b>، واحفظ الملف.</li>
+    </ol>
+    <h3>MetaTrader 4 عالكمبيوتر</h3>
+    <ol>
+      <li>افتح نافذة <b>Terminal</b> من تحت (أو اكبس Ctrl+T).</li>
+      <li>روح على تبويب <b>Account History</b>.</li>
+      <li>كبسة يمين ← <b>All History</b>.</li>
+      <li>كبسة يمين ← <b>Save as Report</b>، واحفظ الملف.</li>
+    </ol>
+    <p>إذا البرنامج بالتركي، نفس الخطوات بس الأسماء بالتركي (مثلاً History = Geçmiş).</p>
+    <p><b>بعدها:</b> افتح هالموقع عالكمبيوتر وارفع الملف من هون، أو ابعت الملف لتلفونك (AirDrop أو إيميل لحالك) واختاره من <b>Dosyalar</b>. كل جهاز بيحفظ تحليله لحاله.</p>
+  </details>
+  <div id="mOut" hidden>
+    <p class="meta" id="mRange"></p>
+    <div class="seg mfilt" id="mFilt" role="group" aria-label="أي صفقات"><button type="button" id="mGold" aria-pressed="true">الذهب بس</button><button type="button" id="mAll" aria-pressed="false">كل الرموز</button></div>
+    <div class="kpis mk" id="mKpi"></div>
+    <h3>شو لاحظت بصفقاتك</h3>
+    <ul class="tips" id="mTips"></ul>
+    <h3>الربح والخسارة التراكمي</h3>
+    <div class="mchart" id="mChart"></div>
+    <h3>Buy ولا Sell أحسن معك؟</h3>
+    <table class="stack"><thead><tr><th>النوع</th><th>العدد</th><th>نسبة الصح</th><th>الصافي</th></tr></thead><tbody id="mSide"></tbody></table>
+    <details class="how"><summary>كل الصفقات (<span id="mN"></span>)</summary>
+      <p class="meta" id="mRiskNote"></p>
+      <div class="tw"><table class="mt5"><thead><tr><th>الفتح</th><th>النوع</th><th>الرمز</th><th>لوت</th><th>دخول</th><th>وقف</th><th>خروج</th><th>الصافي</th><th>المخاطرة</th><th>المدة</th></tr></thead><tbody id="mRows"></tbody></table></div>
+    </details>
   </div>
 </div></section>
 
@@ -594,8 +666,8 @@ $('instNow').addEventListener('click',async()=>{if(!deferred)return;deferred.pro
 {
 const $=i=>document.getElementById(i);
 const KEY='gold.layout';
-const NAMES={price:'سعر الوسيط المباشر',signal:'الإشارة: اشتري / بيع / انتظر',next:'عدّاد الخبر المهم الجاي',why:'ليش هالإشارة',ladder:'وين السعر (دعم ومقاومة)','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'الأخبار الجاية (قبل ما تنزل)',calc:'حاسبة الصفقة','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'لوحة المحركات',cal:'التقويم الاقتصادي',pre:'الذهب قبل الأخبار',bt:'اختبار الفكرة على سنة','hist-sec':'سجل الإشارات','srcs-sec':'المواقع اللي بيدرسها المساعد','warn-sec':'تحذير ومصادر آخر تحليل'};
-const CHIP={price:'السعر',signal:'الإشارة',why:'ليش هالإشارة',ladder:'وين السعر','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'قبل الأخبار',calc:'حاسبة الصفقة','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'المحركات',cal:'التقويم',pre:'الذهب قبل الأخبار',bt:'اختبار سنة','hist-sec':'السجل','srcs-sec':'المواقع','warn-sec':'تحذير'};
+const NAMES={price:'سعر الوسيط المباشر',signal:'الإشارة: اشتري / بيع / انتظر',next:'عدّاد الخبر المهم الجاي',why:'ليش هالإشارة',ladder:'وين السعر (دعم ومقاومة)','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'الأخبار الجاية (قبل ما تنزل)',calc:'حاسبة الصفقة',mine:'تحليل صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'لوحة المحركات',cal:'التقويم الاقتصادي',pre:'الذهب قبل الأخبار',bt:'اختبار الفكرة على سنة','hist-sec':'سجل الإشارات','srcs-sec':'المواقع اللي بيدرسها المساعد','warn-sec':'تحذير ومصادر آخر تحليل'};
+const CHIP={price:'السعر',signal:'الإشارة',why:'ليش هالإشارة',ladder:'وين السعر','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'قبل الأخبار',calc:'حاسبة الصفقة',mine:'صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'المحركات',cal:'التقويم',pre:'الذهب قبل الأخبار',bt:'اختبار سنة','hist-sec':'السجل','srcs-sec':'المواقع','warn-sec':'تحذير'};
 const els=[...document.querySelectorAll('[data-k]')];
 const DEF=els.map(e=>e.dataset.k);
 const byK=Object.fromEntries(els.map(e=>[e.dataset.k,e]));
@@ -1040,5 +1112,6 @@ loadBT();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
 </script>
+<script src="mine.js" defer></script>
 </body>
 </html>
