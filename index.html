@@ -34,7 +34,7 @@ html{scroll-padding-top:60px}
 
 /* live price */
 .live{padding:18px 0;border-bottom:1px solid var(--line);background:var(--card)}
-.live .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.live .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 18px;align-items:center}
 .live .lbl{color:var(--mut);font-size:14px;display:flex;align-items:center;gap:8px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--mut);display:inline-block}
 .dot.on{background:#22c55e;animation:pulse 1.4s infinite}
@@ -48,7 +48,7 @@ html{scroll-padding-top:60px}
 .brk label{font-weight:700}
 .brk select,.brk input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .brk input{flex:1 1 220px}
-.tvq{grid-column:1/-1;min-height:110px}
+.tvq{grid-column:1/-1;min-height:130px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .kpis div{background:var(--card);border-radius:10px;padding:12px 14px}
 .kpis b{display:block;font-size:26px}
@@ -168,7 +168,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 .pop p{font-size:20px;max-width:34em;margin:14px auto}
 .pop button{background:#fff;color:#111;margin-top:10px}
 
-@media(prefers-reduced-motion:reduce){.alert,.pop,.dot.on{animation:none!important}.mark,.odds .t span,.tug .tb span,.lp{transition:none}}
+@media(prefers-reduced-motion:reduce){.alert,.pop,.x{}.mark,.odds .t span,.tug .tb span,.lp{transition:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
@@ -183,12 +183,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
     <input id="brkC" dir="ltr" placeholder="أو اكتب الرمز، متل OANDA:XAUUSD" aria-label="رمز الوسيط">
   </div>
   <div class="tvq" id="tvq"><p class="empty">عم يحمّل سعر الوسيط…</p></div>
-  <div>
-    <div class="lbl"><span class="dot" id="ldot"></span><span id="llbl">سعر مرجعي لحظي (PAXG)</span></div>
-    <div class="lp num" id="lp">—</div>
-  </div>
-  <div class="lchg num" id="lchg"></div>
-  <div class="lsrc" id="lsrc">عم يتصل بالسوق…</div>
+  <p class="lsrc">السعر مباشر من وسيطك عن طريق TradingView. الحسابات تحت (الدعم والمقاومة والحاسبة) مبنية على سعر آخر تحليل.</p>
 </div></div>
 
 <nav class="scroll" aria-label="أقسام الصفحة">
@@ -246,7 +241,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 
 <section id="ladder"><div class="wrap">
   <h2>وين السعر هلأ؟</h2>
-  <p class="lead">السعر الحالي بالنسبة لمستويات الدعم والمقاومة. الخط الذهبي بيتحرك مع السعر المباشر.</p>
+  <p class="lead">سعر آخر تحليل بالنسبة لمستويات الدعم والمقاومة. قارنه بسعر وسيطك فوق.</p>
   <div class="ladwrap">
     <div class="ladder"><svg id="lad"></svg></div>
     <div class="dist" id="dist"></div>
@@ -465,42 +460,11 @@ function drawLadder(){
   const W=svg.clientWidth||400,Ht=360,Y=v=>14+(b-v)/(b-a)*(Ht-28);
   svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
   const line=(v,c,t)=>`<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="2" stroke-dasharray="6 5"/><text x="6" y="${Y(v)-6}" font-size="13" fill="${c}" font-weight="700">${esc(t)} ${esc(money(v,0))}</text>`;
-  svg.innerHTML=`<rect x="0" y="${Y(Math.max(...res,p))}" width="${W}" height="${Math.max(0,Y(p)-Y(Math.max(...res,p)))}" fill="#0a7d3b" opacity=".06"/><rect x="0" y="${Y(p)}" width="${W}" height="${Math.max(0,Y(Math.min(...sup,p))-Y(p))}" fill="#e4002b" opacity=".06"/>`+res.map(v=>line(v,'#0a7d3b','مقاومة')).join('')+sup.map(v=>line(v,'#e4002b','دعم')).join('')+`<line x1="0" x2="${W}" y1="${Y(p)}" y2="${Y(p)}" stroke="#c8951c" stroke-width="4"/><circle cx="${W-20}" cy="${Y(p)}" r="9" fill="#c8951c"/><text x="${W-36}" y="${Y(p)+22}" text-anchor="end" font-size="15" font-weight="800" fill="#c8951c">الآن ${esc(money(p))}</text>`;
+  svg.innerHTML=`<rect x="0" y="${Y(Math.max(...res,p))}" width="${W}" height="${Math.max(0,Y(p)-Y(Math.max(...res,p)))}" fill="#0a7d3b" opacity=".06"/><rect x="0" y="${Y(p)}" width="${W}" height="${Math.max(0,Y(Math.min(...sup,p))-Y(p))}" fill="#e4002b" opacity=".06"/>`+res.map(v=>line(v,'#0a7d3b','مقاومة')).join('')+sup.map(v=>line(v,'#e4002b','دعم')).join('')+`<line x1="0" x2="${W}" y1="${Y(p)}" y2="${Y(p)}" stroke="#c8951c" stroke-width="4"/><circle cx="${W-20}" cy="${Y(p)}" r="9" fill="#c8951c"/><text x="${W-36}" y="${Y(p)+22}" text-anchor="end" font-size="15" font-weight="800" fill="#c8951c">آخر تحليل ${esc(money(p))}</text>`;
   const nr=res.filter(v=>v>p).sort((x,y)=>x-y)[0],ns=sup.filter(v=>v<p).sort((x,y)=>y-x)[0];
   $('dist').innerHTML=(nr?`<div>لأقرب مقاومة <b class="num" style="color:var(--buy)">+${esc((nr-p).toFixed(2))}$</b><span class="meta">${esc(money(nr,0))}: إذا اخترقها السعر بيصير إيجابي</span></div>`:'<div>السعر فوق كل المقاومات المعروفة</div>')+(ns?`<div>لأقرب دعم <b class="num" style="color:var(--sell)">−${esc((p-ns).toFixed(2))}$</b><span class="meta">${esc(money(ns,0))}: إذا كسره السعر بيصير سلبي</span></div>`:'<div>السعر تحت كل الدعوم المعروفة</div>')+(L.note?`<div class="meta">${esc(L.note)}</div>`:'');
 }
 new ResizeObserver(drawLadder).observe($('lad'));
-
-/* ---------- live price ---------- */
-function setLive(p,src){
-  const prev=live;live=p;
-  const el=$('lp');el.textContent=money(p);
-  if(prev!=null&&p!==prev){el.classList.remove('up','dn');el.classList.add(p>prev?'up':'dn')}
-  $('ldot').classList.add('on');
-  if(liveOpen){const c=(p-liveOpen)/liveOpen*100;$('lchg').textContent=(c>=0?'+':'')+c.toFixed(2)+'% · '+(p-liveOpen>=0?'+':'')+(p-liveOpen).toFixed(2)+'$ خلال 24 ساعة';$('lchg').style.color=c>=0?'var(--buy)':'var(--sell)'}
-  $('lsrc').textContent='مباشر من '+src+' · سعر PAXG اللي بيتبع سعر أونصة الذهب، ممكن يفرق عن سعر البورصة بكم دولار. السعر الرسمي XAU/USD بالشارت تحت.';
-  throttled();
-}
-let thr=0;function throttled(){const n=Date.now();if(n-thr<3000)return;thr=n;drawLadder();renderBanks();calcDefaults(false)}
-async function poll24(){
-  try{const r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=PAXGUSDT');if(!r.ok)throw 0;const j=await r.json();liveOpen=N(j.openPrice);setLive(N(j.lastPrice),'Binance');return true}catch(e){return false}
-}
-function startWS(){
-  try{
-    const ws=new WebSocket('wss://stream.binance.com:9443/ws/paxgusdt@miniTicker');
-    ws.onmessage=m=>{try{const j=JSON.parse(m.data);liveOpen=N(j.o)||liveOpen;const c=N(j.c);if(c)setLive(c,'Binance')}catch(e){}};
-    ws.onclose=()=>{$('ldot').classList.remove('on');setTimeout(startWS,5000)};
-    ws.onerror=()=>ws.close();
-  }catch(e){}
-}
-async function gemini(){
-  try{const r=await fetch('https://api.gemini.com/v1/pubticker/paxgusd');if(!r.ok)throw 0;const j=await r.json();setLive(N(j.last),'Gemini');return true}catch(e){return false}
-}
-(async()=>{
-  if(await poll24()){startWS();setInterval(poll24,60000)}
-  else if(await gemini()){setInterval(gemini,15000)}
-  else{$('lsrc').textContent='ما قدرت اتصل بالسعر المباشر. السعر المعروض من آخر تحليل، وشوف السعر الرسمي بالشارت تحت.';if(D)$('lp').textContent=money(D.price)}
-})();
 
 /* ---------- TradingView ---------- */
 function loadTV(){
@@ -696,8 +660,7 @@ async function load(){
     const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const j=await r.json();D=j.latest||null;
     render(D);renderHist(j.history||null);srcs((j.sources&&j.sources.list)||[]);checkChange(D);accuracy();preNews();liveTech();
-    if(live==null&&D&&$('lp').textContent==='—')$('lp').textContent=money(D.price);
-  }catch(e){$('upd').textContent='ما قدرت حمّل آخر تحليل. جرّب بعد شوي.'}
+      }catch(e){$('upd').textContent='ما قدرت حمّل آخر تحليل. جرّب بعد شوي.'}
 }
 load();setInterval(load,2*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
