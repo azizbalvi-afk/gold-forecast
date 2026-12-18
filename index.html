@@ -75,6 +75,18 @@ html{scroll-padding-top:60px}
 .mark{position:absolute;top:-7px;width:4px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(50%);transition:right 1s}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.mt{margin:8px 0 0;font-size:clamp(17px,2.4vw,21px);font-weight:700}
+.mt .k{display:inline-block;padding:2px 10px;border-radius:6px;color:#fff;font-family:Archivo,sans-serif;direction:ltr;margin-inline-end:6px}
+.mt.buy .k{background:#0a7d3b}.mt.sell .k{background:#e4002b}.mt.wait .k{background:var(--wait)}
+.plan{margin-top:16px;background:var(--card);border-radius:12px;padding:14px 16px;border-inline-start:5px solid var(--wait)}
+.plan.buy{border-color:var(--buy)}.plan.sell{border-color:var(--sell)}
+.plan h3{margin:0 0 8px;font-size:18px}
+.plan dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+.plan dt{color:var(--mut)}.plan dd{margin:0;font-weight:700}
+.plan .note{margin:10px 0 0;font-size:15px}
+.plan .num{white-space:nowrap}
+.plan .note.hot{color:var(--sell)}
+.plan button{margin-top:10px}
 button{font:inherit;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
 button.ghost{background:var(--card);color:var(--ink)}
 button[aria-pressed=true]{background:var(--gold);color:#111}
@@ -200,6 +212,10 @@ dialog.lay::backdrop{background:#000a}
 .res div{background:var(--card);border-radius:10px;padding:14px}
 .res b{font-size:28px;display:block}
 .res .g{color:var(--buy)}.res .r{color:var(--sell)}
+.calc fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:10px;margin:0}
+.calc legend{padding:0 6px;font-weight:700}
+.rules{margin:18px 0 0;padding:14px 18px 14px 14px;background:var(--card);border-radius:12px}
+.rules h3{margin:0 0 6px;font-size:18px}.rules ol{margin:0;padding-inline-start:22px}.rules li{margin:4px 0}
 
 .odds .r{display:grid;grid-template-columns:8em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
 .odds .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
@@ -268,6 +284,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 <div class="hero" id="signal-sec" data-k="signal"><div class="wrap">
   <div>
     <p class="sig wait" id="sig">…</p>
+    <p class="mt wait" id="mtAct"></p>
     <p class="headline" id="headline"></p>
     <p class="meta" id="meta"></p>
     <div class="gauge">
@@ -275,6 +292,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
       <div class="ends"><span>شراء قوي +100</span><span>انتظار 0</span><span>−100 بيع قوي</span></div>
       <div class="meta" style="margin-top:6px">قوة الإشارة: <b class="num" id="score">0</b> · الثقة: <b id="conf">—</b> · سعر وقت التحليل: <b class="num" id="aprice">—</b></div>
     </div>
+    <div class="plan" id="plan" hidden></div>
     <div class="tools">
       <button type="button" id="notif" aria-pressed="false">فعّل التنبيهات</button>
       <button type="button" class="ghost" id="sound" aria-pressed="false">صوت التنبيه</button>
@@ -350,21 +368,38 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 
 <section id="calc" data-k="calc"><div class="wrap">
   <h2>حاسبة الصفقة</h2>
-  <p class="lead">قبل ما تفوت، شوف قديش ممكن تربح أو تخسر. القيم الأولية مأخوذة من السعر الحالي والمستويات.</p>
+  <p class="lead">قبل ما تفوت، شوف قديش ممكن تربح أو تخسر، وكم لوت تفتح حتى ما تخاطر بأكتر من اللي بتتحمله. القيم الأولية مأخوذة من خطة الصفقة فوق.</p>
   <div class="calc">
     <form id="cf">
-      <div class="seg" role="group" aria-label="نوع الصفقة"><button type="button" class="b" id="cBuy" aria-pressed="true">شراء</button><button type="button" class="s" id="cSell" aria-pressed="false">بيع</button></div>
-      <label>الكمية (أونصة)<input id="cQty" type="number" inputmode="decimal" step="0.01" min="0" value="1"></label>
+      <div class="seg" role="group" aria-label="نوع الصفقة"><button type="button" class="b" id="cBuy" aria-pressed="true">Buy ↑ شراء صعود</button><button type="button" class="s" id="cSell" aria-pressed="false">Sell ↓ شراء هبوط</button></div>
+      <fieldset><legend>حجم الصفقة</legend>
+        <label>رصيد حسابك ($)<input id="cBal" type="number" inputmode="decimal" step="1" min="0" placeholder="مثلاً 2000"></label>
+        <label>كم بتخاطر بهالصفقة (% من الرصيد)<input id="cRisk" type="number" inputmode="decimal" step="0.1" min="0" value="1"></label>
+        <label>الكمية (لوت)<input id="cQty" type="number" inputmode="decimal" step="0.01" min="0" value="0.01"></label>
+        <label>كم أونصة باللوت عند وسيطك<input id="cCs" type="number" inputmode="decimal" step="1" min="1" value="100"></label>
+      </fieldset>
       <label>سعر الدخول<input id="cIn" type="number" inputmode="decimal" step="0.01"></label>
       <label>وقف الخسارة<input id="cSl" type="number" inputmode="decimal" step="0.01"></label>
       <label>الهدف<input id="cTp" type="number" inputmode="decimal" step="0.01"></label>
       <button type="button" class="ghost" id="cReset">رجّع القيم من السعر الحالي</button>
     </form>
     <div class="res">
-      <div>الخسارة إذا ضرب وقف الخسارة<b class="num r" id="rL">—</b></div>
+      <div>حجم اللوت المقترح<b class="num" id="rLot">—</b><span class="meta" id="rLotN"></span><br><button type="button" class="ghost" id="useLot" hidden>استعمل هالحجم</button></div>
+      <div>الخسارة إذا ضرب وقف الخسارة<b class="num r" id="rL">—</b><span class="meta" id="rLp"></span></div>
       <div>الربح إذا وصل للهدف<b class="num g" id="rP">—</b></div>
       <div>نسبة الربح للمخاطرة<b class="num" id="rR">—</b><span class="meta" id="rNote"></span></div>
     </div>
+  </div>
+  <div class="rules">
+    <h3>قواعد التداول بالرافعة</h3>
+    <ol>
+      <li>لا تخاطر بأكتر من 1 لـ 2% من رصيدك بالصفقة الوحدة. الحاسبة فوق بتحسبلك اللوت على هالأساس.</li>
+      <li>حط وقف الخسارة لحظة ما تفتح الصفقة، مش بعدين.</li>
+      <li>إذا الثقة منخفضة، فوت بنص الحجم أو استنى.</li>
+      <li>قبل الأخبار الكبيرة السبريد بيكبر والسعر بيقفز وممكن يتخطى وقفك. سكّر أو صغّر الصفقة قبل الخبر بشوي.</li>
+      <li>لا تزيد على صفقة خسرانة، ولا تبعّد وقف الخسارة لتهرب من الخسارة.</li>
+      <li>انتبه للهامش: الرافعة العالية بتخلي حركة صغيرة تسكّرلك الحساب (Margin Call).</li>
+    </ol>
   </div>
 </div></section>
 
@@ -620,7 +655,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 async function notify(t,o){o=Object.assign({icon:'icons/icon-192.png',badge:'icons/icon-192.png',lang:'ar',dir:'rtl'},o||{});try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(t,o);return}}catch(e){}try{new Notification(t,o)}catch(e){}}
 const ICONS={'الفائدة':'M6 30V14M14 30V8M22 30V18M30 30V4','الدولار':'M18 4v28M24 10c-2-3-12-3-12 2s12 4 12 9-10 5-12 2','السندات':'M6 6h24v24H6zM10 12h16M10 18h16M10 24h10','صناديق':'M6 14h24v16H6zM10 14V8h16v6','الوظائف':'M12 12a5 5 0 1 0 12 0a5 5 0 1 0-12 0M6 32c2-8 22-8 24 0','البنوك':'M4 14L18 5l14 9M7 14v14M13 14v14M23 14v14M29 14v14M4 30h28','الفني':'M4 28l8-10 7 6 13-16','توقعات':'M6 30h24M10 26V16M18 26V10M26 26V6','الجيو':'M18 4a14 14 0 1 0 0 28a14 14 0 1 0 0-28M4 18h28M18 4c-6 8-6 20 0 28M18 4c6 8 6 20 0 28','default':'M18 4a14 14 0 1 0 0 28a14 14 0 1 0 0-28M18 10v10l6 4'};
 const iconFor=n=>{for(const k in ICONS)if(String(n).includes(k))return ICONS[k];return ICONS.default};
-let D=null,H=null,audio=null,soundOn=store.get('gold.sound')==='1',live=null,liveOpen=null,nextEv=null;
+let sigSide='wait',D=null,H=null,audio=null,soundOn=store.get('gold.sound')==='1',live=null,liveOpen=null,nextEv=null;
 const price=()=>live??N(D&&D.price);
 
 /* ---------- analysis ---------- */
@@ -628,7 +663,7 @@ function setAlert(s,sc){
   const a=$('alert');a.className='alert '+s;
   const strong=Math.abs(sc)>=60?' بقوة':'';
   if(s==='wait'){a.innerHTML='انتظر · ما في فرصة واضحة هلأ<small>رح ينبهك الموقع أول ما تتغير الإشارة</small>'}
-  else{const w=CALL[s];a.innerHTML=`${w} ${w} ${w}<small>التوقعات بتميل لل${s==='buy'?'ارتفاع':'انخفاض'}${strong} · قوة ${sc>0?'+':''}${sc} · المس للتفاصيل</small>`}
+  else{const w=CALL[s];a.innerHTML=`${w} ${w} ${w}<small>التوقعات بتميل لل${s==='buy'?'ارتفاع':'انخفاض'}${strong} · ${s==='buy'?'افتح Buy (شراء صعود)':'افتح Sell (شراء هبوط)'} · قوة ${sc>0?'+':''}${sc} · المس للتفاصيل</small>`}
 }
 function setArt(s){
   $('haloC').setAttribute('stop-color',COL[s]);$('arrC').setAttribute('fill',COL[s]);
@@ -670,6 +705,9 @@ function render(d){
   const s=sigOf(d.signal),sc=Math.max(-100,Math.min(100,Math.round(N(d.score)||0)));
   setAlert(s,sc);setArt(s);
   $('sig').className='sig '+s;$('sig').textContent=LBL[s];
+  $('mtAct').className='mt '+s;
+  $('mtAct').innerHTML=s==='buy'?'<span class="k">Buy ↑</span>بالميتاتريدر: شراء صعود، بتربح إذا طلع الذهب':s==='sell'?'<span class="k">Sell ↓</span>بالميتاتريدر: شراء هبوط، بتربح إذا نزل الذهب':'<span class="k">—</span>ما تفتح صفقة هلأ: لا Buy ولا Sell';
+  sigSide=s;
   $('headline').textContent=d.headline||'';$('meta').textContent=d.summary||'';
   $('upd').textContent='آخر تحليل: '+fmtT(d.updatedAt);
   $('aprice').textContent=money(d.price);
@@ -687,7 +725,7 @@ function render(d){
   $('leads').innerHTML=(d.leading||[]).map(x=>{const c=x.gold==='up'?'var(--buy)':x.gold==='down'?'var(--sell)':'var(--mut)',t=x.gold==='up'?'بيلمّح لصعود الذهب':x.gold==='down'?'بيلمّح لهبوط الذهب':'محايد';return `<div class="ev" style="border-top:4px solid ${c}"><h3>${esc(x.name)}</h3><dl><dt>القراءة</dt><dd class="num" style="text-align:start">${esc(x.value||'—')}</dd><dt>توقع السوق</dt><dd>${esc(x.consensus||'—')}</dd><dt>لأي خبر</dt><dd>${esc(x.for||'—')}</dd></dl><p style="margin:0;color:${c};font-weight:700">${t}</p><p class="meta" style="margin:4px 0 0">${esc(x.note||'')}</p></div>`}).join('')||'<p class="empty">رح تظهر هون بالتحديث الجاي.</p>';
   renderBanks();
   $('used').innerHTML=(d.sources||[]).map(x=>`<li>${okUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</li>`).join('');
-  drawLadder();calcDefaults(false);
+  drawLadder();renderPlan();if(!userSide&&s!=='wait'&&side!==s)setSide(s,true);else calcDefaults(false);
 }
 function renderBanks(){
   if(!D)return;const p=price();
@@ -754,31 +792,72 @@ function draw(){
 new ResizeObserver(draw).observe($('chart'));
 
 /* ---------- calculator ---------- */
-let side=store.get('gold.side')==='sell'?'sell':'buy',touched=false;
+let side=store.get('gold.side')==='sell'?'sell':'buy',touched=false,userSide=false;
+/* Trade plan from the analysis levels: stop a little beyond the nearest level against
+   the trade, targets at the next two levels in its direction. */
+function tradePlan(dir){
+  const L=(D&&D.levels)||{},p=price();if(!p)return null;
+  const R=(L.resistance||[]).map(N).filter(v=>v!=null&&v>p).sort((a,b)=>a-b),S=(L.support||[]).map(N).filter(v=>v!=null&&v<p).sort((a,b)=>b-a);
+  const buf=Math.max(3,p*0.001),k=dir==='buy'?1:-1;
+  const stopLvl=dir==='buy'?(S[0]??p*0.99):(R[0]??p*1.01);
+  const sl=dir==='buy'?Math.floor(stopLvl-buf):Math.ceil(stopLvl+buf);
+  const T=(dir==='buy'?R:S).slice(0,2);if(!T.length)T.push(p*(1+0.02*k));
+  const risk=Math.abs(p-sl),rr=T.map(t=>Math.abs(t-p)/risk);
+  return{dir,p,sl,stopLvl,T,rr};
+}
+function renderPlan(){
+  const el=$('plan');if(!D||sigSide==='wait'){el.hidden=true;return}
+  const P=tradePlan(sigSide);if(!P){el.hidden=true;return}
+  const sell=P.dir==='sell',m=v=>money(v,0);
+  const rrTxt=P.rr.map((r,i)=>`<span class="num">1 : ${r.toFixed(1)}</span> للهدف ${i?'التاني':'الأول'}`).join(' · ');
+  const best=Math.max(...P.rr),low=D.confidence==='low';
+  let notes='';
+  if(best<1.5)notes+=`<p class="note hot">النسبة ضعيفة من السعر الحالي. الأحسن تستنى السعر ${sell?'يرتد لفوق شوي (أقرب لوقف الخسارة)':'يرجع لتحت شوي (أقرب لوقف الخسارة)'} قبل ما تفوت.</p>`;
+  if(low)notes+='<p class="note hot">الثقة منخفضة: إذا فتت، فوت بنص المخاطرة العادية.</p>';
+  el.className='plan '+P.dir;el.hidden=false;
+  el.innerHTML=`<h3>خطة الصفقة: ${sell?'Sell ↓ (شراء هبوط)':'Buy ↑ (شراء صعود)'}</h3>
+  <dl><dt>الدخول</dt><dd>حوالي <span class="num">${m(P.p)}</span></dd>
+  <dt>وقف الخسارة</dt><dd><span class="num">${m(P.sl)}</span> (${sell?'فوق':'تحت'} ${sell?'المقاومة':'الدعم'} ${m(P.stopLvl)})</dd>
+  ${P.T.map((t,i)=>`<dt>الهدف ${i?'التاني':'الأول'}</dt><dd><span class="num">${m(t)}</span></dd>`).join('')}
+  <dt>المخاطرة للربح</dt><dd>${rrTxt}</dd></dl>${notes}
+  <button type="button" class="ghost" id="planCalc">احسب كم لوت تفتح ↓</button>`;
+  $('planCalc').onclick=()=>{userSide=false;setSide(P.dir,true);document.getElementById('calc').scrollIntoView({behavior:'smooth'})};
+}
 function nearest(){const L=(D&&D.levels)||{},p=price(),r=(L.resistance||[]).map(N).filter(v=>v>p).sort((a,b)=>a-b)[0],s=(L.support||[]).map(N).filter(v=>v<p).sort((a,b)=>b-a)[0];return{p,r,s}}
 function calcDefaults(force){
-  if(touched&&!force)return;const {p,r,s}=nearest();if(!p)return;
-  $('cIn').value=p.toFixed(2);
-  $('cSl').value=(side==='buy'?(s??p*0.99):(r??p*1.01)).toFixed(2);
-  $('cTp').value=(side==='buy'?(r??p*1.02):(s??p*0.98)).toFixed(2);
+  if(touched&&!force)return;const P=tradePlan(side);if(!P)return;
+  $('cIn').value=P.p.toFixed(2);$('cSl').value=P.sl.toFixed(2);$('cTp').value=P.T[P.T.length-1].toFixed(2);
   calc();
 }
+let sugLot=null;
 function calc(){
-  const q=N($('cQty').value)||0,i=N($('cIn').value),sl=N($('cSl').value),tp=N($('cTp').value);
-  if(i==null||sl==null||tp==null){$('rL').textContent=$('rP').textContent=$('rR').textContent='—';return}
+  const cs=N($('cCs').value)||100,q=(N($('cQty').value)||0)*cs,i=N($('cIn').value),sl=N($('cSl').value),tp=N($('cTp').value);
+  const bal=N($('cBal').value),rk=N($('cRisk').value);
+  if(i==null||sl==null||tp==null){$('rL').textContent=$('rP').textContent=$('rR').textContent=$('rLot').textContent='—';return}
+  const dist=Math.abs(i-sl);sugLot=null;$('useLot').hidden=true;
+  if(!bal||!rk){$('rLot').textContent='—';$('rLotN').textContent=' اكتب رصيد حسابك لنحسبلك اللوت.'}
+  else if(!dist){$('rLot').textContent='—';$('rLotN').textContent=' وقف الخسارة لازم يكون بعيد عن سعر الدخول.'}
+  else{
+    const raw=bal*rk/100/(dist*cs),lot=Math.floor(raw*100+1e-9)/100;
+    if(lot<0.01){$('rLot').textContent='0.01';$('rLotN').textContent=` حتى أصغر لوت (0.01) بيخاطر بـ ${(dist*cs*0.01/bal*100).toFixed(1)}% من رصيدك. قرّب الوقف أو صغّر المخاطرة، أو لا تفوت.`;sugLot=0.01}
+    else{$('rLot').textContent=lot.toFixed(2);$('rLotN').textContent=` بهالحجم إذا ضرب الوقف بتخسر حوالي ${money(lot*cs*dist)} (${rk}% من رصيدك).`;sugLot=lot}
+    $('useLot').hidden=Math.abs((N($('cQty').value)||0)-sugLot)<0.005;
+  }
   const k=side==='buy'?1:-1,loss=(sl-i)*k*q,prof=(tp-i)*k*q;
   $('rL').textContent=(loss<0?'−':'+')+money(Math.abs(loss));$('rP').textContent=(prof>=0?'+':'−')+money(Math.abs(prof));
+  $('rLp').textContent=bal&&loss<0?` يعني ${(-loss/bal*100).toFixed(1)}% من رصيدك${-loss/bal>0.02?'. هاد كتير، صغّر اللوت.':''}`:'';
   const rr=loss<0&&prof>0?prof/-loss:null;
   $('rR').textContent=rr?'1 : '+rr.toFixed(2):'—';
   $('rNote').textContent=rr==null?' تأكد إنه وقف الخسارة والهدف بالاتجاه الصح.':rr>=2?' نسبة منيحة: الربح المتوقع ضعف المخاطرة أو أكتر.':rr>=1?' مقبولة، بس الأفضل تكون 1:2 أو أكتر.':' ضعيفة: المخاطرة أكبر من الربح المتوقع.';
 }
-function setSide(s){side=s;store.set('gold.side',s);$('cBuy').setAttribute('aria-pressed',s==='buy');$('cSell').setAttribute('aria-pressed',s==='sell');touched=false;calcDefaults(true)}
+function setSide(s,auto){side=s;if(!auto){userSide=true;store.set('gold.side',s)}$('cBuy').setAttribute('aria-pressed',s==='buy');$('cSell').setAttribute('aria-pressed',s==='sell');touched=false;calcDefaults(true)}
 $('cBuy').addEventListener('click',()=>setSide('buy'));$('cSell').addEventListener('click',()=>setSide('sell'));
-$('cf').addEventListener('input',e=>{if(e.target.id!=='cQty')touched=true;store.set('gold.qty',$('cQty').value);calc()});
+$('cf').addEventListener('input',e=>{const id=e.target.id;if(['cIn','cSl','cTp'].includes(id))touched=true;store.set('gold.lots',$('cQty').value);store.set('gold.bal',$('cBal').value);store.set('gold.risk',$('cRisk').value);store.set('gold.cs',$('cCs').value);calc()});
+$('useLot').addEventListener('click',()=>{if(sugLot){$('cQty').value=sugLot.toFixed(2);store.set('gold.lots',$('cQty').value);calc()}});
 $('cf').addEventListener('submit',e=>e.preventDefault());
 $('cReset').addEventListener('click',()=>{touched=false;calcDefaults(true)});
-if(store.get('gold.qty'))$('cQty').value=store.get('gold.qty');
-setSide(side);
+for(const [id,k] of [['cQty','gold.lots'],['cBal','gold.bal'],['cRisk','gold.risk'],['cCs','gold.cs']])if(store.get(k))$(id).value=store.get(k);
+setSide(side,true);
 
 /* ---------- alerts ---------- */
 /* Alert sound. iPhone mutes Web Audio in silent mode and pauses it whenever the
