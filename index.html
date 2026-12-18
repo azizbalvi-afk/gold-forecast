@@ -781,9 +781,32 @@ if(store.get('gold.qty'))$('cQty').value=store.get('gold.qty');
 setSide(side);
 
 /* ---------- alerts ---------- */
+/* Alert sound. iPhone mutes Web Audio in silent mode and pauses it whenever the
+   app goes to the background, so the beep is a short WAV played by an <audio>
+   element (plays in silent mode, uses the media volume). It is unlocked on the
+   first touch so later automatic alerts can sound too. */
+const sfx=(()=>{
+  const sr=22050,tones=[880,660,880],len=Math.round(sr*.35),gap=Math.round(sr*.1),n=tones.length*(len+gap);
+  const buf=new ArrayBuffer(44+n*2),v=new DataView(buf);let o=0;
+  const str=x=>{for(const c of x)v.setUint8(o++,c.charCodeAt(0))},u32=x=>{v.setUint32(o,x,true);o+=4},u16=x=>{v.setUint16(o,x,true);o+=2};
+  str('RIFF');u32(36+n*2);str('WAVE');str('fmt ');u32(16);u16(1);u16(1);u32(sr);u32(sr*2);u16(2);u16(16);str('data');u32(n*2);
+  for(const f of tones){for(let i=0;i<len;i++){const a=Math.min(1,i/80)*Math.exp(-i/(len/5));v.setInt16(o,Math.round(Math.sin(2*Math.PI*f*i/sr)*a*0.6*32767),true);o+=2}o+=gap*2}
+  const el=new Audio(URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));el.preload='auto';el.setAttribute('playsinline','');
+  return el;
+})();
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+let sfxReady=false;
+function unlockSound(){
+  if(sfxReady)return;sfx.muted=true;
+  sfx.play().then(()=>{if(sfx.muted){sfx.pause();sfx.currentTime=0;sfx.muted=false}sfxReady=true}).catch(()=>{sfx.muted=false});
+}
+for(const ev of ['pointerdown','touchend','keydown'])document.addEventListener(ev,unlockSound,{capture:true,passive:true});
+function webBeep(){
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume();let t=audio.currentTime+.02;for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=i%2?660:880;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.36);t+=.45}}catch(e){}
+}
 function beep(){
   if(!soundOn)return;
-  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();let t=audio.currentTime;for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=i%2?660:880;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.36);t+=.45}}catch(e){}
+  try{sfx.muted=false;sfx.currentTime=0;const p=sfx.play();if(p&&p.catch)p.catch(()=>{webBeep();$('nmsg').textContent='المتصفح منع الصوت. اكبس على الشاشة مرة، وبعدها بيشتغل.'})}catch(e){webBeep()}
 }
 function popUp(s,d){
   const p=$('pop');p.className='pop on '+(s==='wait'?'buy':s);p.style.background=s==='wait'?'#555':'';
