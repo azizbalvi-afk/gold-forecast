@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Archivo:wdth,wght@112,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e5e5e5,#2a2a2a);--gold:light-dark(#a87b00,#e0b43a);--buy:light-dark(#0a7d3b,#3ccf7a);--sell:#e4002b;--wait:light-dark(#555,#aaa);--card:light-dark(#f6f6f4,#171717)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e5e5e5,#2a2a2a);--gold:light-dark(#a87b00,#e0b43a);--buy:light-dark(#0a7d3b,#3ccf7a);--sell:#e4002b;--wait:light-dark(#555,#aaa);--card:light-dark(#f6f6f4,#171717);--buyBg:light-dark(#e8f6ee,#0f2a1b);--sellBg:light-dark(#fdeaee,#2d1016)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
@@ -19,9 +19,12 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 h1{font-size:20px;margin:0;font-weight:700}
 .upd{color:var(--mut);font-size:14px}
 .num{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;direction:ltr;unicode-bidi:isolate}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{flex:none;padding:6px 12px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+html{scroll-padding-top:60px}
 
 /* flashing alert */
-.alert{display:block;width:100%;border:0;border-radius:0;padding:18px 12px;text-align:center;font:700 clamp(30px,8vw,64px)/1.1 "IBM Plex Sans Arabic",sans-serif;color:#fff;cursor:pointer;letter-spacing:0}
+.alert{display:block;width:100%;border:0;border-radius:0;padding:16px 12px;text-align:center;font:700 clamp(30px,8vw,64px)/1.1 "IBM Plex Sans Arabic",sans-serif;color:#fff;cursor:pointer}
 .alert small{display:block;font-size:16px;font-weight:500;margin-top:6px;opacity:.95}
 .alert.buy{background:#0a7d3b;animation:flashB 1s steps(1) infinite}
 .alert.sell{background:#e4002b;animation:flashS 1s steps(1) infinite}
@@ -29,18 +32,26 @@ h1{font-size:20px;margin:0;font-weight:700}
 @keyframes flashB{0%{background:#0a7d3b}50%{background:#22c55e}}
 @keyframes flashS{0%{background:#e4002b}50%{background:#ff5a5a}}
 
+/* live price */
+.live{padding:18px 0;border-bottom:1px solid var(--line);background:var(--card)}
+.live .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.live .lbl{color:var(--mut);font-size:14px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut);display:inline-block}
+.dot.on{background:#22c55e;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+.lp{font-size:clamp(46px,11vw,84px);line-height:1;transition:color .4s}
+.lp.up{color:var(--buy)}.lp.dn{color:var(--sell)}
+.lchg{font-size:18px;text-align:end}
+.lsrc{grid-column:1/-1;color:var(--mut);font-size:13px}
+
 .hero{padding:22px 0 30px;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.art{width:100%;max-width:520px;height:auto;display:block;margin-inline:auto}
-.art .glow{transition:fill .6s}
+.art{width:100%;max-width:480px;height:auto;display:block;margin-inline:auto}
 .sig{font-size:clamp(60px,15vw,128px);line-height:1;font-weight:700;margin:0}
 .sig.buy{color:var(--buy)}.sig.sell{color:var(--sell)}.sig.wait{color:var(--wait)}
 .headline{font-size:clamp(19px,2.8vw,24px);line-height:1.4;margin:10px 0 8px;font-weight:500}
 .meta{color:var(--mut);font-size:15px}
-.pr{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:14px}
-.price{font-size:clamp(40px,8vw,64px);line-height:1}
-.chg{font-size:18px}
 .gauge{margin-top:18px}
 .bar{position:relative;height:14px;border-radius:7px;background:linear-gradient(to left,var(--buy),light-dark(#ddd,#333) 50%,var(--sell))}
 .mark{position:absolute;top:-7px;width:4px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(50%);transition:right 1s}
@@ -56,30 +67,79 @@ button[aria-pressed=true]{background:var(--gold);color:#111}
 .next b{color:var(--gold)}
 .cd{font-size:22px}
 
-section{padding:30px 0;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 16px}
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.f{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.f .ic{width:36px;height:36px}
-.f b{font-weight:700}
-.f p{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px;display:none}
-.f.open p{display:block}
-.dots{display:flex;gap:3px;direction:ltr}
-.dots i{width:16px;height:10px;border-radius:2px;background:var(--line)}
+
+/* balance of forces */
+.tug{margin:6px 0 22px}
+.tug .tb{display:flex;height:34px;border-radius:17px;overflow:hidden;background:var(--line)}
+.tug .tb span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;transition:flex-grow 1s;min-width:0;white-space:nowrap;overflow:hidden}
+.tug .up{background:#0a7d3b}.tug .dn{background:#e4002b}
+.tug .tl{display:flex;justify-content:space-between;margin-top:8px;font-weight:700}
+.tug .tl .u{color:var(--buy)}.tug .tl .d{color:var(--sell)}
+.verdict{font-size:clamp(20px,3vw,26px);font-weight:700;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:20px}
+.col.u h3{color:var(--buy)}.col.d h3{color:var(--sell)}
+.fc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:14px;border-radius:12px;margin-bottom:10px}
+.col.u .fc{background:var(--buyBg)}.col.d .fc{background:var(--sellBg)}
+.fc .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+.fc .ic svg{width:26px;height:26px}
+.fc .nm{font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fc .pw{font-size:13px;font-weight:500;padding:2px 8px;border-radius:10px;background:var(--bg);white-space:nowrap}
+.fc p{grid-column:2;margin:0;font-size:15px}
+.neutral{margin-top:6px;color:var(--mut);font-size:15px}
+.neutral b{color:var(--ink)}
+
+/* ladder */
+.ladwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.ladwrap{grid-template-columns:minmax(0,1fr)}}
+.ladder svg{width:100%;height:360px;display:block;direction:ltr}
+.dist{display:grid;gap:10px}
+.dist div{background:var(--card);border-radius:10px;padding:12px 14px}
+.dist b{font-size:22px}
+
+/* events */
 .ev{background:var(--card);padding:16px;border-radius:12px}
 .ev .d{color:var(--gold);font-weight:700}
 .ev h3{margin:4px 0 8px;font-size:19px}
-.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0 0 8px;font-size:15px}
+.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0 0 10px;font-size:15px}
 .ev dt{color:var(--mut)}.ev dd{margin:0}
-.ev .if{font-size:14px;margin:4px 0}
+.ev .wi{display:flex;gap:6px;flex-wrap:wrap}
+.ev .wi button{min-height:38px;padding:0 12px;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.ev .wi button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.ev .ans{margin:10px 0 0;padding:10px 12px;border-radius:8px;font-weight:500;display:none}
+.ev .ans.on{display:block}
+.ev .ans.g{background:var(--buyBg);color:var(--buy)}.ev .ans.r{background:var(--sellBg);color:var(--sell)}.ev .ans.n{background:var(--bg)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc form{display:grid;gap:12px}
+.calc label{display:grid;gap:4px;font-size:15px;color:var(--mut)}
+.calc input{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:right}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;background:var(--card);color:var(--ink)}
+.seg button[aria-pressed=true].b{background:#0a7d3b;color:#fff}
+.seg button[aria-pressed=true].s{background:#e4002b;color:#fff}
+.res{display:grid;gap:10px;align-content:start}
+.res div{background:var(--card);border-radius:10px;padding:14px}
+.res b{font-size:28px;display:block}
+.res .g{color:var(--buy)}.res .r{color:var(--sell)}
+
 .odds .r{display:grid;grid-template-columns:8em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
 .odds .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
 .odds .t span{display:block;height:100%;background:var(--gold);transition:width 1s}
-.lv{display:flex;flex-wrap:wrap;gap:10px}
-.lv span{padding:6px 12px;border-radius:6px;background:var(--card);font-size:15px}
 .chart{position:relative}
 .chart svg{width:100%;height:240px;display:block;direction:ltr}
 .tip{position:absolute;top:6px;left:6px;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;pointer-events:none;display:none}
+.tv{height:460px;border-radius:12px;overflow:hidden;background:var(--card)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{min-height:38px;background:var(--card);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{color:var(--mut);font-weight:500}
@@ -90,7 +150,6 @@ th{color:var(--mut);font-weight:500}
 footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 .scroll{overflow-x:auto}
 
-/* full-screen alert on change */
 .pop{position:fixed;inset:0;z-index:9;display:none;place-items:center;text-align:center;color:#fff;padding:24px}
 .pop.on{display:grid}
 .pop.buy{background:#0a7d3b;animation:flashB .8s steps(1) infinite}
@@ -99,27 +158,39 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 .pop p{font-size:20px;max-width:34em;margin:14px auto}
 .pop button{background:#fff;color:#111;margin-top:10px}
 
-@media(prefers-reduced-motion:reduce){.alert,.pop{animation:none!important}.mark,.odds .t span{transition:none}}
+@media(prefers-reduced-motion:reduce){.alert,.pop,.dot.on{animation:none!important}.mark,.odds .t span,.tug .tb span,.lp{transition:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
-</style></head>
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap"><h1>توقع أسعار الذهب · XAU/USD</h1><span class="upd" id="upd">عم يحمّل آخر تحليل…</span></div></header>
 
 <button class="alert wait" id="alert" type="button" aria-live="assertive">…</button>
+
+<div class="live"><div class="wrap">
+  <div>
+    <div class="lbl"><span class="dot" id="ldot"></span><span id="llbl">سعر الذهب الحالي</span></div>
+    <div class="lp num" id="lp">—</div>
+  </div>
+  <div class="lchg num" id="lchg"></div>
+  <div class="lsrc" id="lsrc">عم يتصل بالسوق…</div>
+</div></div>
+
+<nav class="scroll" aria-label="أقسام الصفحة">
+  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#hist-sec">السجل</a>
+</nav>
 
 <div class="hero"><div class="wrap">
   <div>
     <p class="sig wait" id="sig">…</p>
     <p class="headline" id="headline"></p>
     <p class="meta" id="meta"></p>
-    <div class="pr"><span class="price num" id="price">—</span><span class="chg num" id="chg"></span></div>
     <div class="gauge">
       <div class="bar"><div class="mark" id="mark" style="right:50%"></div></div>
       <div class="ends"><span>شراء قوي +100</span><span>انتظار 0</span><span>−100 بيع قوي</span></div>
-      <div class="meta" style="margin-top:6px">قوة الإشارة: <b class="num" id="score">0</b> · الثقة: <b id="conf">—</b></div>
+      <div class="meta" style="margin-top:6px">قوة الإشارة: <b class="num" id="score">0</b> · الثقة: <b id="conf">—</b> · سعر وقت التحليل: <b class="num" id="aprice">—</b></div>
     </div>
     <div class="tools">
-      <button type="button" id="notif" aria-pressed="false">🔔 فعّل التنبيهات</button>
+      <button type="button" id="notif" aria-pressed="false">فعّل التنبيهات</button>
       <button type="button" class="ghost" id="sound" aria-pressed="false">صوت التنبيه</button>
       <button type="button" class="ghost" id="test">جرّب التنبيه</button>
     </div>
@@ -129,47 +200,89 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
     <defs>
       <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe08a"/><stop offset=".45" stop-color="#e2b23a"/><stop offset="1" stop-color="#a87b00"/></linearGradient>
       <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8951c"/><stop offset="1" stop-color="#7a5600"/></linearGradient>
-      <radialGradient id="halo"><stop offset="0" class="glow" id="haloC" stop-color="#999" stop-opacity=".45"/><stop offset="1" stop-color="#999" stop-opacity="0"/></radialGradient>
+      <radialGradient id="halo"><stop offset="0" id="haloC" stop-color="#999" stop-opacity=".45"/><stop offset="1" stop-color="#999" stop-opacity="0"/></radialGradient>
     </defs>
     <ellipse cx="260" cy="210" rx="250" ry="170" fill="url(#halo)"/>
-    <g id="bars">
-      <g transform="translate(70 230)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">999.9</text></g>
-      <g transform="translate(260 230)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">1 KG</text></g>
-      <g transform="translate(165 150)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">AU</text></g>
-    </g>
-    <g id="arrow" transform="translate(410 70)">
-      <circle r="46" id="arrC" fill="#888"/>
-      <path id="arrP" d="M-18 0h36" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>
-    </g>
+    <g transform="translate(70 230)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">999.9</text></g>
+    <g transform="translate(260 230)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">1 KG</text></g>
+    <g transform="translate(165 150)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">AU</text></g>
+    <g transform="translate(410 70)"><circle r="46" id="arrC" fill="#888"/><path id="arrP" d="M-18 0h36" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
     <g fill="#f0c64a"><path d="M95 120l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M455 200l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M60 210l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
   </svg>
 </div></div>
 
 <div class="next" id="nextBox" hidden><div class="wrap"><span>الخبر المهم الجاي:</span><b id="nextName"></b><span class="cd num" id="cd"></span></div></div>
 
-<section><div class="wrap">
-  <h2>حركة السعر والإشارات</h2>
-  <p class="meta">كل نقطة تحديث. لونها حسب الإشارة وقتها. المس أي نقطة لتشوف تفاصيلها.</p>
-  <div class="chart"><svg id="chart"></svg><div class="tip" id="tip"></div></div>
-</div></section>
-
-<section><div class="wrap">
+<section id="why"><div class="wrap">
   <h2>ليش هالإشارة؟</h2>
-  <p class="meta">المس أي عامل لتقرا التفاصيل.</p>
-  <div id="factors" class="grid"></div>
+  <p class="verdict" id="verdict"></p>
+  <p class="lead">كل عامل بيأثر على الذهب يا بيدفعه لفوق يا لتحت. الشريط بيبين مين أقوى هلأ.</p>
+  <div class="tug">
+    <div class="tb"><span class="up" id="tUp"></span><span class="dn" id="tDn"></span></div>
+    <div class="tl"><span class="u" id="tUl"></span><span class="d" id="tDl"></span></div>
+  </div>
+  <div class="cols">
+    <div class="col u"><h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg>بيدفع الذهب لفوق</h3><div id="fUp"></div></div>
+    <div class="col d"><h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg>بيدفع الذهب لتحت</h3><div id="fDn"></div></div>
+  </div>
+  <p class="neutral" id="fNe"></p>
 </div></section>
 
-<section><div class="wrap">
-  <h2>مستويات مهمة</h2>
-  <div class="lv" id="levels"></div>
+<section id="ladder"><div class="wrap">
+  <h2>وين السعر هلأ؟</h2>
+  <p class="lead">السعر الحالي بالنسبة لمستويات الدعم والمقاومة. الخط الذهبي بيتحرك مع السعر المباشر.</p>
+  <div class="ladwrap">
+    <div class="ladder"><svg id="lad"></svg></div>
+    <div class="dist" id="dist"></div>
+  </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2>الأخبار الجاية والمتوقع منها</h2>
+<section id="chart-sec"><div class="wrap">
+  <h2>الشارت المباشر</h2>
+  <div class="tabs" role="group" aria-label="نوع الشارت">
+    <button type="button" id="tabLive" aria-pressed="true">شارت السوق المباشر</button>
+    <button type="button" id="tabSig" aria-pressed="false">السعر مع إشاراتنا</button>
+  </div>
+  <div id="paneLive"><div class="tv" id="tv"><p class="empty" style="padding:16px">عم يحمّل الشارت…</p></div></div>
+  <div id="paneSig" hidden>
+    <p class="meta">كل نقطة تحديث. لونها حسب الإشارة وقتها. المس أي نقطة لتشوف تفاصيلها.</p>
+    <div class="chart"><svg id="chart"></svg><div class="tip" id="tip"></div></div>
+  </div>
+</div></section>
+
+<section id="lead-sec"><div class="wrap">
+  <h2>المؤشرات المبكرة</h2>
+  <p class="lead">هاي البيانات بتطلع قبل الأخبار الرسمية وبتلمّح شو رح يكون الرقم. إذا اختلفت عن توقع السوق، غالباً الذهب بيبلش يتحرك قبل الخبر.</p>
+  <div id="leads" class="grid"></div>
+</div></section>
+
+<section id="news"><div class="wrap">
+  <h2>قبل ما تنزل الأخبار</h2>
+  <p class="lead">الأسعار بتسبق الأخبار. لهيك المساعد بيقارن المؤشرات المبكرة (تقديرات لحظية، أسواق التنبؤ، بيانات بتطلع قبل) مع توقع السوق، ليعرف إذا الرقم رح يطلع مفاجأة قبل ما ينزل. وفيك تجرب بنفسك: اختار شو ممكن يطلع الرقم وشوف شو بيصير بالذهب.</p>
   <div id="events" class="grid"></div>
 </div></section>
 
-<section><div class="wrap grid">
+<section id="calc"><div class="wrap">
+  <h2>حاسبة الصفقة</h2>
+  <p class="lead">قبل ما تفوت، شوف قديش ممكن تربح أو تخسر. القيم الأولية مأخوذة من السعر الحالي والمستويات.</p>
+  <div class="calc">
+    <form id="cf">
+      <div class="seg" role="group" aria-label="نوع الصفقة"><button type="button" class="b" id="cBuy" aria-pressed="true">شراء</button><button type="button" class="s" id="cSell" aria-pressed="false">بيع</button></div>
+      <label>الكمية (أونصة)<input id="cQty" type="number" inputmode="decimal" step="0.01" min="0" value="1"></label>
+      <label>سعر الدخول<input id="cIn" type="number" inputmode="decimal" step="0.01"></label>
+      <label>وقف الخسارة<input id="cSl" type="number" inputmode="decimal" step="0.01"></label>
+      <label>الهدف<input id="cTp" type="number" inputmode="decimal" step="0.01"></label>
+      <button type="button" class="ghost" id="cReset">رجّع القيم من السعر الحالي</button>
+    </form>
+    <div class="res">
+      <div>الخسارة إذا ضرب وقف الخسارة<b class="num r" id="rL">—</b></div>
+      <div>الربح إذا وصل للهدف<b class="num g" id="rP">—</b></div>
+      <div>نسبة الربح للمخاطرة<b class="num" id="rR">—</b><span class="meta" id="rNote"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="fed-sec"><div class="wrap grid">
   <div class="odds">
     <h2 id="fedT">قرار الفيدرالي الجاي</h2>
     <div id="fed"></div>
@@ -177,11 +290,11 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   </div>
   <div>
     <h2>توقعات البنوك الكبرى</h2>
-    <table class="stack"><thead><tr><th>البنك</th><th>الهدف</th><th>المدة</th></tr></thead><tbody id="banks"></tbody></table>
+    <table class="stack"><thead><tr><th>البنك</th><th>الهدف</th><th>المدة</th><th>عن السعر الحالي</th></tr></thead><tbody id="banks"></tbody></table>
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="hist-sec"><div class="wrap">
   <h2>سجل الإشارات</h2>
   <div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>الإشارة</th><th>القوة</th><th>السعر</th></tr></thead><tbody id="hist"></tbody></table></div>
 </div></section>
@@ -198,7 +311,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   <ul class="src" id="used"></ul>
 </div></section>
 
-<footer><div class="wrap">الصفحة بتجيب آخر تحليل كل دقيقتين. التحليل نفسه بيتحدّث كل ساعة أيام التداول (الاثنين لـ الجمعة، بتوقيت تركيا).</div></footer>
+<footer><div class="wrap">السعر المباشر بيتحدّث لحظياً. التحليل بيتحدّث كل ساعة أيام التداول (الاثنين لـ الجمعة، بتوقيت تركيا)، والصفحة بتجيبه كل دقيقتين. الشارت من TradingView.</div></footer>
 
 <div class="pop" id="pop" role="alertdialog" aria-modal="true" aria-labelledby="popBig">
   <div><div class="big" id="popBig"></div><p id="popTxt"></p><button type="button" id="popClose">تمام، شفته</button></div>
@@ -214,15 +327,16 @@ const CALL={buy:'اشتري',sell:'بيع',wait:'انتظر'};
 const COL={buy:'#0a7d3b',sell:'#e4002b',wait:'#888'};
 const CONF={low:'منخفضة',medium:'متوسطة',high:'عالية'};
 const sigOf=s=>['buy','sell','wait'].includes(s)?s:'wait';
+const N=v=>{const n=Number(v);return isFinite(n)?n:null};
 const fmtT=t=>{try{return new Date(t).toLocaleString('ar',{timeZone:'Europe/Istanbul',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return t}};
-const money=n=>n==null||n===''||!isFinite(Number(n))?'—':'$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const money=(n,d=2)=>N(n)==null?'—':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const ICONS={'الفائدة':'M6 30V14M14 30V8M22 30V18M30 30V4','الدولار':'M18 4v28M24 10c-2-3-12-3-12 2s12 4 12 9-10 5-12 2','السندات':'M6 6h24v24H6zM10 12h16M10 18h16M10 24h10','صناديق':'M6 14h24v16H6zM10 14V8h16v6','الوظائف':'M12 12a5 5 0 1 0 12 0a5 5 0 1 0-12 0M6 32c2-8 22-8 24 0','البنوك':'M4 14L18 5l14 9M7 14v14M13 14v14M23 14v14M29 14v14M4 30h28','الفني':'M4 28l8-10 7 6 13-16','توقعات':'M6 30h24M10 26V16M18 26V10M26 26V6','الجيو':'M18 4a14 14 0 1 0 0 28a14 14 0 1 0 0-28M4 18h28M18 4c-6 8-6 20 0 28M18 4c6 8 6 20 0 28','default':'M18 4a14 14 0 1 0 0 28a14 14 0 1 0 0-28M18 10v10l6 4'};
 const iconFor=n=>{for(const k in ICONS)if(String(n).includes(k))return ICONS[k];return ICONS.default};
-let D=null,H=null,audio=null,soundOn=store.get('gold.sound')==='1';
+let D=null,H=null,audio=null,soundOn=store.get('gold.sound')==='1',live=null,liveOpen=null,nextEv=null;
+const price=()=>live??N(D&&D.price);
 
-function dots(s){s=Math.max(-2,Math.min(2,Number(s)||0));let h='';for(let i=-2;i<=2;i++){if(i===0)continue;const on=(s>0&&i>0&&i<=s)||(s<0&&i<0&&i>=s);h+=`<i style="${on?'background:'+(s>0?'var(--buy)':'var(--sell)'):''}"></i>`}return h}
-
+/* ---------- analysis ---------- */
 function setAlert(s,sc){
   const a=$('alert');a.className='alert '+s;
   const strong=Math.abs(sc)>=60?' بقوة':'';
@@ -233,80 +347,190 @@ function setArt(s){
   $('haloC').setAttribute('stop-color',COL[s]);$('arrC').setAttribute('fill',COL[s]);
   $('arrP').setAttribute('d',s==='buy'?'M0 22V-20M-16 -4L0 -20L16 -4':s==='sell'?'M0 -22V20M-16 4L0 20L16 4':'M-18 0h36');
 }
+function factorCard(f){
+  const v=Math.abs(N(f.score)||0),pw=v>=2?'تأثير قوي':'تأثير متوسط',c=N(f.score)>0?'var(--buy)':'var(--sell)';
+  return `<div class="fc"><span class="ic"><svg viewBox="0 0 36 36" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${iconFor(f.name)}"/></svg></span><div class="nm"><span>${esc(f.name)}</span><span class="pw">${pw}</span></div><p>${esc(f.note)}</p></div>`;
+}
+function renderWhy(d){
+  const fs=d.factors||[],up=fs.filter(f=>N(f.score)>0).sort((a,b)=>b.score-a.score),dn=fs.filter(f=>N(f.score)<0).sort((a,b)=>a.score-b.score),ne=fs.filter(f=>!N(f.score));
+  const su=up.reduce((a,f)=>a+Number(f.score),0),sd=dn.reduce((a,f)=>a-Number(f.score),0),tot=su+sd||1;
+  $('tUp').style.flexGrow=su||0.0001;$('tDn').style.flexGrow=sd||0.0001;
+  $('tUp').textContent=su?Math.round(su/tot*100)+'%':'';$('tDn').textContent=sd?Math.round(sd/tot*100)+'%':'';
+  $('tUl').textContent='قوى الصعود: '+su;$('tDl').textContent='قوى الهبوط: '+sd;
+  $('verdict').textContent=su===sd?'القوتين متعادلين، لهيك الأفضل تستنى.':su>sd?(su-sd>=3?'قوى الصعود أقوى بوضوح.':'قوى الصعود أقوى شوي، بس مش كفاية لإشارة شراء واضحة.'):(sd-su>=3?'قوى الهبوط أقوى بوضوح.':'قوى الهبوط أقوى شوي، بس مش كفاية لإشارة بيع واضحة.');
+  $('fUp').innerHTML=up.map(factorCard).join('')||'<p class="empty">ما في عوامل إيجابية هلأ</p>';
+  $('fDn').innerHTML=dn.map(factorCard).join('')||'<p class="empty">ما في عوامل سلبية هلأ</p>';
+  $('fNe').innerHTML=ne.length?'<b>محايد:</b> '+ne.map(f=>esc(f.name)+' ('+esc(f.note)+')').join(' · '):'';
+}
+function edge(e){
+  const x=e.edge;if(!x||!x.dir)return '';
+  const DIR={above:'أعلى من المتوقع',below:'أقل من المتوقع',inline:'متل المتوقع تقريباً'};
+  const g=x.gold==='up'?'g':x.gold==='down'?'r':'n',gt=x.gold==='up'?'إيجابي للذهب':x.gold==='down'?'سلبي للذهب':'تأثير محدود';
+  return `<div class="ans on ${g}" style="margin:0 0 10px"><b>توقع المساعد قبل الخبر:</b> الرقم غالباً رح يطلع ${DIR[x.dir]||esc(x.dir)} · ${gt}${x.conf?` · ثقة ${esc(CONF[x.conf]||x.conf)}`:''}<br><span style="font-weight:400">${esc(x.why||'')}</span></div>`;
+}
+function renderEvents(evs){
+  $('events').innerHTML=evs.map((e,i)=>`<div class="ev"><div class="d">${esc(e.date)}</div><h3>${esc(e.name)}</h3><dl><dt>المتوقع</dt><dd>${esc(e.forecast||'لسا ما انتشر')}</dd><dt>السابق</dt><dd>${esc(e.previous||'—')}</dd>${e.nowcast?`<dt>تقدير مبكر</dt><dd>${esc(e.nowcast)}</dd>`:''}</dl>${edge(e)}<div class="wi" role="group" aria-label="شو لو"><button type="button" data-e="${i}" data-k="ifAbove" aria-pressed="false">طلع أعلى من المتوقع</button><button type="button" data-e="${i}" data-k="ifBelow" aria-pressed="false">طلع أقل من المتوقع</button></div><p class="ans" id="ans${i}"></p></div>`).join('')||'<p class="empty">ما في أخبار مهمة قريبة</p>';
+}
+$('events').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-e]');if(!b||!D)return;
+  const i=+b.dataset.e,ev=(D.events||[])[i];if(!ev)return;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const t=String(ev[b.dataset.k]||'ما في توقع واضح لهالحالة.'),a=$('ans'+i);
+  a.textContent=t;a.className='ans on '+(/إيجابي/.test(t)?'g':/سلبي/.test(t)?'r':'n');
+});
 function render(d){
   if(!d){$('upd').textContent='لسا ما في تحليل محفوظ';return}
-  const s=sigOf(d.signal),sc=Math.max(-100,Math.min(100,Math.round(Number(d.score)||0)));
+  const s=sigOf(d.signal),sc=Math.max(-100,Math.min(100,Math.round(N(d.score)||0)));
   setAlert(s,sc);setArt(s);
   $('sig').className='sig '+s;$('sig').textContent=LBL[s];
-  $('headline').textContent=d.headline||'';
-  $('meta').textContent=d.summary||'';
-  $('upd').textContent='آخر تحديث: '+fmtT(d.updatedAt);
-  $('price').textContent=money(d.price);
-  const c=Number(d.change24h);$('chg').textContent=isFinite(c)?(c>=0?'+':'')+c.toFixed(2)+'% خلال 24 ساعة':'';
-  $('chg').style.color=c>=0?'var(--buy)':'var(--sell)';
-  $('score').textContent=(sc>0?'+':'')+sc;
-  $('mark').style.right=(50-sc/2)+'%';
+  $('headline').textContent=d.headline||'';$('meta').textContent=d.summary||'';
+  $('upd').textContent='آخر تحليل: '+fmtT(d.updatedAt);
+  $('aprice').textContent=money(d.price);
+  $('score').textContent=(sc>0?'+':'')+sc;$('mark').style.right=(50-sc/2)+'%';
   $('conf').textContent=CONF[d.confidence]||d.confidence||'—';
-  $('factors').innerHTML=(d.factors||[]).map(f=>`<div class="f" tabindex="0" role="button" aria-expanded="false"><svg class="ic" viewBox="0 0 36 36" fill="none" stroke="${Number(f.score)>0?'var(--buy)':Number(f.score)<0?'var(--sell)':'var(--mut)'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${iconFor(f.name)}"/></svg><b>${esc(f.name)}</b><span class="dots">${dots(f.score)}</span><p>${esc(f.note)}</p></div>`).join('')||'<p class="empty">—</p>';
-  const L=d.levels||{};
-  $('levels').innerHTML=[...(L.resistance||[]).map(v=>`<span>مقاومة <b class="num">${esc(money(v))}</b></span>`),...(L.support||[]).map(v=>`<span>دعم <b class="num">${esc(money(v))}</b></span>`),L.note?`<span>${esc(L.note)}</span>`:''].join('');
-  const evs=d.events||[];
-  $('events').innerHTML=evs.map(e=>`<div class="ev"><div class="d">${esc(e.date)}</div><h3>${esc(e.name)}</h3><dl><dt>المتوقع</dt><dd>${esc(e.forecast||'لسا ما انتشر')}</dd><dt>السابق</dt><dd>${esc(e.previous||'—')}</dd>${e.nowcast?`<dt>تقدير مبكر</dt><dd>${esc(e.nowcast)}</dd>`:''}</dl>${e.ifAbove?`<p class="if">إذا طلع أعلى: ${esc(e.ifAbove)}</p>`:''}${e.ifBelow?`<p class="if">إذا طلع أقل: ${esc(e.ifBelow)}</p>`:''}</div>`).join('')||'<p class="empty">ما في أخبار مهمة قريبة</p>';
+  renderWhy(d);
+  const evs=d.events||[];renderEvents(evs);
   nextEv=evs.find(e=>e.at&&Date.parse(e.at)>Date.now())||null;
   $('nextBox').hidden=!nextEv&&!evs[0];
   $('nextName').textContent=nextEv?nextEv.name:(evs[0]?evs[0].name+' · '+evs[0].date:'');
   tick();
   const F=d.fed||{};$('fedT').textContent='قرار الفيدرالي · '+(F.date||'');
-  $('fed').innerHTML=(F.odds||[]).map(o=>{const p=Math.max(0,Math.min(100,Number(o.p)||0));return `<div class="r"><span>${esc(o.label)}</span><div class="t"><span style="width:${p}%"></span></div><b class="num">${p}%</b></div>`}).join('');
+  $('fed').innerHTML=(F.odds||[]).map(o=>{const p=Math.max(0,Math.min(100,N(o.p)||0));return `<div class="r"><span>${esc(o.label)}</span><div class="t"><span style="width:${p}%"></span></div><b class="num">${p}%</b></div>`}).join('');
   $('fedSrc').textContent=F.note||'';
-  $('banks').innerHTML=(d.banks||[]).map(b=>`<tr><td>${esc(b.name)}</td><td class="num">${esc(money(b.target))}</td><td>${esc(b.horizon)}</td></tr>`).join('');
+  $('leads').innerHTML=(d.leading||[]).map(x=>{const c=x.gold==='up'?'var(--buy)':x.gold==='down'?'var(--sell)':'var(--mut)',t=x.gold==='up'?'بيلمّح لصعود الذهب':x.gold==='down'?'بيلمّح لهبوط الذهب':'محايد';return `<div class="ev" style="border-top:4px solid ${c}"><h3>${esc(x.name)}</h3><dl><dt>القراءة</dt><dd class="num" style="text-align:start">${esc(x.value||'—')}</dd><dt>توقع السوق</dt><dd>${esc(x.consensus||'—')}</dd><dt>لأي خبر</dt><dd>${esc(x.for||'—')}</dd></dl><p style="margin:0;color:${c};font-weight:700">${t}</p><p class="meta" style="margin:4px 0 0">${esc(x.note||'')}</p></div>`}).join('')||'<p class="empty">رح تظهر هون بالتحديث الجاي.</p>';
+  renderBanks();
   $('used').innerHTML=(d.sources||[]).map(x=>`<li>${okUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</li>`).join('');
+  drawLadder();calcDefaults(false);
 }
-let nextEv=null;
+function renderBanks(){
+  if(!D)return;const p=price();
+  $('banks').innerHTML=(D.banks||[]).map(b=>{const t=N(b.target),pct=t&&p?((t-p)/p*100):null;return `<tr><td>${esc(b.name)}</td><td class="num">${esc(money(t,0))}</td><td>${esc(b.horizon)}</td><td class="num" style="color:${pct>=0?'var(--buy)':'var(--sell)'}">${pct==null?'—':(pct>=0?'+':'')+pct.toFixed(1)+'%'}</td></tr>`}).join('');
+}
 function tick(){
   if(!nextEv){$('cd').textContent='';return}
-  let ms=Date.parse(nextEv.at)-Date.now();if(ms<0){$('cd').textContent='هلأ';return}
+  const ms=Date.parse(nextEv.at)-Date.now();if(ms<0){$('cd').textContent='هلأ';return}
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
   $('cd').textContent=(d?d+' يوم ':'')+h+' ساعة '+m+' دقيقة';
 }
 setInterval(tick,30000);
 
+/* ---------- ladder ---------- */
+function drawLadder(){
+  const svg=$('lad');if(!D)return;
+  const L=D.levels||{},res=(L.resistance||[]).map(N).filter(v=>v!=null),sup=(L.support||[]).map(N).filter(v=>v!=null),p=price();
+  if(!p||(!res.length&&!sup.length)){svg.innerHTML='';$('dist').innerHTML='';return}
+  const all=[...res,...sup,p],lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.08||10,a=lo-pad,b=hi+pad;
+  const W=svg.clientWidth||400,Ht=360,Y=v=>14+(b-v)/(b-a)*(Ht-28);
+  svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
+  const line=(v,c,t)=>`<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="2" stroke-dasharray="6 5"/><text x="6" y="${Y(v)-6}" font-size="13" fill="${c}" font-weight="700">${esc(t)} ${esc(money(v,0))}</text>`;
+  svg.innerHTML=`<rect x="0" y="${Y(Math.max(...res,p))}" width="${W}" height="${Math.max(0,Y(p)-Y(Math.max(...res,p)))}" fill="#0a7d3b" opacity=".06"/><rect x="0" y="${Y(p)}" width="${W}" height="${Math.max(0,Y(Math.min(...sup,p))-Y(p))}" fill="#e4002b" opacity=".06"/>`+res.map(v=>line(v,'#0a7d3b','مقاومة')).join('')+sup.map(v=>line(v,'#e4002b','دعم')).join('')+`<line x1="0" x2="${W}" y1="${Y(p)}" y2="${Y(p)}" stroke="#c8951c" stroke-width="4"/><circle cx="${W-20}" cy="${Y(p)}" r="9" fill="#c8951c"/><text x="${W-36}" y="${Y(p)+22}" text-anchor="end" font-size="15" font-weight="800" fill="#c8951c">الآن ${esc(money(p))}</text>`;
+  const nr=res.filter(v=>v>p).sort((x,y)=>x-y)[0],ns=sup.filter(v=>v<p).sort((x,y)=>y-x)[0];
+  $('dist').innerHTML=(nr?`<div>لأقرب مقاومة <b class="num" style="color:var(--buy)">+${esc((nr-p).toFixed(2))}$</b><span class="meta">${esc(money(nr,0))}: إذا اخترقها السعر بيصير إيجابي</span></div>`:'<div>السعر فوق كل المقاومات المعروفة</div>')+(ns?`<div>لأقرب دعم <b class="num" style="color:var(--sell)">−${esc((p-ns).toFixed(2))}$</b><span class="meta">${esc(money(ns,0))}: إذا كسره السعر بيصير سلبي</span></div>`:'<div>السعر تحت كل الدعوم المعروفة</div>')+(L.note?`<div class="meta">${esc(L.note)}</div>`:'');
+}
+new ResizeObserver(drawLadder).observe($('lad'));
+
+/* ---------- live price ---------- */
+function setLive(p,src){
+  const prev=live;live=p;
+  const el=$('lp');el.textContent=money(p);
+  if(prev!=null&&p!==prev){el.classList.remove('up','dn');el.classList.add(p>prev?'up':'dn')}
+  $('ldot').classList.add('on');
+  if(liveOpen){const c=(p-liveOpen)/liveOpen*100;$('lchg').textContent=(c>=0?'+':'')+c.toFixed(2)+'% · '+(p-liveOpen>=0?'+':'')+(p-liveOpen).toFixed(2)+'$ خلال 24 ساعة';$('lchg').style.color=c>=0?'var(--buy)':'var(--sell)'}
+  $('lsrc').textContent='مباشر من '+src+' · سعر PAXG اللي بيتبع سعر أونصة الذهب، ممكن يفرق عن سعر البورصة بكم دولار. السعر الرسمي XAU/USD بالشارت تحت.';
+  throttled();
+}
+let thr=0;function throttled(){const n=Date.now();if(n-thr<3000)return;thr=n;drawLadder();renderBanks();calcDefaults(false)}
+async function poll24(){
+  try{const r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=PAXGUSDT');if(!r.ok)throw 0;const j=await r.json();liveOpen=N(j.openPrice);setLive(N(j.lastPrice),'Binance');return true}catch(e){return false}
+}
+function startWS(){
+  try{
+    const ws=new WebSocket('wss://stream.binance.com:9443/ws/paxgusdt@miniTicker');
+    ws.onmessage=m=>{try{const j=JSON.parse(m.data);liveOpen=N(j.o)||liveOpen;const c=N(j.c);if(c)setLive(c,'Binance')}catch(e){}};
+    ws.onclose=()=>{$('ldot').classList.remove('on');setTimeout(startWS,5000)};
+    ws.onerror=()=>ws.close();
+  }catch(e){}
+}
+async function gemini(){
+  try{const r=await fetch('https://api.gemini.com/v1/pubticker/paxgusd');if(!r.ok)throw 0;const j=await r.json();setLive(N(j.last),'Gemini');return true}catch(e){return false}
+}
+(async()=>{
+  if(await poll24()){startWS();setInterval(poll24,60000)}
+  else if(await gemini()){setInterval(gemini,15000)}
+  else{$('lsrc').textContent='ما قدرت اتصل بالسعر المباشر. السعر المعروض من آخر تحليل، وشوف السعر الرسمي بالشارت تحت.';if(D)$('lp').textContent=money(D.price)}
+})();
+
+/* ---------- TradingView ---------- */
+function loadTV(){
+  const box=$('tv');if(box.dataset.done)return;box.dataset.done=1;
+  box.innerHTML='<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>';
+  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;
+  s.textContent=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:'60',timezone:'Europe/Istanbul',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'ar_AE',allow_symbol_change:false,hide_side_toolbar:true,support_host:'https://www.tradingview.com'});
+  s.onerror=()=>{box.innerHTML='<p class="empty" style="padding:16px">ما قدر يحمّل الشارت المباشر.</p>'};
+  box.firstChild.appendChild(s);
+}
+const tvObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){loadTV();tvObs.disconnect()}},{rootMargin:'300px'});tvObs.observe($('tv'));
+function tab(live){$('tabLive').setAttribute('aria-pressed',live);$('tabSig').setAttribute('aria-pressed',!live);$('paneLive').hidden=!live;$('paneSig').hidden=live;if(!live)draw()}
+$('tabLive').addEventListener('click',()=>tab(true));$('tabSig').addEventListener('click',()=>tab(false));
+
+/* ---------- history chart ---------- */
 function renderHist(h){
   H=h;const rows=(h&&h.items||[]).slice().reverse();
   $('hist').innerHTML=rows.slice(0,50).map(r=>{const s=sigOf(r.signal);return `<tr><td>${esc(fmtT(r.t))}</td><td class="tag ${s}">${LBL[s]}</td><td class="num">${esc(r.score)}</td><td class="num">${esc(money(r.price))}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">لسا ما في سجل</td></tr>';
   draw();
 }
 function draw(){
-  const svg=$('chart'),pts=(H&&H.items||[]).filter(p=>isFinite(Number(p.price))).slice(-72);
+  const svg=$('chart');if($('paneSig').hidden)return;
+  const pts=(H&&H.items||[]).filter(p=>N(p.price)!=null).slice(-72);
   const W=svg.clientWidth||600,Ht=240,pad=36;
   if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="120" text-anchor="middle" fill="currentColor" opacity=".6" font-size="15">الرسم بيظهر بعد كم تحديث</text>`;return}
   const ys=pts.map(p=>Number(p.price)),lo=Math.min(...ys),hi=Math.max(...ys),rg=(hi-lo)||1;
   const X=i=>pad+i*(W-pad*2)/(pts.length-1),Y=v=>Ht-pad-(v-lo)/rg*(Ht-pad*2);
-  const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(Number(p.price)).toFixed(1)).join('');
+  const ln=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(Number(p.price)).toFixed(1)).join('');
   svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
   svg.innerHTML=`<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b43a" stop-opacity=".35"/><stop offset="1" stop-color="#e0b43a" stop-opacity="0"/></linearGradient></defs>
   <text x="${W-4}" y="${Y(hi)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${esc(money(hi))}</text>
   <text x="${W-4}" y="${Y(lo)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${esc(money(lo))}</text>
-  <path d="${line}L${X(pts.length-1)} ${Ht-pad}L${X(0)} ${Ht-pad}Z" fill="url(#fill)"/>
-  <path d="${line}" fill="none" stroke="#c8951c" stroke-width="2.5"/>
-  ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(Number(p.price))}" r="${i===pts.length-1?7:4.5}" fill="${COL[sigOf(p.signal)]}" stroke="#fff" stroke-width="1.5" data-i="${i}" style="cursor:pointer"/>`).join('')}`;
-  svg.onclick=e=>{const c=e.target.closest('circle');const t=$('tip');if(!c){t.style.display='none';return}const p=pts[+c.dataset.i];t.textContent=`${fmtT(p.t)} · ${LBL[sigOf(p.signal)]} · ${money(p.price)} · قوة ${p.score}`;t.style.display='block'};
+  <path d="${ln}L${X(pts.length-1)} ${Ht-pad}L${X(0)} ${Ht-pad}Z" fill="url(#fill)"/><path d="${ln}" fill="none" stroke="#c8951c" stroke-width="2.5"/>
+  ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(Number(p.price))}" r="${i===pts.length-1?7:5}" fill="${COL[sigOf(p.signal)]}" stroke="#fff" stroke-width="1.5" data-i="${i}" style="cursor:pointer"/>`).join('')}`;
+  svg.onclick=e=>{const c=e.target.closest('circle'),t=$('tip');if(!c){t.style.display='none';return}const p=pts[+c.dataset.i];t.textContent=`${fmtT(p.t)} · ${LBL[sigOf(p.signal)]} · ${money(p.price)} · قوة ${p.score}`;t.style.display='block'};
 }
-const ro=new ResizeObserver(draw);ro.observe($('chart'));
+new ResizeObserver(draw).observe($('chart'));
 
-$('factors').addEventListener('click',e=>{const f=e.target.closest('.f');if(f){f.classList.toggle('open');f.setAttribute('aria-expanded',f.classList.contains('open'))}});
-$('factors').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('f')){e.preventDefault();e.target.click()}});
-$('alert').addEventListener('click',()=>document.querySelector('.hero').scrollIntoView({behavior:'smooth'}));
+/* ---------- calculator ---------- */
+let side=store.get('gold.side')==='sell'?'sell':'buy',touched=false;
+function nearest(){const L=(D&&D.levels)||{},p=price(),r=(L.resistance||[]).map(N).filter(v=>v>p).sort((a,b)=>a-b)[0],s=(L.support||[]).map(N).filter(v=>v<p).sort((a,b)=>b-a)[0];return{p,r,s}}
+function calcDefaults(force){
+  if(touched&&!force)return;const {p,r,s}=nearest();if(!p)return;
+  $('cIn').value=p.toFixed(2);
+  $('cSl').value=(side==='buy'?(s??p*0.99):(r??p*1.01)).toFixed(2);
+  $('cTp').value=(side==='buy'?(r??p*1.02):(s??p*0.98)).toFixed(2);
+  calc();
+}
+function calc(){
+  const q=N($('cQty').value)||0,i=N($('cIn').value),sl=N($('cSl').value),tp=N($('cTp').value);
+  if(i==null||sl==null||tp==null){$('rL').textContent=$('rP').textContent=$('rR').textContent='—';return}
+  const k=side==='buy'?1:-1,loss=(sl-i)*k*q,prof=(tp-i)*k*q;
+  $('rL').textContent=(loss<0?'−':'+')+money(Math.abs(loss));$('rP').textContent=(prof>=0?'+':'−')+money(Math.abs(prof));
+  const rr=loss<0&&prof>0?prof/-loss:null;
+  $('rR').textContent=rr?'1 : '+rr.toFixed(2):'—';
+  $('rNote').textContent=rr==null?' تأكد إنه وقف الخسارة والهدف بالاتجاه الصح.':rr>=2?' نسبة منيحة: الربح المتوقع ضعف المخاطرة أو أكتر.':rr>=1?' مقبولة، بس الأفضل تكون 1:2 أو أكتر.':' ضعيفة: المخاطرة أكبر من الربح المتوقع.';
+}
+function setSide(s){side=s;store.set('gold.side',s);$('cBuy').setAttribute('aria-pressed',s==='buy');$('cSell').setAttribute('aria-pressed',s==='sell');touched=false;calcDefaults(true)}
+$('cBuy').addEventListener('click',()=>setSide('buy'));$('cSell').addEventListener('click',()=>setSide('sell'));
+$('cf').addEventListener('input',e=>{if(e.target.id!=='cQty')touched=true;store.set('gold.qty',$('cQty').value);calc()});
+$('cf').addEventListener('submit',e=>e.preventDefault());
+$('cReset').addEventListener('click',()=>{touched=false;calcDefaults(true)});
+if(store.get('gold.qty'))$('cQty').value=store.get('gold.qty');
+setSide(side);
 
-function srcs(list){$('srcs').innerHTML=list.map(x=>`<li>${okUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</li>`).join('')||'<li class="empty">ما في مواقع</li>'}
-
-/* alerts */
+/* ---------- alerts ---------- */
 function beep(){
   if(!soundOn)return;
   try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();let t=audio.currentTime;for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=i%2?660:880;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.36);t+=.45}}catch(e){}
 }
 function popUp(s,d){
-  const p=$('pop');p.className='pop on '+(s==='wait'?'buy':s);if(s==='wait')p.style.background='#555';else p.style.background='';
+  const p=$('pop');p.className='pop on '+(s==='wait'?'buy':s);p.style.background=s==='wait'?'#555':'';
   const w=CALL[s];$('popBig').textContent=s==='wait'?'انتظر':`${w}! ${w}! ${w}!`;
   $('popTxt').textContent=(d&&d.headline)||'';
   try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
@@ -315,22 +539,22 @@ function popUp(s,d){
 $('popClose').addEventListener('click',()=>{$('pop').className='pop'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').className='pop'});
 $('test').addEventListener('click',()=>{const s=D&&D.signal!=='wait'?sigOf(D.signal):'buy';popUp(s,{headline:'هيك رح يبين التنبيه لما تتغير الإشارة. هاد تجربة بس.'})});
+$('alert').addEventListener('click',()=>$('why').scrollIntoView({behavior:'smooth'}));
 function notifyState(){
   const on=store.get('gold.notif')==='1'&&'Notification' in window&&Notification.permission==='granted';
-  $('notif').setAttribute('aria-pressed',on);$('notif').textContent=on?'🔔 التنبيهات شغالة':'🔔 فعّل التنبيهات';
+  $('notif').setAttribute('aria-pressed',on);$('notif').textContent=on?'التنبيهات شغالة':'فعّل التنبيهات';
   $('sound').setAttribute('aria-pressed',soundOn);$('sound').textContent=soundOn?'الصوت شغال':'صوت التنبيه';
 }
 $('notif').addEventListener('click',async()=>{
   if(!('Notification' in window)){$('nmsg').textContent='متصفحك ما بيدعم التنبيهات. على الآيفون: ضيف الموقع للشاشة الرئيسية أول وافتحه من الأيقونة.';return}
   if(store.get('gold.notif')==='1'){store.set('gold.notif','0');notifyState();return}
   const r=await Notification.requestPermission().catch(()=>'denied');
-  if(r==='granted'){store.set('gold.notif','1');$('nmsg').textContent='تمام. خلي الصفحة مفتوحة، وأول ما تتغير الإشارة بيوصلك تنبيه.';new Notification('توقع أسعار الذهب',{body:'التنبيهات شغالة ✔'})}
+  if(r==='granted'){store.set('gold.notif','1');$('nmsg').textContent='تمام. خلي الصفحة مفتوحة، وأول ما تتغير الإشارة بيوصلك تنبيه.';try{new Notification('توقع أسعار الذهب',{body:'التنبيهات شغالة'})}catch(e){}}
   else $('nmsg').textContent='ما انعطت الموافقة. فيك تسمح بالتنبيهات من إعدادات المتصفح.';
   notifyState();
 });
 $('sound').addEventListener('click',()=>{soundOn=!soundOn;store.set('gold.sound',soundOn?'1':'0');notifyState();if(soundOn)beep()});
 notifyState();
-
 function checkChange(d){
   if(!d||!d.updatedAt)return;
   const s=sigOf(d.signal),prev=store.get('gold.lastSig'),prevT=store.get('gold.lastT');
@@ -342,12 +566,14 @@ function checkChange(d){
     }
   }
 }
+function srcs(list){$('srcs').innerHTML=list.map(x=>`<li>${okUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</li>`).join('')||'<li class="empty">ما في مواقع</li>'}
+
 async function load(){
   try{
-    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok)throw 0;
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const j=await r.json();D=j.latest||null;
     render(D);renderHist(j.history||null);srcs((j.sources&&j.sources.list)||[]);checkChange(D);
+    if(live==null&&D&&$('lp').textContent==='—')$('lp').textContent=money(D.price);
   }catch(e){$('upd').textContent='ما قدرت حمّل آخر تحليل. جرّب بعد شوي.'}
 }
 load();setInterval(load,2*60*1000);
