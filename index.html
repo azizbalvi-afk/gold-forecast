@@ -94,6 +94,20 @@ h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px}
 .drv .w{min-height:170px}
 .cal{min-height:520px;background:var(--card);border-radius:12px;overflow:hidden}
 .bt-bar{height:10px;border-radius:5px;background:var(--line,#8883);overflow:hidden;margin-top:6px}.bt-bar i{display:block;height:100%}
+#lockScr{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);align-items:center;justify-content:center;padding:24px}
+html.locked #lockScr{display:flex}
+html.locked body>*:not(#lockScr){visibility:hidden}
+html.locked,html.locked body{overflow:hidden}
+#lkForm{width:min(380px,100%);display:grid;gap:10px;text-align:center;justify-items:center}
+#lkForm img{border-radius:20px}
+#lkForm h1{font-size:24px}
+#lkForm p{margin:0;color:var(--mut)}
+#lkForm input[type=password]{width:100%;font:inherit;font-size:18px;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:center}
+#lkForm .ck{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mut)}
+#lkForm .ck input{width:22px;height:22px;accent-color:var(--gold)}
+#lkForm button{width:100%;min-height:50px;font-size:18px;font-weight:700;background:var(--gold);color:#111}
+#lkErr{min-height:1.6em;color:var(--sell)!important;font-weight:700}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .instBtn{background:var(--gold);color:#111;border-color:var(--gold)}
 .inst ol.steps{list-style:none;counter-reset:st;margin:0;padding:0}
 .inst ol.steps li{counter-increment:st;position:relative;padding:10px 44px 10px 10px;margin-bottom:8px;background:var(--card);border-radius:12px;line-height:1.55}
@@ -219,7 +233,21 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<header><div class="wrap"><h1>توقع أسعار الذهب · XAU/USD</h1><span class="upd" id="upd">عم يحمّل آخر تحليل…</span><button type="button" class="ghost layBtn" id="layOpen" aria-haspopup="dialog">⚙ رتّب الصفحة</button><button type="button" class="layBtn instBtn" id="instOpen" aria-haspopup="dialog" hidden>📲 نزّل كتطبيق</button></div></header>
+<script>try{if(localStorage.getItem('gold.locked')==='1'&&!localStorage.getItem('gold.key'))document.documentElement.classList.add('locked')}catch(e){}</script>
+<div id="lockScr" role="dialog" aria-modal="true" aria-labelledby="lkT">
+  <form id="lkForm" onsubmit="return false">
+    <img src="icons/icon-192.png" alt="" width="88" height="88">
+    <h1 id="lkT">توقع أسعار الذهب</h1>
+    <p>الموقع مقفول. اكتب كلمة السر لتفتحه.</p>
+    <input type="text" name="username" value="gold-forecast" autocomplete="username" class="vh" tabindex="-1" aria-hidden="true">
+    <label for="lkPw" class="vh">كلمة السر</label>
+    <input id="lkPw" type="password" autocomplete="current-password" dir="auto" placeholder="كلمة السر" required>
+    <label class="ck"><input type="checkbox" id="lkRem" checked> تذكرني على هالجهاز</label>
+    <button id="lkGo" type="submit">افتح</button>
+    <p id="lkErr" role="alert"></p>
+  </form>
+</div>
+<header><div class="wrap"><h1>توقع أسعار الذهب · XAU/USD</h1><span class="upd" id="upd">عم يحمّل آخر تحليل…</span><button type="button" class="ghost layBtn" id="layOpen" aria-haspopup="dialog">⚙ رتّب الصفحة</button><button type="button" class="ghost layBtn" id="lockBtn" hidden>🔒 قفل</button><button type="button" class="layBtn instBtn" id="instOpen" aria-haspopup="dialog" hidden>📲 نزّل كتطبيق</button></div></header>
 
 <button class="alert wait" id="alert" type="button" aria-live="assertive">…</button>
 
@@ -423,6 +451,53 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 <div class="pop" id="pop" role="alertdialog" aria-modal="true" aria-labelledby="popBig">
   <div><div class="big" id="popBig"></div><p id="popTxt"></p><button type="button" id="popClose">تمام، شفته</button></div>
 </div>
+
+<script>
+/* ---------- site lock: decrypts the analysis with the password ---------- */
+{
+const $=i=>document.getElementById(i);
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64e=u=>btoa(String.fromCharCode(...u));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const html=document.documentElement;
+let mem=null,unlocking=null;
+function savedKey(salt){if(mem&&mem.salt===salt)return mem.key;const k=ls.get('gold.key'),s=ls.get('gold.keySalt');return k&&s===salt?b64d(k):null}
+async function derive(pw,salt,iter){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFC')),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64d(salt),iterations:iter},base,256))}
+async function dec(enc,key){const k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(enc.iv)},k,b64d(enc.ct));return JSON.parse(new TextDecoder().decode(pt))}
+function unlock(enc,msg){
+  if(unlocking)return unlocking;
+  unlocking=new Promise(res=>{
+    html.classList.add('locked');$('lkErr').textContent=msg||'';setTimeout(()=>$('lkPw').focus(),50);
+    $('lkForm').onsubmit=async e=>{
+      e.preventDefault();const pw=$('lkPw').value;if(!pw)return;
+      if(!window.crypto?.subtle){$('lkErr').textContent='متصفحك ما بيدعم فك التشفير.';return}
+      $('lkGo').disabled=true;$('lkErr').textContent='عم يفتح…';
+      try{
+        const key=await derive(pw,enc.salt,enc.iter);await dec(enc,key);
+        if($('lkRem').checked){ls.set('gold.key',b64e(key));ls.set('gold.keySalt',enc.salt)}else{mem={salt:enc.salt,key};ls.del('gold.key')}
+        $('lkPw').value='';$('lkErr').textContent='';html.classList.remove('locked');$('lockBtn').hidden=false;unlocking=null;res(key);
+      }catch(err){$('lkErr').textContent='كلمة السر غلط، جرّب كمان مرة.';$('lkPw').select()}
+      $('lkGo').disabled=false;
+    };
+  });
+  return unlocking;
+}
+/* Fetch a data file: the encrypted copy if the site is locked, else the plain one. */
+window.goldData=async function(name){
+  let r=null;try{r=await fetch(name.replace(/\.json$/,'.enc.json')+'?t='+Date.now(),{cache:'no-store'})}catch(e){}
+  if(r&&r.ok){
+    const enc=await r.json();ls.set('gold.locked','1');
+    let key=savedKey(enc.salt),msg='';
+    if(key){try{const d=await dec(enc,key);html.classList.remove('locked');$('lockBtn').hidden=false;return d}catch(e){ls.del('gold.key');mem=null}}
+    if(ls.get('gold.keySalt')&&ls.get('gold.keySalt')!==enc.salt)msg='كلمة السر تغيّرت. اكتب الجديدة.';
+    key=await unlock(enc,msg);return dec(enc,key);
+  }
+  ls.del('gold.locked');html.classList.remove('locked');
+  const p=await fetch(name+'?t='+Date.now(),{cache:'no-store'});if(!p.ok)throw 0;return p.json();
+};
+$('lockBtn').addEventListener('click',()=>{ls.del('gold.key');ls.del('gold.keySalt');mem=null;location.reload()});
+}
+</script>
 
 <dialog class="lay inst" id="inst" aria-labelledby="instT">
   <form method="dialog">
@@ -832,8 +907,7 @@ function preNews(){
 
 async function load(){
   try{
-    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-    const j=await r.json();D=j.latest||null;
+    const j=await window.goldData('data.json');D=j.latest||null;
     render(D);renderHist(j.history||null);srcs((j.sources&&j.sources.list)||[]);checkChange(D);accuracy();preNews();liveTech();
       }catch(e){$('upd').textContent='ما قدرت حمّل آخر تحليل. جرّب بعد شوي.'}
 }
