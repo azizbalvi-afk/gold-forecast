@@ -48,7 +48,10 @@ html{scroll-padding-top:60px}
 .brk label{font-weight:700}
 .brk select,.brk input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .brk input{flex:1 1 220px}
-.tvq{grid-column:1/-1;min-height:130px}
+.tvq{grid-column:1/-1;min-height:210px;overflow:hidden}
+.tvq .tradingview-widget-container{width:62.5%;transform:scale(1.6);transform-origin:top right}
+@media(min-width:760px){.tvq{min-height:250px}.tvq .tradingview-widget-container{width:50%;transform:scale(2)}}
+.brk label{font-size:20px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .kpis div{background:var(--card);border-radius:10px;padding:12px 14px}
 .kpis b{display:block;font-size:26px}
