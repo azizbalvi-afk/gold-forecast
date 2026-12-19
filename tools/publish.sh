@@ -18,6 +18,8 @@ else
   rm -f data.enc.json
   git add -f data.json
 fi
+if [ -f candles.json ]; then git add candles.json
+fi
 if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
 git commit -q -m "Update gold analysis" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01RmtL8joEM3b7YXtBvDaC2r"

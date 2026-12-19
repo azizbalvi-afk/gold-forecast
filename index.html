@@ -240,6 +240,13 @@ dialog.lay::backdrop{background:#000a}
 .mchart .mtip{position:absolute;top:8px;z-index:2;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;pointer-events:none;box-shadow:0 2px 8px #0002;white-space:nowrap}
 .tw{overflow-x:auto}.mt5{border-collapse:collapse;font-size:14px;min-width:720px;width:100%}
 .mt5 th,.mt5 td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+.tmbar{display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.tmbar span{display:grid;place-items:center;color:#fff;font:700 13px Archivo,sans-serif;min-width:0;overflow:hidden}
+.tmbar .g{background:#0a7d3b}.tmbar .r{background:#e4002b}.tmbar .n{background:var(--wait)}
+.tmv{font-weight:700;font-size:18px;padding:10px 12px;border-radius:10px;background:var(--card)}
+.tmv.g{color:var(--buy)}.tmv.r{color:var(--sell)}
+#tm .meta.r{color:var(--sell)}
+.calc select{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 .calc fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:10px;margin:0}
 .calc legend{padding:0 6px;font-weight:700}
 .rules{margin:18px 0 0;padding:14px 18px 14px 14px;background:var(--card);border-radius:12px}
@@ -306,7 +313,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </div></div>
 
 <nav class="scroll" aria-label="أقسام الصفحة">
-  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#mine">صفقاتي</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#drivers">المحركات</a><a href="#cal">التقويم</a><a href="#pre">الذهب قبل الأخبار</a><a href="#bt">اختبار سنة</a><a href="#hist-sec">السجل</a>
+  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#tm">آلة الزمن</a><a href="#mine">صفقاتي</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#drivers">المحركات</a><a href="#cal">التقويم</a><a href="#pre">الذهب قبل الأخبار</a><a href="#bt">اختبار سنة</a><a href="#hist-sec">السجل</a>
 </nav>
 
 <div class="hero" id="signal-sec" data-k="signal"><div class="wrap">
@@ -428,6 +435,31 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
       <li>لا تزيد على صفقة خسرانة، ولا تبعّد وقف الخسارة لتهرب من الخسارة.</li>
       <li>انتبه للهامش: الرافعة العالية بتخلي حركة صغيرة تسكّرلك الحساب (Margin Call).</li>
     </ol>
+  </div>
+</div></section>
+
+<section id="tm" data-k="tm"><div class="wrap">
+  <h2>آلة الزمن</h2>
+  <p class="lead">قبل ما تخاطر بدولار: بتعيد الساعات الجاية 10,000 مرة من حركة الذهب الحقيقية بالأسابيع الماضية، وبتقلك قديش احتمال يوصل الهدف قبل وقف الخسارة. وبتجرب نفس الخطة على كل ساعة صارت فعلاً.</p>
+  <div class="calc">
+    <form id="tmF" onsubmit="return false">
+      <div class="seg" role="group" aria-label="نوع الصفقة"><button type="button" class="b" id="tmBuy" aria-pressed="false">Buy ↑ شراء صعود</button><button type="button" class="s" id="tmSell" aria-pressed="true">Sell ↓ شراء هبوط</button></div>
+      <label>سعر الدخول<input id="tmIn" type="number" inputmode="decimal" step="0.01"></label>
+      <label>وقف الخسارة<input id="tmSl" type="number" inputmode="decimal" step="0.01"></label>
+      <label>الهدف<input id="tmTp" type="number" inputmode="decimal" step="0.01"></label>
+      <label>لكم ساعة تداول قدام؟<select id="tmH"><option value="8">8 ساعات (نفس اليوم)</option><option value="24" selected>24 ساعة (يوم)</option><option value="48">48 ساعة (يومين)</option><option value="120">120 ساعة (أسبوع)</option></select></label>
+      <div class="upl"><button type="button" id="tmGo">▶ شغّل آلة الزمن</button><button type="button" class="ghost" id="tmCalc">خد القيم من حاسبة الصفقة</button></div>
+      <p class="meta r" id="tmMsg" aria-live="polite"></p>
+      <p class="meta" id="tmData"></p>
+    </form>
+    <div id="tmOut" hidden aria-live="polite">
+      <div class="tmbar" id="tmBar" aria-hidden="true"></div>
+      <div class="kpis mk" id="tmKpi"></div>
+      <p class="tmv" id="tmVerdict"></p>
+      <p class="meta" id="tmNote"></p>
+      <p class="meta" id="tmHist"></p>
+      <p class="meta">هاد مش توقع: هي احتمالات من حركة السعر الماضية. الأخبار الكبيرة (متل PCE والوظائف) ممكن تقلب كل شي.</p>
+    </div>
   </div>
 </div></section>
 
@@ -666,8 +698,8 @@ $('instNow').addEventListener('click',async()=>{if(!deferred)return;deferred.pro
 {
 const $=i=>document.getElementById(i);
 const KEY='gold.layout';
-const NAMES={price:'سعر الوسيط المباشر',signal:'الإشارة: اشتري / بيع / انتظر',next:'عدّاد الخبر المهم الجاي',why:'ليش هالإشارة',ladder:'وين السعر (دعم ومقاومة)','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'الأخبار الجاية (قبل ما تنزل)',calc:'حاسبة الصفقة',mine:'تحليل صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'لوحة المحركات',cal:'التقويم الاقتصادي',pre:'الذهب قبل الأخبار',bt:'اختبار الفكرة على سنة','hist-sec':'سجل الإشارات','srcs-sec':'المواقع اللي بيدرسها المساعد','warn-sec':'تحذير ومصادر آخر تحليل'};
-const CHIP={price:'السعر',signal:'الإشارة',why:'ليش هالإشارة',ladder:'وين السعر','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'قبل الأخبار',calc:'حاسبة الصفقة',mine:'صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'المحركات',cal:'التقويم',pre:'الذهب قبل الأخبار',bt:'اختبار سنة','hist-sec':'السجل','srcs-sec':'المواقع','warn-sec':'تحذير'};
+const NAMES={price:'سعر الوسيط المباشر',signal:'الإشارة: اشتري / بيع / انتظر',next:'عدّاد الخبر المهم الجاي',why:'ليش هالإشارة',ladder:'وين السعر (دعم ومقاومة)','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'الأخبار الجاية (قبل ما تنزل)',calc:'حاسبة الصفقة',tm:'آلة الزمن',mine:'تحليل صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'لوحة المحركات',cal:'التقويم الاقتصادي',pre:'الذهب قبل الأخبار',bt:'اختبار الفكرة على سنة','hist-sec':'سجل الإشارات','srcs-sec':'المواقع اللي بيدرسها المساعد','warn-sec':'تحذير ومصادر آخر تحليل'};
+const CHIP={price:'السعر',signal:'الإشارة',why:'ليش هالإشارة',ladder:'وين السعر','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'قبل الأخبار',calc:'حاسبة الصفقة',tm:'آلة الزمن',mine:'صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'المحركات',cal:'التقويم',pre:'الذهب قبل الأخبار',bt:'اختبار سنة','hist-sec':'السجل','srcs-sec':'المواقع','warn-sec':'تحذير'};
 const els=[...document.querySelectorAll('[data-k]')];
 const DEF=els.map(e=>e.dataset.k);
 const byK=Object.fromEntries(els.map(e=>[e.dataset.k,e]));
@@ -1113,5 +1145,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
 </script>
 <script src="mine.js" defer></script>
+<script src="tm.js" defer></script>
 </body>
 </html>
