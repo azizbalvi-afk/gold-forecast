@@ -1,6 +1,6 @@
 /* Keeps the app opening fast and offline. Always tries the network first,
    so the price and analysis are never stale while online. */
-const CACHE = 'gold-v3';
+const CACHE = 'gold-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

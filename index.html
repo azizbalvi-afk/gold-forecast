@@ -245,6 +245,18 @@ dialog.lay::backdrop{background:#000a}
 .tmbar .g{background:#0a7d3b}.tmbar .r{background:#e4002b}.tmbar .n{background:var(--wait)}
 .tmv{font-weight:700;font-size:18px;padding:10px 12px;border-radius:10px;background:var(--card)}
 .tmv.g{color:var(--buy)}.tmv.r{color:var(--sell)}
+.calKey{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.calKey div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.calKey b{font-size:1rem}.calKey span{font-size:.82rem;color:var(--mut)}
+.calTip{margin:0 0 12px;font-size:1rem}
+.calG{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.calG .h{margin:0 0 8px;font-weight:700}
+.calG ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.calG li{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}
+.calG li i{grid-row:span 2;font-style:normal;font-weight:900;font-size:1.3rem;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.calG li.up i{background:var(--buy)}.calG li.dn i{background:var(--sell)}
+.calG li em{font-style:normal;font-size:.88rem;color:var(--mut)}
+.calG li.up em{color:var(--buy)}.calG li.dn em{color:var(--sell)}
 details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:1.25rem;font-weight:800;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary span{font-size:.9rem;font-weight:700;color:var(--gold);white-space:nowrap}
@@ -431,17 +443,6 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
       <div>نسبة الربح للمخاطرة<b class="num" id="rR">—</b><span class="meta" id="rNote"></span></div>
     </div>
   </div>
-  <div class="rules">
-    <h3>قواعد التداول بالرافعة</h3>
-    <ol>
-      <li>لا تخاطر بأكتر من 1 لـ 2% من رصيدك بالصفقة الوحدة. الحاسبة فوق بتحسبلك اللوت على هالأساس.</li>
-      <li>حط وقف الخسارة لحظة ما تفتح الصفقة، مش بعدين.</li>
-      <li>إذا الثقة منخفضة، فوت بنص الحجم أو استنى.</li>
-      <li>قبل الأخبار الكبيرة السبريد بيكبر والسعر بيقفز وممكن يتخطى وقفك. سكّر أو صغّر الصفقة قبل الخبر بشوي.</li>
-      <li>لا تزيد على صفقة خسرانة، ولا تبعّد وقف الخسارة لتهرب من الخسارة.</li>
-      <li>انتبه للهامش: الرافعة العالية بتخلي حركة صغيرة تسكّرلك الحساب (Margin Call).</li>
-    </ol>
-  </div>
 </div></section>
 
 <section id="mine" data-k="mine"><div class="wrap">
@@ -525,7 +526,24 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 
 <section id="cal" data-k="cal"><div class="wrap">
   <h2>التقويم الاقتصادي المباشر</h2>
-  <p class="lead">كل الأخبار الأمريكية المهمة الجاية، مع التوقعات والنتيجة الفعلية أول ما تطلع.</p>
+  <p class="lead">كل الأخبار الأمريكية المهمة الجاية. جنب كل خبر في 3 أرقام:</p>
+  <div class="calKey">
+    <div><b>الفعلي</b><span>الرقم اللي طلع (بيظهر وقت الخبر)</span></div>
+    <div><b>المتوقع</b><span>شو كان السوق مستني</span></div>
+    <div><b>السابق</b><span>رقم الشهر اللي قبل</span></div>
+  </div>
+  <p class="calTip">المهم مش الرقم لحاله: <b>قارن الفعلي بالمتوقع</b>. إذا طلعوا قريبين من بعض، الذهب ما بيتأثر كتير. كل ما كان الفرق أكبر، كانت الحركة أقوى.</p>
+  <div class="calG">
+    <p class="h">إذا الرقم الفعلي طلع <b>أعلى من المتوقع</b>، شو بيصير بالذهب؟</p>
+    <ul>
+      <li class="dn"><i>↓</i><span><b>التضخم</b> (CPI، PCE، PPI)</span><em>الذهب غالباً بينزل: الفيدرالي بيخلي الفايدة عالية</em></li>
+      <li class="dn"><i>↓</i><span><b>الوظائف</b> (NFP، ADP، JOLTS)</span><em>الذهب غالباً بينزل: الاقتصاد قوي والدولار بيطلع</em></li>
+      <li class="dn"><i>↓</i><span><b>النمو والمبيعات</b> (GDP، مبيعات التجزئة، ISM، PMI)</span><em>الذهب غالباً بينزل</em></li>
+      <li class="up"><i>↑</i><span><b>البطالة</b> (معدل البطالة، طلبات إعانة البطالة)</span><em>الذهب غالباً بيطلع: الاقتصاد عم يضعف</em></li>
+      <li class="dn"><i>↓</i><span><b>قرار الفايدة</b> (رفع أكتر من المتوقع)</span><em>الذهب بينزل. وإذا خفّضوا، الذهب بيطلع</em></li>
+    </ul>
+    <p class="meta">وإذا الرقم طلع <b>أقل من المتوقع</b>، اقلب السهم. توقع المساعد لكل خبر قبل ما ينزل موجود بقسم "الأخبار الجاية".</p>
+  </div>
   <div class="cal" id="calW"><p class="empty">عم يحمّل التقويم...</p></div>
 </div></section>
 
