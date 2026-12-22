@@ -71,7 +71,7 @@ html{scroll-padding-top:60px}
 .kpis small{color:var(--mut);font-size:13px}
 
 .hero{padding:22px 0 30px;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .art{width:100%;max-width:480px;height:auto;display:block;margin-inline:auto}
 .sig{font-size:clamp(60px,15vw,128px);line-height:1;font-weight:700;margin:0}
@@ -103,7 +103,9 @@ button[aria-pressed=true]{background:var(--gold);color:#111}
 .next{background:var(--card);border-bottom:1px solid var(--line);padding:14px 0}
 .next .wrap{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
 .next b{color:var(--gold)}
-.cd{font-size:22px}
+.cd{font-size:18px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.cdR,.evR{font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--gold);color:#fff;white-space:nowrap}
+.evR:empty{display:none}
 
 section{padding:32px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px}
@@ -355,7 +357,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
     <p class="meta" id="meta"></p>
     <div class="gauge">
       <div class="bar"><div class="mark" id="mark" style="right:50%"></div></div>
-      <div class="ends"><span>شراء قوي +100</span><span>انتظار 0</span><span>−100 بيع قوي</span></div>
+      <div class="ends"><span>صعود قوي +100</span><span>ما في اتجاه 0</span><span>−100 هبوط قوي</span></div>
       <div class="meta" style="margin-top:6px">قوة الإشارة: <b class="num" id="score">0</b> · الثقة: <b id="conf">—</b> · سعر وقت التحليل: <b class="num" id="aprice">—</b></div>
     </div>
     <div class="plan" id="plan" hidden></div>
@@ -366,22 +368,9 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
     </div>
     <p class="meta" id="nmsg"></p>
   </div>
-  <svg class="art" direction="ltr" viewBox="0 0 520 380" role="img" aria-label="سبائك ذهب">
-    <defs>
-      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe08a"/><stop offset=".45" stop-color="#e2b23a"/><stop offset="1" stop-color="#a87b00"/></linearGradient>
-      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8951c"/><stop offset="1" stop-color="#7a5600"/></linearGradient>
-      <radialGradient id="halo"><stop offset="0" id="haloC" stop-color="#999" stop-opacity=".45"/><stop offset="1" stop-color="#999" stop-opacity="0"/></radialGradient>
-    </defs>
-    <ellipse cx="260" cy="210" rx="250" ry="170" fill="url(#halo)"/>
-    <g transform="translate(70 230)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">999.9</text></g>
-    <g transform="translate(260 230)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">1 KG</text></g>
-    <g transform="translate(165 150)"><path d="M0 90h170l-26-60H26z" fill="url(#g1)"/><path d="M0 90h170v20H0z" fill="url(#g2)"/><text x="85" y="72" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#7a5600">AU</text></g>
-    <g transform="translate(410 70)"><circle r="46" id="arrC" fill="#888"/><path id="arrP" d="M-18 0h36" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
-    <g fill="#f0c64a"><path d="M95 120l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M455 200l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M60 210l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
-  </svg>
 </div></div>
 
-<div class="next" id="nextBox" data-k="next" hidden><div class="wrap"><span>الخبر المهم الجاي:</span><b id="nextName"></b><span class="cd num" id="cd"></span></div></div>
+<div class="next" id="nextBox" data-k="next" hidden><div class="wrap"><span>الخبر المهم الجاي:</span><b id="nextName"></b><span class="cd" id="cd"></span></div></div>
 
 <section id="why" data-k="why"><div class="wrap">
   <h2>ليش هالإشارة؟</h2>
@@ -786,10 +775,7 @@ function setAlert(s,sc){
   if(s==='wait'){a.innerHTML='ما في اتجاه واضح هلأ<small>رح ينبهك الموقع أول ما يبين اتجاه</small>'}
   else{a.innerHTML=`${LBL[s]}<small>التوقعات بتميل لل${s==='buy'?'ارتفاع':'انخفاض'}${strong} · القرار إلك · قوة ${sc>0?'+':''}${sc} · المس للتفاصيل</small>`}
 }
-function setArt(s){
-  $('haloC').setAttribute('stop-color',COL[s]);$('arrC').setAttribute('fill',COL[s]);
-  $('arrP').setAttribute('d',s==='buy'?'M0 22V-20M-16 -4L0 -20L16 -4':s==='sell'?'M0 -22V20M-16 4L0 20L16 4':'M-18 0h36');
-}
+function setArt(){}
 function factorCard(f){
   const v=Math.abs(N(f.score)||0),pw=v>=2?'تأثير قوي':'تأثير متوسط',c=N(f.score)>0?'var(--buy)':'var(--sell)';
   return `<details class="fc"><summary><span class="ic"><svg viewBox="0 0 36 36" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${iconFor(f.name)}"/></svg></span><span class="nm"><span>${esc(f.name)}</span><span class="pw">${pw}</span></span></summary><p>${esc(f.note)}</p></details>`;
@@ -812,7 +798,7 @@ function edge(e){
   return `<div class="ans on ${g}" style="margin:0 0 10px"><b>توقع المساعد قبل الخبر:</b> الرقم غالباً رح يطلع ${DIR[x.dir]||esc(x.dir)} · ${gt}${x.conf?` · ثقة ${esc(CONF[x.conf]||x.conf)}`:''}<br><span style="font-weight:400">${esc(x.why||'')}</span></div>`;
 }
 function renderEvents(evs){
-  $('events').innerHTML=evs.map((e,i)=>`<div class="ev"><div class="d">${esc(e.date)}</div><h3>${esc(e.name)}</h3><dl><dt>المتوقع</dt><dd>${esc(e.forecast||'لسا ما انتشر')}</dd><dt>السابق</dt><dd>${esc(e.previous||'—')}</dd>${e.nowcast?`<dt>تقدير مبكر</dt><dd>${esc(e.nowcast)}</dd>`:''}</dl>${edge(e)}<div class="wi" role="group" aria-label="شو لو"><button type="button" data-e="${i}" data-k="ifAbove" aria-pressed="false">طلع أعلى من المتوقع</button><button type="button" data-e="${i}" data-k="ifBelow" aria-pressed="false">طلع أقل من المتوقع</button></div><p class="ans" id="ans${i}"></p></div>`).join('')||'<p class="empty">ما في أخبار مهمة قريبة</p>';
+  $('events').innerHTML=evs.map((e,i)=>`<div class="ev"><div class="d">${esc(e.date)} ${e.at?`<span class="evR" data-rel="${esc(e.at)}"></span>`:''}</div><h3>${esc(e.name)}</h3><dl><dt>المتوقع</dt><dd>${esc(e.forecast||'لسا ما انتشر')}</dd><dt>السابق</dt><dd>${esc(e.previous||'—')}</dd>${e.nowcast?`<dt>تقدير مبكر</dt><dd>${esc(e.nowcast)}</dd>`:''}</dl>${edge(e)}<div class="wi" role="group" aria-label="شو لو"><button type="button" data-e="${i}" data-k="ifAbove" aria-pressed="false">طلع أعلى من المتوقع</button><button type="button" data-e="${i}" data-k="ifBelow" aria-pressed="false">طلع أقل من المتوقع</button></div><p class="ans" id="ans${i}"></p></div>`).join('')||'<p class="empty">ما في أخبار مهمة قريبة</p>';
 }
 $('events').addEventListener('click',e=>{
   const b=e.target.closest('button[data-e]');if(!b||!D)return;
@@ -850,11 +836,26 @@ function renderBanks(){
   if(!D)return;const p=price();
   $('banks').innerHTML=(D.banks||[]).map(b=>{const t=N(b.target),pct=t&&p?((t-p)/p*100):null;return `<tr><td>${esc(b.name)}</td><td class="num">${esc(money(t,0))}</td><td>${esc(b.horizon)}</td><td class="num" style="color:${pct>=0?'var(--buy)':'var(--sell)'}">${pct==null?'—':(pct>=0?'+':'')+pct.toFixed(1)+'%'}</td></tr>`}).join('');
 }
+const TZ='Europe/Istanbul';
+const isoDay=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:TZ});
+function relTxt(at){
+  const ms=Date.parse(at)-Date.now();if(!(ms>-36e5))return '';
+  if(ms<=0)return 'عم ينزل هلأ';
+  if(ms<6*36e5){const h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60;return 'بعد '+(h?(h===1?'ساعة':h===2?'ساعتين':h+' ساعات')+(m?' و':''):'')+(m?(m+' دقيقة'):'')}
+  const dd=Math.round((Date.parse(isoDay(at))-Date.parse(isoDay(Date.now())))/864e5);
+  return dd===0?'اليوم':dd===1?'بكرا':dd===2?'بعد بكرا':'بعد '+dd+(dd<=10?' أيام':' يوم');
+}
+function whenTxt(at){
+  const t=new Date(at);
+  const day=t.toLocaleDateString('ar-u-nu-latn',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
+  const hm=t.toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+  return day+' · الساعة '+hm+' بتوقيت تركيا';
+}
 function tick(){
   if(!nextEv){$('cd').textContent='';return}
-  const ms=Date.parse(nextEv.at)-Date.now();if(ms<0){$('cd').textContent='هلأ';return}
-  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
-  $('cd').textContent=(d?d+' يوم ':'')+h+' ساعة '+m+' دقيقة';
+  const r=relTxt(nextEv.at);
+  $('cd').innerHTML=`<span class="cdD">📅 ${esc(whenTxt(nextEv.at))}</span>${r?` <span class="cdR">${esc(r)}</span>`:''}`;
+  document.querySelectorAll('[data-rel]').forEach(x=>{x.textContent=relTxt(x.dataset.rel)});
 }
 setInterval(tick,30000);
 
