@@ -39,6 +39,10 @@ The reports are stored in the database of the user's private Claude page
 }
 ```
 
+Optional `"lang"`: a report written in a left-to-right language sets `"lang": "tr"` (or `en`, `de`, `fr`).
+The app keeps its Arabic interface but shows that report's text left to right. Turkish evidence
+ratings are `Güçlü` / `Orta` / `Zayıf` / `Sadece iddia`; an empty section can carry `"note"` for the "nothing new" text.
+
 3. Publish:
    - `db_list` collection `series` with `as_file: true` → file A
    - `db_list` collection `reports` with `as_file: true` → file B (follow `nextCursor` if any, concatenate)

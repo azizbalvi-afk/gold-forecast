@@ -79,6 +79,7 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 24px}
 .hl li{position:relative;padding:8px 26px 8px 0;border-top:1px solid var(--line)}
 .hl li::before{content:counter(h);counter-increment:h;position:absolute;right:0;top:9px;width:19px;height:19px;border-radius:50%;background:var(--c,var(--acc));color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1}
 .hl{counter-reset:h}
+.hl[dir=ltr] li{padding:8px 0 8px 26px}.hl[dir=ltr] li::before{right:auto;left:0}
 .go{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--soft);padding:14px 18px;margin-top:10px;font-weight:700;font-size:16px;color:var(--ink)}
 .row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:56px}
 .row .t{flex:1}
@@ -251,7 +252,10 @@ const seriesOf=id=>DATA.series.find(s=>s.id===id)||{id,name:id};
 const color=s=>/^#[0-9a-f]{3,8}$/i.test(s.color||'')?s.color:'';
 const fmtD=d=>{if(!d)return'';const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);const x=m?new Date(+m[1],m[2]-1,+m[3]):new Date(d);return isNaN(x)?String(d):x.toLocaleDateString('ar',{day:'numeric',month:'long'})};
 const week=r=>r.weekStart&&r.weekEnd?('أسبوع '+fmtD(r.weekStart)+' – '+fmtD(r.weekEnd)):fmtD(r.published);
-const evClass=e=>{e=String(e||'');return e.includes('قوي')?'s':e.includes('متوسط')?'m':e.includes('ضعيف')?'w':'c'};
+const evClass=e=>{e=String(e||'');return /قوي|Güçlü/i.test(e)?'s':/متوسط|Orta/i.test(e)?'m':/ضعيف|Zayıf/i.test(e)?'w':'c'};
+/* reports written in a left-to-right language ("lang":"tr") keep the Arabic UI but show their own text LTR */
+const LTR=new Set(['tr','en','de','fr']);
+const la=r=>r&&LTR.has(String(r.lang||'').toLowerCase())?` lang="${esc(String(r.lang).toLowerCase())}" dir="ltr"`:'';
 const itemKey=(r,si,ii)=>r.id+'|'+si+'|'+ii;
 function saveSeen(){ls.set('seen',[...seen]);badge()}
 function badge(){
@@ -265,7 +269,7 @@ function chips(el,cur,cb){
 }
 function rowHtml(r){
   const s=seriesOf(r.series),c=color(s);
-  return `<button class="row" data-r="${esc(r.id)}" style="${c?'--c:'+c:''}"><span class="bar"></span><span class="t"><b>${esc(r.title||s.name)}</b><span>${esc(s.short||s.name)} · ${esc(week(r))}</span></span>${seen.has(r.id)?'':'<span class="new">جديد</span>'}</button>`;
+  return `<button class="row" data-r="${esc(r.id)}" style="${c?'--c:'+c:''}"><span class="bar"></span><span class="t"><b${la(r)}>${esc(r.title||s.name)}</b><span>${esc(s.short||s.name)} · ${esc(week(r))}</span></span>${seen.has(r.id)?'':'<span class="new">جديد</span>'}</button>`;
 }
 const openR=id=>{location.hash='r-'+id};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&!e.target.closest('.star'))openR(b.dataset.r)});
@@ -285,8 +289,8 @@ function renderHome(){
     const r=rs[0],hl=(r.highlights||[]).slice(0,3);
     h+=`<article class="lead" style="${c?'--c:'+c:''}">
       <div class="top"><span class="sname"><i></i>${esc(s.name)}</span><span class="wk">${esc(week(r))}</span>${seen.has(r.id)?'':'<span class="new">جديد</span>'}</div>
-      <h2>${esc(r.title||'أبرز ما في هالأسبوع')}</h2>
-      ${hl.length?`<ol class="hl">${hl.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+      <h2${la(r)}>${esc(r.title||'أبرز ما في هالأسبوع')}</h2>
+      ${hl.length?`<ol class="hl"${la(r)}>${hl.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
       <button class="go" data-r="${esc(r.id)}">اقرأ التقرير كامل<span aria-hidden="true">←</span></button>
     </article>`;
     if(rs.length>1)h+=`<div class="sec-h">تقارير سابقة · ${esc(s.short||s.name)}</div>`+rs.slice(1,4).map(rowHtml).join('');
@@ -321,17 +325,17 @@ function renderReader(id,focus){
   if(!r){$('reader').innerHTML='<div class="empty"><b>ما لقيت هالتقرير</b><a href="#home">ارجع للرئيسية</a></div>';return}
   const s=seriesOf(r.series),c=color(s),same=DATA.reports.filter(x=>x.series===r.series),i=same.indexOf(r);
   $('htitle').firstChild.textContent=s.short||s.name;
-  let h=`<div class="rhead" style="${c?'--c:'+c:''}"><span class="sname"><i></i>${esc(s.name)}</span><h2>${esc(r.title||week(r))}</h2><div class="wk">${esc(week(r))}</div></div>`;
+  let h=`<div class="rhead" style="${c?'--c:'+c:''}"><span class="sname"><i></i>${esc(s.name)}</span><h2${la(r)}>${esc(r.title||week(r))}</h2><div class="wk">${esc(week(r))}</div></div>`;
   h+=`<div class="tools">${navigator.share?'<button id="shareR">شارك</button>':''}<button id="expAll">افتح كل الأقسام</button>${safeUrl(r.docUrl)?`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="${esc(safeUrl(r.docUrl))}" target="_blank" rel="noopener">النسخة الكاملة</a>`:''}</div>`;
   const hl=r.highlights||[];
-  if(hl.length)h+=`<div class="box" style="${c?'--c:'+c:''}"><h3>أبرز ${hl.length===3?'3 نقاط':'النقاط'} هالأسبوع</h3><ol class="hl" style="padding:0">${hl.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
+  if(hl.length)h+=`<div class="box" style="${c?'--c:'+c:''}"><h3>أبرز ${hl.length===3?'3 نقاط':'النقاط'} هالأسبوع</h3><ol class="hl" style="padding:0"${la(r)}>${hl.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
   let opened=false;
   (r.sections||[]).forEach((sec,si)=>{
     const its=sec.items||[];
     const open=focus?focus.si===si:(!opened&&its.length>0);if(open)opened=true;
-    h+=`<details class="sec${its.length?'':' none'}"${open?' open':''}><summary>${esc(sec.title)}<span class="n">${its.length?its.length:'لا جديد'}</span></summary>${its.length?its.map((it,ii)=>itemHtml(r,si,ii,it)).join(''):`<div class="item" style="color:var(--mut)">${esc(sec.note||'لا جديد هذا الأسبوع')}</div>`}</details>`;
+    h+=`<details class="sec${its.length?'':' none'}"${open?' open':''}${la(r)}><summary>${esc(sec.title)}<span class="n">${its.length?its.length:'لا جديد'}</span></summary>${its.length?its.map((it,ii)=>itemHtml(r,si,ii,it)).join(''):`<div class="item" style="color:var(--mut)">${esc(sec.note||'لا جديد هذا الأسبوع')}</div>`}</details>`;
   });
-  h+=`<p class="disc">${esc(r.note||'هذا التقرير للمعلومات فقط وليس نصيحة طبية.')}</p>`;
+  h+=`<p class="disc"${la(r)}>${esc(r.note||'هذا التقرير للمعلومات فقط وليس نصيحة طبية.')}</p>`;
   h+=`<div class="rnav"><button ${i<same.length-1?`data-r="${esc(same[i+1].id)}"`:'disabled'}>→ الأقدم</button><button ${i>0?`data-r="${esc(same[i-1].id)}"`:'disabled'}>الأحدث ←</button></div>`;
   $('reader').innerHTML=h;
   $('expAll').onclick=()=>{const all=[...document.querySelectorAll('details.sec')],o=all.every(d=>d.open);all.forEach(d=>d.open=!o);$('expAll').textContent=o?'افتح كل الأقسام':'سكّر كل الأقسام'};
