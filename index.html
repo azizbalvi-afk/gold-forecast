@@ -100,10 +100,10 @@ button[aria-pressed=true]{background:var(--gold);color:#111}
 section{padding:32px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px}
 .lead{color:var(--mut);margin:0 0 18px;max-width:60ch}
-.drv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.drv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .drv>div{background:var(--card);border-radius:12px;padding:10px 12px}
 .drv h3{margin:0 0 2px;font-size:16px}.drv .rel{font-size:13px;color:var(--mut);margin:0 0 6px}
-.drv .w{min-height:170px}
+.drv .w{min-height:150px}
 .cal{min-height:520px;background:var(--card);border-radius:12px;overflow:hidden}
 .bt-bar{height:10px;border-radius:5px;background:var(--line,#8883);overflow:hidden;margin-top:6px}.bt-bar i{display:block;height:100%}
 #lockScr{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);align-items:center;justify-content:center;padding:24px}
@@ -167,13 +167,17 @@ dialog.lay::backdrop{background:#000a}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
 .col h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:20px}
 .col.u h3{color:var(--buy)}.col.d h3{color:var(--sell)}
-.fc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:14px;border-radius:12px;margin-bottom:10px}
+.fc{border-radius:10px;margin-bottom:6px}
 .col.u .fc{background:var(--buyBg)}.col.d .fc{background:var(--sellBg)}
-.fc .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
-.fc .ic svg{width:26px;height:26px}
-.fc .nm{font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.fc .pw{font-size:13px;font-weight:500;padding:2px 8px;border-radius:10px;background:var(--bg);white-space:nowrap}
-.fc p{grid-column:2;margin:0;font-size:15px}
+.fc summary{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;cursor:pointer;list-style:none}
+.fc summary::-webkit-details-marker{display:none}
+.fc .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+.fc .ic svg{width:18px;height:18px}
+.fc .nm{font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fc .pw{font-size:12px;font-weight:500;padding:2px 8px;border-radius:10px;background:var(--bg);white-space:nowrap}
+.fc .pw::after{content:" ▾"}.fc[open] .pw::after{content:" ▴"}
+.fc p{margin:0;padding:0 10px 10px 50px;font-size:14px}
+.fc summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:10px}
 .neutral{margin-top:6px;color:var(--mut);font-size:15px}
 .neutral b{color:var(--ink)}
 
@@ -332,7 +336,7 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </div></div>
 
 <nav class="scroll" aria-label="أقسام الصفحة">
-  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#lead-sec">المؤشرات المبكرة</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#mine">صفقاتي</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#drivers">المحركات</a><a href="#cal">التقويم</a><a href="#pre">الذهب قبل الأخبار</a><a href="#bt">اختبار سنة</a><a href="#hist-sec">السجل</a>
+  <a href="#why">ليش هالإشارة</a><a href="#ladder">وين السعر</a><a href="#chart-sec">الشارت المباشر</a><a href="#news">قبل الأخبار</a><a href="#calc">حاسبة الصفقة</a><a href="#mine">صفقاتي</a><a href="#fed-sec">الفيدرالي والبنوك</a><a href="#tech">التحليل الفني</a><a href="#acc">دقة الإشارات</a><a href="#drivers">المحركات</a><a href="#cal">التقويم</a><a href="#pre">الذهب قبل الأخبار</a><a href="#bt">اختبار سنة</a><a href="#hist-sec">السجل</a>
 </nav>
 
 <div class="hero" id="signal-sec" data-k="signal"><div class="wrap">
@@ -407,16 +411,14 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
   </div>
 </div></section>
 
-<section id="lead-sec" data-k="lead-sec"><div class="wrap">
-  <h2>المؤشرات المبكرة</h2>
-  <p class="lead">هاي البيانات بتطلع قبل الأخبار الرسمية وبتلمّح شو رح يكون الرقم. إذا اختلفت عن توقع السوق، غالباً الذهب بيبلش يتحرك قبل الخبر.</p>
-  <div id="leads" class="grid"></div>
-</div></section>
-
 <section id="news" data-k="news"><div class="wrap">
   <h2>قبل ما تنزل الأخبار</h2>
   <p class="lead">الأسعار بتسبق الأخبار. لهيك المساعد بيقارن المؤشرات المبكرة (تقديرات لحظية، أسواق التنبؤ، بيانات بتطلع قبل) مع توقع السوق، ليعرف إذا الرقم رح يطلع مفاجأة قبل ما ينزل. وفيك تجرب بنفسك: اختار شو ممكن يطلع الرقم وشوف شو بيصير بالذهب.</p>
   <div id="events" class="grid"></div>
+  <details class="fold" style="margin-top:16px"><summary>المؤشرات المبكرة <span>إظهار</span></summary>
+  <p class="lead">بيانات بتطلع قبل الأخبار الرسمية وبتلمّح شو رح يكون الرقم. إذا اختلفت عن توقع السوق، الذهب غالباً بيبلش يتحرك قبل الخبر.</p>
+  <div id="leads" class="grid"></div>
+  </details>
 </div></section>
 
 <section id="calc" data-k="calc"><div class="wrap">
@@ -502,24 +504,26 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </div></section>
 
 <section id="tech" data-k="tech"><div class="wrap">
-  <h2>التحليل الفني التلقائي</h2>
+  <details class="fold"><summary>التحليل الفني التلقائي <span>إظهار</span></summary>
   <p class="lead">مؤشرات محسوبة من السعر نفسه، مش من مقالات. بتتحدّث لحالها كل دقيقة.</p>
   <div class="tabs" role="group" aria-label="الإطار الزمني"><button type="button" id="tf1h" aria-pressed="true">ساعة</button><button type="button" id="tf1d" aria-pressed="false">يوم</button></div>
   <p class="verdict" id="tVerd"></p>
   <div class="kpis" id="tK"></div>
   <p class="meta" id="tSrc"></p>
+  </details>
 </div></section>
 
 <section id="acc" data-k="acc"><div class="wrap">
-  <h2>قديش الإشارات كانت صح؟</h2>
+  <details class="fold"><summary>قديش الإشارات كانت صح؟ <span>إظهار</span></summary>
   <p class="lead">بعد كل تحديث، الموقع بيشوف شو صار بالسعر بعد 4 ساعات و24 ساعة، وبيحسب إذا ميل الإشارة كان بالاتجاه الصح.</p>
   <div class="kpis" id="aK"></div>
   <p class="meta" id="aNote"></p>
+  </details>
 </div></section>
 
 <section id="drivers" data-k="drivers"><div class="wrap">
   <h2>لوحة المحركات المباشرة</h2>
-  <p class="lead">هدول الأسواق اللي بتحرّك الذهب. أسعارهم مباشرة، وتحت كل واحد مكتوب شو معناه للذهب.</p>
+  <p class="lead">أهم 4 أسواق بتحرّك الذهب، بأسعار مباشرة.</p>
   <div class="drv" id="drv"></div>
   <p class="meta">الأسعار من TradingView. إذا ما ظهرت، جرّب تحدّث الصفحة.</p>
 </div></section>
@@ -548,23 +552,25 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </div></section>
 
 <section id="pre" data-k="pre"><div class="wrap">
-  <h2>الذهب قبل الأخبار</h2>
+  <details class="fold"><summary>الذهب قبل الأخبار <span>إظهار</span></summary>
   <p class="lead">هون بنختبر فكرة إنه الأسعار بتسبق الأخبار: قديش تحرّك الذهب بالـ 48 ساعة قبل كل خبر، وهل كمّل بنفس الاتجاه بعده.</p>
   <h3>الخبر الجاي: شو عم يعمل السعر من هلأ؟</h3>
   <div class="kpis" id="pNow"></div>
   <h3>الأخبار اللي صارت</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>الخبر</th><th>النتيجة</th><th>قبل الخبر (48 ساعة)</th><th>بعد الخبر (4 ساعات)</th><th>سبق الخبر؟</th></tr></thead><tbody id="pPast"></tbody></table></div>
   <p class="meta" id="pNote"></p>
+  </details>
 </div></section>
 
 <section id="bt" data-k="bt"><div class="wrap">
-  <h2>اختبار الفكرة على سنة ماضية</h2>
+  <details class="fold"><summary>اختبار الفكرة على سنة ماضية <span>إظهار</span></summary>
   <p class="lead">جرّبنا فكرة "الأسعار بتسبق الأخبار" على آخر سنة: إذا الذهب طلع أو نزل باليومين قبل الخبر، هل كمّل بنفس الاتجاه بعد الخبر؟</p>
   <div class="kpis" id="btK"></div>
   <p id="btVerd" style="font-weight:700"></p>
   <div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الخبر</th><th>يومين قبل</th><th>بعد الخبر</th><th>كمّل؟</th></tr></thead><tbody id="btT"></tbody></table></div>
   <button class="ghost" id="btMore" type="button" hidden>عرض كل الأخبار</button>
   <p class="meta" id="btNote"></p>
+  </details>
 </div></section>
 
 <section id="hist-sec" data-k="hist-sec"><div class="wrap">
@@ -700,8 +706,8 @@ $('instNow').addEventListener('click',async()=>{if(!deferred)return;deferred.pro
 {
 const $=i=>document.getElementById(i);
 const KEY='gold.layout';
-const NAMES={price:'سعر الوسيط المباشر',signal:'اتجاه السعر: صعود / هبوط',next:'عدّاد الخبر المهم الجاي',why:'ليش هالإشارة',ladder:'وين السعر (دعم ومقاومة)','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'الأخبار الجاية (قبل ما تنزل)',calc:'حاسبة الصفقة',mine:'تحليل صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'لوحة المحركات',cal:'التقويم الاقتصادي',pre:'الذهب قبل الأخبار',bt:'اختبار الفكرة على سنة','hist-sec':'سجل الإشارات','srcs-sec':'المواقع اللي بيدرسها المساعد','warn-sec':'تحذير ومصادر آخر تحليل'};
-const CHIP={price:'السعر',signal:'الإشارة',why:'ليش هالإشارة',ladder:'وين السعر','chart-sec':'الشارت المباشر','lead-sec':'المؤشرات المبكرة',news:'قبل الأخبار',calc:'حاسبة الصفقة',mine:'صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'المحركات',cal:'التقويم',pre:'الذهب قبل الأخبار',bt:'اختبار سنة','hist-sec':'السجل','srcs-sec':'المواقع','warn-sec':'تحذير'};
+const NAMES={price:'سعر الوسيط المباشر',signal:'اتجاه السعر: صعود / هبوط',next:'عدّاد الخبر المهم الجاي',why:'ليش هالإشارة',ladder:'وين السعر (دعم ومقاومة)','chart-sec':'الشارت المباشر',news:'الأخبار الجاية والمؤشرات المبكرة',calc:'حاسبة الصفقة',mine:'تحليل صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'لوحة المحركات',cal:'التقويم الاقتصادي',pre:'الذهب قبل الأخبار',bt:'اختبار الفكرة على سنة','hist-sec':'سجل الإشارات','srcs-sec':'المواقع اللي بيدرسها المساعد','warn-sec':'تحذير ومصادر آخر تحليل'};
+const CHIP={price:'السعر',signal:'الإشارة',why:'ليش هالإشارة',ladder:'وين السعر','chart-sec':'الشارت المباشر',news:'قبل الأخبار',calc:'حاسبة الصفقة',mine:'صفقاتي','fed-sec':'الفيدرالي والبنوك',tech:'التحليل الفني',acc:'دقة الإشارات',drivers:'المحركات',cal:'التقويم',pre:'الذهب قبل الأخبار',bt:'اختبار سنة','hist-sec':'السجل','srcs-sec':'المواقع','warn-sec':'تحذير'};
 const els=[...document.querySelectorAll('[data-k]')];
 const DEF=els.map(e=>e.dataset.k);
 const byK=Object.fromEntries(els.map(e=>[e.dataset.k,e]));
@@ -777,7 +783,7 @@ function setArt(s){
 }
 function factorCard(f){
   const v=Math.abs(N(f.score)||0),pw=v>=2?'تأثير قوي':'تأثير متوسط',c=N(f.score)>0?'var(--buy)':'var(--sell)';
-  return `<div class="fc"><span class="ic"><svg viewBox="0 0 36 36" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${iconFor(f.name)}"/></svg></span><div class="nm"><span>${esc(f.name)}</span><span class="pw">${pw}</span></div><p>${esc(f.note)}</p></div>`;
+  return `<details class="fc"><summary><span class="ic"><svg viewBox="0 0 36 36" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${iconFor(f.name)}"/></svg></span><span class="nm"><span>${esc(f.name)}</span><span class="pw">${pw}</span></span></summary><p>${esc(f.note)}</p></details>`;
 }
 function renderWhy(d){
   const fs=d.factors||[],up=fs.filter(f=>N(f.score)>0).sort((a,b)=>b.score-a.score),dn=fs.filter(f=>N(f.score)<0).sort((a,b)=>a.score-b.score),ne=fs.filter(f=>!N(f.score));
@@ -1119,11 +1125,11 @@ async function load(){
 }
 load();setInterval(load,2*60*1000);
 /* ---------- drivers board ---------- */
-const DRV=[['CAPITALCOM:DXY','الدولار (DXY)','الدولار يطلع ← الذهب غالباً ينزل'],['NASDAQ:IEF','سندات أمريكا 10 سنين (صندوق IEF)','هاد سعر السندات مش العائد: لما يطلع يعني العائد نزل ← الذهب غالباً يطلع. متأخر شوي وبيتحرك بس بساعات السوق الأمريكي'],['AMEX:TIP','سندات محمية من التضخم (صندوق TIP)','لما يطلع يعني العائد الحقيقي نزل ← دعم قوي للذهب. بساعات السوق الأمريكي بس'],['OANDA:XAGUSD','الفضة','بتمشي غالباً مع الذهب: تأكيد للاتجاه'],['OANDA:WTICOUSD','النفط','النفط يطلع ← تضخم أعلى ← دعم للذهب'],['FOREXCOM:SPXUSD','الأسهم الأمريكية S&P 500','خوف بالأسهم ← طلب على الذهب كملاذ'],['CAPITALCOM:VIX','مؤشر الخوف VIX','VIX يطلع ← خوف ← الذهب غالباً يستفيد'],['FX:USDJPY','الدولار/الين','الين يقوى (الرقم ينزل) ← غالباً دعم للذهب']];
+const DRV=[['CAPITALCOM:DXY','الدولار','يطلع ← الذهب غالباً ينزل'],['NASDAQ:IEF','السندات (IEF)','تطلع ← العائد نزل ← الذهب يطلع'],['OANDA:WTICOUSD','النفط','يطلع ← تضخم ← دعم للذهب'],['OANDA:XAGUSD','الفضة','بتمشي مع الذهب: تأكيد للاتجاه']];
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function tvEmbed(box,file,cfg){box.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/'+file;sc.async=true;sc.textContent=JSON.stringify(cfg);sc.onerror=()=>{box.innerHTML='<p class="empty">ما قدر يحمّل.</p>'};box.firstChild.appendChild(sc)}
 function loadDrivers(){$('drv').innerHTML=DRV.map(([s,n,r],i)=>`<div><h3>${esc(n)}</h3><p class="rel">${esc(r)}</p><div class="w" id="dw${i}"></div></div>`).join('');
-  DRV.forEach(([s],i)=>tvEmbed($('dw'+i),'embed-widget-mini-symbol-overview.js',{symbol:s,width:'100%',height:170,locale:'ar_AE',dateRange:'1D',colorTheme:dark()?'dark':'light',isTransparent:true,autosize:false,chartOnly:false,noTimeScale:false}))}
+  DRV.forEach(([s],i)=>tvEmbed($('dw'+i),'embed-widget-mini-symbol-overview.js',{symbol:s,width:'100%',height:150,locale:'ar_AE',dateRange:'1D',colorTheme:dark()?'dark':'light',isTransparent:true,autosize:false,chartOnly:false,noTimeScale:false}))}
 function loadCal(){tvEmbed($('calW'),'embed-widget-events.js',{colorTheme:dark()?'dark':'light',isTransparent:true,width:'100%',height:520,locale:'ar_AE',importanceFilter:'0,1',countryFilter:'us'})}
 function lazy(id,fn){const el=$(id);if(!('IntersectionObserver' in window))return fn();const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();fn()}},{rootMargin:'400px'});o.observe(el)}
 lazy('drivers',loadDrivers);lazy('cal',loadCal);
