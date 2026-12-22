@@ -53,9 +53,17 @@ html{scroll-padding-top:60px}
 .brk label{font-weight:700}
 .brk select,.brk input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .brk input{flex:1 1 220px}
-.tvq{grid-column:1/-1;min-height:200px;overflow:hidden}
+.tvq{grid-column:1/-1;width:min(100%,520px);height:168px;overflow:hidden}
+.tvq .tradingview-widget-container{width:100%!important}
+@media(max-width:600px){.tvq{height:146px}.tvq .tradingview-widget-container{width:120%!important;transform:scale(.8333);transform-origin:top right}}
 .tradingview-widget-container iframe{color-scheme:light}
-@media(max-width:600px){.tvq .tradingview-widget-container{width:116%!important;transform:scale(.862);transform-origin:top right}.tvq{min-height:225px}}
+.qk{grid-column:1/-1;width:min(100%,520px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:-4px}
+.qk>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0}
+.qk small{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.qk svg{flex:none;width:14px;height:14px;color:var(--gold)}
+.qk .u svg{color:var(--buy)}.qk .d svg{color:var(--sell)}
+.qk b{display:block;font-size:14px;font-variant-numeric:tabular-nums;direction:ltr;text-align:start;white-space:nowrap}
+@media(max-width:380px){.qk small{font-size:10.5px}.qk b{font-size:13px}.qk>div{padding:5px 6px}}
 .brk label{font-size:20px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .kpis div{background:var(--card);border-radius:10px;padding:12px 14px}
@@ -332,7 +340,8 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
     <input id="brkC" dir="ltr" placeholder="أو اكتب الرمز، متل OANDA:XAUUSD" aria-label="رمز الوسيط">
   </div>
   <div class="tvq" id="tvq"><p class="empty">عم يحمّل سعر الوسيط…</p></div>
-  <p class="lsrc">السعر مباشر من وسيطك عن طريق TradingView. الحسابات تحت (الدعم والمقاومة والحاسبة) مبنية على سعر آخر تحليل.</p>
+  <div class="qk" id="qk" hidden></div>
+  <p class="lsrc">السعر الكبير مباشر من وسيطك. المربعات الصغيرة تقريبية من سعر الذهب العالمي، وممكن تفرق كم دولار.</p>
 </div></div>
 
 <nav class="scroll" aria-label="أقسام الصفحة">
@@ -1052,6 +1061,22 @@ function setSym(v){store.set('gold.sym',v);syncBrk();loadQuote();const box=$('tv
 $('brk').addEventListener('change',e=>{if(e.target.value)setSym(e.target.value);else{$('brkC').hidden=false;$('brkC').focus()}});
 $('brkC').addEventListener('change',e=>{const v=e.target.value.trim();if(/^[A-Z0-9_.]+:[A-Z0-9_.!]+$/i.test(v))setSym(v)});
 syncBrk();loadQuote();
+
+/* ---------- today's numbers as icon tiles ---------- */
+const QI={prev:'M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2',open:'M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1M6 18h12',hi:'M12 19V5M6 11l6-6 6 6',lo:'M12 5v14M6 13l6 6 6-6'};
+async function loadDay(){
+  try{
+    const r=await fetch('https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1d&limit=2');if(!r.ok)throw 0;
+    const k=await r.json();if(!Array.isArray(k)||k.length<2)throw 0;
+    const prev=+k[0][4],open=+k[1][1],hi=+k[1][2],lo=+k[1][3],cur=+k[1][4];
+    const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${QI[k]}"/></svg>`;
+    const m0=v=>'$'+Math.round(v).toLocaleString('en-US');
+    const tile=(k,c,t,v)=>`<div class="${c}"><small>${ic(k)}${t}</small><b>${m0(v)}</b></div>`;
+    $('qk').innerHTML=tile('prev','','السابق',prev)+tile('open','','الافتتاح',open)+tile('hi','u','أعلى اليوم',hi)+tile('lo','d','أدنى اليوم',lo);
+    $('qk').hidden=false;
+  }catch(e){$('qk').hidden=true}
+}
+loadDay();setInterval(loadDay,60000);
 
 /* ---------- technicals ---------- */
 let TF='1h',techD=null;
