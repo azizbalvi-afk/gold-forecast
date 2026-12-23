@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>تقاريري</title>
-<meta name="description" content="تقاريري الأسبوعية: مستجدات زراعة الشعر وأبحاث علاجات تساقط الشعر، مرتّبة للقراءة على الموبايل.">
+<title>Raporlarım</title>
+<meta name="description" content="Haftalık raporlarım: saç ekimindeki yenilikler ve saç dökülmesi tedavisi araştırmaları, telefonda okumak için düzenlendi.">
 <meta name="theme-color" content="#0b4f42">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="تقاريري">
+<meta name="apple-mobile-web-app-title" content="Raporlarım">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f7f5,#0a1613);--card:light-dark(#ffffff,#11221d);--soft:light-dark(#e6efeb,#173029);
@@ -26,7 +26,7 @@
 :root[data-size=s]{--fs:15px}:root[data-size=l]{--fs:19px}:root[data-size=xl]{--fs:21px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.7 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.7 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 a{color:var(--acc)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -48,10 +48,10 @@ body.reading #back{display:grid}
 </style>
 <header>
   <div class="hrow">
-    <button class="ib" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-    <h1 id="htitle">تقاريري<small id="hsub">عم حمّل…</small></h1>
-    <button class="ib" id="refresh" aria-label="حدّث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
-    <button class="ib" id="openSet" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <button class="ib" id="back" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <h1 id="htitle">Raporlarım<small id="hsub">Yükleniyor…</small></h1>
+    <button class="ib" id="refresh" aria-label="Yenile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+    <button class="ib" id="openSet" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
   </div>
 </header>
 
@@ -76,10 +76,9 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 24px}
 .new{background:var(--hot);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px}
 .lead h2{font-size:22px;line-height:1.3;margin:4px 18px 10px}
 .hl{list-style:none;margin:0;padding:0 18px}
-.hl li{position:relative;padding:8px 26px 8px 0;border-top:1px solid var(--line)}
-.hl li::before{content:counter(h);counter-increment:h;position:absolute;right:0;top:9px;width:19px;height:19px;border-radius:50%;background:var(--c,var(--acc));color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1}
+.hl li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line)}
+.hl li::before{content:counter(h);counter-increment:h;position:absolute;left:0;top:9px;width:19px;height:19px;border-radius:50%;background:var(--c,var(--acc));color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1}
 .hl{counter-reset:h}
-.hl[dir=ltr] li{padding:8px 0 8px 26px}.hl[dir=ltr] li::before{right:auto;left:0}
 .go{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--soft);padding:14px 18px;margin-top:10px;font-weight:700;font-size:16px;color:var(--ink)}
 .row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:56px}
 .row .t{flex:1}
@@ -87,12 +86,12 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 24px}
 .row .t span{font-size:13px;color:var(--mut)}
 .bar{width:5px;align-self:stretch;border-radius:3px;background:var(--c,var(--acc));flex:none}
 </style>
-<section class="view" id="v-home" aria-label="الرئيسية">
+<section class="view" id="v-home" aria-label="Ana sayfa">
   <div class="chips" id="homeChips"></div>
   <div id="homeList"></div>
 </section>
 
-<section class="view" id="v-archive" aria-label="الأرشيف">
+<section class="view" id="v-archive" aria-label="Arşiv">
   <div class="chips" id="archChips"></div>
   <div id="archList"></div>
 </section>
@@ -102,12 +101,12 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 24px}
 .sbox input{width:100%;min-height:50px;font:inherit;font-size:17px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:3px}
 </style>
-<section class="view" id="v-search" aria-label="بحث">
-  <div class="sbox"><label class="vh" for="q">ابحث بالتقارير</label><input id="q" type="search" placeholder="ابحث: مثلاً PRP، مينوكسيديل، FUE" autocomplete="off" enterkeyhint="search"></div>
+<section class="view" id="v-search" aria-label="Ara">
+  <div class="sbox"><label class="vh" for="q">Raporlarda ara</label><input id="q" type="search" placeholder="Ara: örn. PRP, minoksidil, FUE" autocomplete="off" enterkeyhint="search"></div>
   <div id="sres"></div>
 </section>
 
-<section class="view" id="v-fav" aria-label="المفضلة">
+<section class="view" id="v-fav" aria-label="Favoriler">
   <div id="favList"></div>
 </section>
 
@@ -144,7 +143,7 @@ details.sec.none summary{color:var(--mut);font-weight:600}
 .tools{display:flex;gap:8px;margin:0 0 12px}
 .tools button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
 </style>
-<section class="view" id="v-read" aria-label="التقرير">
+<section class="view" id="v-read" aria-label="Rapor">
   <div id="reader"></div>
 </section>
 
@@ -156,11 +155,11 @@ details.sec.none summary{color:var(--mut);font-weight:600}
 #lkErr{color:var(--hot);min-height:1.7em;margin-top:8px;font-weight:600}
 </style>
 <form id="lock">
-  <h2>التقارير مقفولة</h2>
-  <p>اكتب كلمة السر لتفتحها. رح تنحفظ على هالتليفون بس.</p>
-  <label class="vh" for="lkPw">كلمة السر</label>
-  <input id="lkPw" type="password" autocomplete="current-password" placeholder="كلمة السر">
-  <button type="submit">افتح</button>
+  <h2>Raporlar kilitli</h2>
+  <p>Açmak için şifreyi yazın. Şifre yalnızca bu telefonda saklanır.</p>
+  <label class="vh" for="lkPw">Şifre</label>
+  <input id="lkPw" type="password" autocomplete="current-password" placeholder="Şifre">
+  <button type="submit">Aç</button>
   <div id="lkErr" role="status"></div>
 </form>
 </main>
@@ -174,11 +173,11 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 nav.tabs .badge{position:absolute;top:5px;inset-inline-start:calc(50% + 6px);background:var(--hot);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 5px}
 nav.tabs .badge.on{display:grid}
 </style>
-<nav class="tabs" aria-label="التنقل"><div class="in">
-  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية<span class="badge" id="badge"></span></a>
-  <a href="#archive" data-v="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>الأرشيف</a>
-  <a href="#search" data-v="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>بحث</a>
-  <a href="#fav" data-v="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>المفضلة</a>
+<nav class="tabs" aria-label="Gezinme"><div class="in">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfa<span class="badge" id="badge"></span></a>
+  <a href="#archive" data-v="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Arşiv</a>
+  <a href="#search" data-v="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Ara</a>
+  <a href="#fav" data-v="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Favoriler</a>
 </div></nav>
 
 <style>
@@ -196,21 +195,21 @@ nav.tabs .badge.on{display:grid}
 </style>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="setH">
   <div class="pan">
-    <h2 id="setH">الإعدادات</h2>
-    <h3>حجم الخط</h3>
-    <div class="seg" id="sizeSeg"><button data-v="s">صغير</button><button data-v="m">عادي</button><button data-v="l">كبير</button><button data-v="xl">أكبر</button></div>
-    <h3>المظهر</h3>
-    <div class="seg" id="themeSeg"><button data-v="">تلقائي</button><button data-v="light">فاتح</button><button data-v="dark">ليلي</button></div>
-    <h3>حطّه على شاشة التليفون</h3>
+    <h2 id="setH">Ayarlar</h2>
+    <h3>Yazı boyutu</h3>
+    <div class="seg" id="sizeSeg"><button data-v="s">Küçük</button><button data-v="m">Normal</button><button data-v="l">Büyük</button><button data-v="xl">Çok büyük</button></div>
+    <h3>Görünüm</h3>
+    <div class="seg" id="themeSeg"><button data-v="">Otomatik</button><button data-v="light">Açık</button><button data-v="dark">Koyu</button></div>
+    <h3>Telefonun ana ekranına ekle</h3>
     <div class="howto">
-      <p><b>آيفون:</b> افتح الرابط بـ Safari، اكبس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».</p>
-      <p><b>أندرويد:</b> افتح الرابط بـ Chrome، اكبس النقاط التلاتة، وبعدين «تثبيت التطبيق».</p>
-      <p id="instRow" hidden><button class="wide" id="instBtn">ثبّت التطبيق هلق</button></p>
+      <p><b>iPhone:</b> Bağlantıyı Safari'de açın, Paylaş düğmesine dokunun, ardından «Ana Ekrana Ekle»yi seçin.</p>
+      <p><b>Android:</b> Bağlantıyı Chrome'da açın, üç noktaya dokunun, ardından «Uygulamayı yükle»yi seçin.</p>
+      <p id="instRow" hidden><button class="wide" id="instBtn">Uygulamayı şimdi yükle</button></p>
     </div>
-    <h3>القراءة</h3>
-    <button class="wide" id="markAll">علّم كل التقارير مقروءة</button>
-    <button class="wide" id="forget" hidden>انسَ كلمة السر على هالتليفون</button>
-    <button class="wide" id="closeSet">سكّر</button>
+    <h3>Okuma</h3>
+    <button class="wide" id="markAll">Tüm raporları okundu işaretle</button>
+    <button class="wide" id="forget" hidden>Bu telefonda şifreyi unut</button>
+    <button class="wide" id="closeSet">Kapat</button>
   </div>
 </div>
 
@@ -250,12 +249,12 @@ applyPrefs();
 /* ---------- helpers ---------- */
 const seriesOf=id=>DATA.series.find(s=>s.id===id)||{id,name:id};
 const color=s=>/^#[0-9a-f]{3,8}$/i.test(s.color||'')?s.color:'';
-const fmtD=d=>{if(!d)return'';const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);const x=m?new Date(+m[1],m[2]-1,+m[3]):new Date(d);return isNaN(x)?String(d):x.toLocaleDateString('ar',{day:'numeric',month:'long'})};
-const week=r=>r.weekStart&&r.weekEnd?('أسبوع '+fmtD(r.weekStart)+' – '+fmtD(r.weekEnd)):fmtD(r.published);
+const fmtD=d=>{if(!d)return'';const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);const x=m?new Date(+m[1],m[2]-1,+m[3]):new Date(d);return isNaN(x)?String(d):x.toLocaleDateString('tr',{day:'numeric',month:'long'})};
+const week=r=>r.weekStart&&r.weekEnd?(fmtD(r.weekStart)+' – '+fmtD(r.weekEnd)+' haftası'):fmtD(r.published);
 const evClass=e=>{e=String(e||'');return /قوي|Güçlü/i.test(e)?'s':/متوسط|Orta/i.test(e)?'m':/ضعيف|Zayıf/i.test(e)?'w':'c'};
-/* reports written in a left-to-right language ("lang":"tr") keep the Arabic UI but show their own text LTR */
-const LTR=new Set(['tr','en','de','fr']);
-const la=r=>r&&LTR.has(String(r.lang||'').toLowerCase())?` lang="${esc(String(r.lang).toLowerCase())}" dir="ltr"`:'';
+/* a report written in a right-to-left language ("lang":"ar") shows its own text RTL inside the Turkish UI */
+const RTL=new Set(['ar','fa','he','ur']);
+const la=r=>r&&RTL.has(String(r.lang||'').toLowerCase())?` lang="${esc(String(r.lang).toLowerCase())}" dir="rtl"`:'';
 const itemKey=(r,si,ii)=>r.id+'|'+si+'|'+ii;
 function saveSeen(){ls.set('seen',[...seen]);badge()}
 function badge(){
@@ -264,12 +263,12 @@ function badge(){
   try{n?navigator.setAppBadge?.(n):navigator.clearAppBadge?.()}catch(e){}
 }
 function chips(el,cur,cb){
-  el.innerHTML=[{id:'',name:'الكل'},...DATA.series].map(s=>`<button class="chip" data-s="${esc(s.id)}" aria-pressed="${s.id===cur}">${esc(s.short||s.name)}</button>`).join('');
+  el.innerHTML=[{id:'',name:'Tümü'},...DATA.series].map(s=>`<button class="chip" data-s="${esc(s.id)}" aria-pressed="${s.id===cur}">${esc(s.short||s.name)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(b)cb(b.dataset.s)};
 }
 function rowHtml(r){
   const s=seriesOf(r.series),c=color(s);
-  return `<button class="row" data-r="${esc(r.id)}" style="${c?'--c:'+c:''}"><span class="bar"></span><span class="t"><b${la(r)}>${esc(r.title||s.name)}</b><span>${esc(s.short||s.name)} · ${esc(week(r))}</span></span>${seen.has(r.id)?'':'<span class="new">جديد</span>'}</button>`;
+  return `<button class="row" data-r="${esc(r.id)}" style="${c?'--c:'+c:''}"><span class="bar"></span><span class="t"><b${la(r)}>${esc(r.title||s.name)}</b><span>${esc(s.short||s.name)} · ${esc(week(r))}</span></span>${seen.has(r.id)?'':'<span class="new">Yeni</span>'}</button>`;
 }
 const openR=id=>{location.hash='r-'+id};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&!e.target.closest('.star'))openR(b.dataset.r)});
@@ -279,21 +278,21 @@ function renderHome(){
   chips($('homeChips'),homeSeries,s=>{homeSeries=s;ls.set('homeSeries',s);renderHome()});
   $('homeChips').hidden=DATA.series.length<2;
   if(!DATA.reports.length){
-    $('homeList').innerHTML=`<div class="empty"><b>لسا ما وصل أي تقرير</b>أول تقرير بينزل هون أول ما يخلص. ${DATA.series.length?esc(DATA.series.map(s=>s.name+' ('+(s.day||'أسبوعي')+')').join('، ')):''}</div>`;return;
+    $('homeList').innerHTML=`<div class="empty"><b>Henüz rapor yok</b>İlk rapor hazır olur olmaz burada görünecek. ${DATA.series.length?esc(DATA.series.map(s=>s.name+' ('+(s.day||'haftalık')+')').join(', ')):''}</div>`;return;
   }
   const ser=homeSeries?DATA.series.filter(s=>s.id===homeSeries):DATA.series;
   let h='';
   for(const s of ser){
     const rs=DATA.reports.filter(r=>r.series===s.id);const c=color(s);
-    if(!rs.length){h+=`<div class="lead" style="${c?'--c:'+c:''}"><div class="top"><span class="sname"><i></i>${esc(s.name)}</span></div><p class="wk" style="margin:0 18px 16px">أول تقرير ${esc(s.day||'قريباً')}.</p></div>`;continue}
+    if(!rs.length){h+=`<div class="lead" style="${c?'--c:'+c:''}"><div class="top"><span class="sname"><i></i>${esc(s.name)}</span></div><p class="wk" style="margin:0 18px 16px">İlk rapor: ${esc(s.day||'yakında')}.</p></div>`;continue}
     const r=rs[0],hl=(r.highlights||[]).slice(0,3);
     h+=`<article class="lead" style="${c?'--c:'+c:''}">
-      <div class="top"><span class="sname"><i></i>${esc(s.name)}</span><span class="wk">${esc(week(r))}</span>${seen.has(r.id)?'':'<span class="new">جديد</span>'}</div>
-      <h2${la(r)}>${esc(r.title||'أبرز ما في هالأسبوع')}</h2>
+      <div class="top"><span class="sname"><i></i>${esc(s.name)}</span><span class="wk">${esc(week(r))}</span>${seen.has(r.id)?'':'<span class="new">Yeni</span>'}</div>
+      <h2${la(r)}>${esc(r.title||'Bu haftanın öne çıkanları')}</h2>
       ${hl.length?`<ol class="hl"${la(r)}>${hl.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
-      <button class="go" data-r="${esc(r.id)}">اقرأ التقرير كامل<span aria-hidden="true">←</span></button>
+      <button class="go" data-r="${esc(r.id)}">Raporun tamamını oku<span aria-hidden="true">→</span></button>
     </article>`;
-    if(rs.length>1)h+=`<div class="sec-h">تقارير سابقة · ${esc(s.short||s.name)}</div>`+rs.slice(1,4).map(rowHtml).join('');
+    if(rs.length>1)h+=`<div class="sec-h">Önceki raporlar · ${esc(s.short||s.name)}</div>`+rs.slice(1,4).map(rowHtml).join('');
   }
   $('homeList').innerHTML=h;
 }
@@ -301,44 +300,44 @@ function renderArchive(){
   chips($('archChips'),archSeries,s=>{archSeries=s;renderArchive()});
   $('archChips').hidden=DATA.series.length<2;
   const rs=DATA.reports.filter(r=>!archSeries||r.series===archSeries);
-  if(!rs.length){$('archList').innerHTML='<div class="empty"><b>الأرشيف فاضي</b>التقارير بتتجمّع هون أسبوع ورا أسبوع.</div>';return}
+  if(!rs.length){$('archList').innerHTML='<div class="empty"><b>Arşiv boş</b>Raporlar hafta hafta burada birikecek.</div>';return}
   let h='',last='';
   for(const r of rs){
-    const d=new Date(r.weekEnd||r.published);const m=isNaN(d)?'':d.toLocaleDateString('ar',{month:'long',year:'numeric'});
+    const d=new Date(r.weekEnd||r.published);const m=isNaN(d)?'':d.toLocaleDateString('tr',{month:'long',year:'numeric'});
     if(m!==last){h+=`<div class="sec-h">${esc(m)}</div>`;last=m}
     h+=rowHtml(r);
   }
   $('archList').innerHTML=h;
 }
-function starBtn(k,on){return `<button class="star" data-k="${esc(k)}" aria-pressed="${on}" aria-label="${on?'شيل من المفضلة':'حط بالمفضلة'}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>`}
+function starBtn(k,on){return `<button class="star" data-k="${esc(k)}" aria-pressed="${on}" aria-label="${on?'Favorilerden çıkar':'Favorilere ekle'}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>`}
 function itemHtml(r,si,ii,it,mark){
   const k=itemKey(r,si,ii),u=safeUrl(it.url),hi=t=>mark?mark(esc(t)):esc(t);
   return `<div class="item" id="i-${si}-${ii}">
     <h4><span>${hi(it.title)}</span>${starBtn(k,!!favs[k])}</h4>
     ${it.summary?`<p>${hi(it.summary)}</p>`:''}
-    ${it.relevance?`<div class="rel"><b>شو بيعني عملياً:</b> ${hi(it.relevance)}</div>`:''}
-    <div class="meta">${it.evidence?`<span class="ev ${evClass(it.evidence)}">الدليل: ${esc(it.evidence)}</span>`:''}${it.update?'<span class="upd">تحديث</span>':''}${it.date?`<span>${esc(fmtD(it.date))}</span>`:''}${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(it.source||'المصدر')}</a>`:it.source?`<span>${esc(it.source)}</span>`:''}</div>
+    ${it.relevance?`<div class="rel"><b>Pratikte ne anlama geliyor:</b> ${hi(it.relevance)}</div>`:''}
+    <div class="meta">${it.evidence?`<span class="ev ${evClass(it.evidence)}">Kanıt: ${esc(it.evidence)}</span>`:''}${it.update?'<span class="upd">Güncelleme</span>':''}${it.date?`<span>${esc(fmtD(it.date))}</span>`:''}${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(it.source||'Kaynak')}</a>`:it.source?`<span>${esc(it.source)}</span>`:''}</div>
   </div>`;
 }
 function renderReader(id,focus){
   const r=DATA.reports.find(x=>x.id===id);
-  if(!r){$('reader').innerHTML='<div class="empty"><b>ما لقيت هالتقرير</b><a href="#home">ارجع للرئيسية</a></div>';return}
+  if(!r){$('reader').innerHTML='<div class="empty"><b>Bu rapor bulunamadı</b><a href="#home">Ana sayfaya dön</a></div>';return}
   const s=seriesOf(r.series),c=color(s),same=DATA.reports.filter(x=>x.series===r.series),i=same.indexOf(r);
   $('htitle').firstChild.textContent=s.short||s.name;
   let h=`<div class="rhead" style="${c?'--c:'+c:''}"><span class="sname"><i></i>${esc(s.name)}</span><h2${la(r)}>${esc(r.title||week(r))}</h2><div class="wk">${esc(week(r))}</div></div>`;
-  h+=`<div class="tools">${navigator.share?'<button id="shareR">شارك</button>':''}<button id="expAll">افتح كل الأقسام</button>${safeUrl(r.docUrl)?`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="${esc(safeUrl(r.docUrl))}" target="_blank" rel="noopener">النسخة الكاملة</a>`:''}</div>`;
+  h+=`<div class="tools">${navigator.share?'<button id="shareR">Paylaş</button>':''}<button id="expAll">Tüm bölümleri aç</button>${safeUrl(r.docUrl)?`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="${esc(safeUrl(r.docUrl))}" target="_blank" rel="noopener">Tam sürüm</a>`:''}</div>`;
   const hl=r.highlights||[];
-  if(hl.length)h+=`<div class="box" style="${c?'--c:'+c:''}"><h3>أبرز ${hl.length===3?'3 نقاط':'النقاط'} هالأسبوع</h3><ol class="hl" style="padding:0"${la(r)}>${hl.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
+  if(hl.length)h+=`<div class="box" style="${c?'--c:'+c:''}"><h3>Bu haftanın öne çıkan ${hl.length===3?'3 noktası':'noktaları'}</h3><ol class="hl" style="padding:0"${la(r)}>${hl.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
   let opened=false;
   (r.sections||[]).forEach((sec,si)=>{
     const its=sec.items||[];
     const open=focus?focus.si===si:(!opened&&its.length>0);if(open)opened=true;
-    h+=`<details class="sec${its.length?'':' none'}"${open?' open':''}${la(r)}><summary>${esc(sec.title)}<span class="n">${its.length?its.length:'لا جديد'}</span></summary>${its.length?its.map((it,ii)=>itemHtml(r,si,ii,it)).join(''):`<div class="item" style="color:var(--mut)">${esc(sec.note||'لا جديد هذا الأسبوع')}</div>`}</details>`;
+    h+=`<details class="sec${its.length?'':' none'}"${open?' open':''}${la(r)}><summary>${esc(sec.title)}<span class="n">${its.length?its.length:'Yeni yok'}</span></summary>${its.length?its.map((it,ii)=>itemHtml(r,si,ii,it)).join(''):`<div class="item" style="color:var(--mut)">${esc(sec.note||'Bu hafta yeni bir gelişme yok')}</div>`}</details>`;
   });
-  h+=`<p class="disc"${la(r)}>${esc(r.note||'هذا التقرير للمعلومات فقط وليس نصيحة طبية.')}</p>`;
-  h+=`<div class="rnav"><button ${i<same.length-1?`data-r="${esc(same[i+1].id)}"`:'disabled'}>→ الأقدم</button><button ${i>0?`data-r="${esc(same[i-1].id)}"`:'disabled'}>الأحدث ←</button></div>`;
+  h+=`<p class="disc"${la(r)}>${esc(r.note||'Bu rapor yalnızca bilgilendirme amaçlıdır, tıbbi tavsiye değildir.')}</p>`;
+  h+=`<div class="rnav"><button ${i<same.length-1?`data-r="${esc(same[i+1].id)}"`:'disabled'}>← Daha eski</button><button ${i>0?`data-r="${esc(same[i-1].id)}"`:'disabled'}>Daha yeni →</button></div>`;
   $('reader').innerHTML=h;
-  $('expAll').onclick=()=>{const all=[...document.querySelectorAll('details.sec')],o=all.every(d=>d.open);all.forEach(d=>d.open=!o);$('expAll').textContent=o?'افتح كل الأقسام':'سكّر كل الأقسام'};
+  $('expAll').onclick=()=>{const all=[...document.querySelectorAll('details.sec')],o=all.every(d=>d.open);all.forEach(d=>d.open=!o);$('expAll').textContent=o?'Tüm bölümleri aç':'Tüm bölümleri kapat'};
   if($('shareR'))$('shareR').onclick=()=>navigator.share({title:r.title||s.name,text:(hl[0]||''),url:location.href}).catch(()=>{});
   if(!seen.has(r.id)){seen.add(r.id);saveSeen()}
   if(focus){const el=$('i-'+focus.si+'-'+focus.ii);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),50)}else scrollTo(0,0);
@@ -352,16 +351,16 @@ document.addEventListener('click',e=>{
 });
 function renderFav(){
   const ks=Object.keys(favs).sort((a,b)=>favs[b].at-favs[a].at);
-  if(!ks.length){$('favList').innerHTML='<div class="empty"><b>ما في شي بالمفضلة</b>اكبس النجمة جنب أي معلومة بالتقرير مشان تحفظها هون.</div>';return}
+  if(!ks.length){$('favList').innerHTML='<div class="empty"><b>Favorilerde bir şey yok</b>Bir bilgiyi burada saklamak için rapordaki yanındaki yıldıza dokunun.</div>';return}
   $('favList').innerHTML=ks.map(k=>{const f=favs[k],s=seriesOf(f.series),c=color(s);
-    return `<div class="box" style="padding:0;overflow:hidden;${c?'--c:'+c:''}"><div class="top" style="padding:12px 18px 0;display:flex;gap:8px;flex-wrap:wrap"><span class="sname"><i></i>${esc(s.short||s.name)}</span><span class="wk">${esc(f.week)}</span></div>${itemHtml({id:f.rid},f.si,f.ii,f.it).replace('class="item"','class="item" style="border:0"')}<button class="go" style="margin:0" data-goto="${esc(k)}">افتح بالتقرير<span aria-hidden="true">←</span></button></div>`}).join('');
+    return `<div class="box" style="padding:0;overflow:hidden;${c?'--c:'+c:''}"><div class="top" style="padding:12px 18px 0;display:flex;gap:8px;flex-wrap:wrap"><span class="sname"><i></i>${esc(s.short||s.name)}</span><span class="wk">${esc(f.week)}</span></div>${itemHtml({id:f.rid},f.si,f.ii,f.it).replace('class="item"','class="item" style="border:0"')}<button class="go" style="margin:0" data-goto="${esc(k)}">Raporda aç<span aria-hidden="true">→</span></button></div>`}).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(!b)return;const f=favs[b.dataset.goto];if(f)location.hash='r-'+f.rid+'~'+f.si+'-'+f.ii});
 
 let sq='';
 function renderSearch(){
   const q=$('q').value.trim();sq=q;
-  if(q.length<2){$('sres').innerHTML='<div class="empty">اكتب كلمتين أو أكتر. البحث بيشمل كل التقارير والأقسام.</div>';return}
+  if(q.length<2){$('sres').innerHTML='<div class="empty">En az iki harf yazın. Arama tüm raporları ve bölümleri kapsar.</div>';return}
   const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
   const re=new RegExp('('+terms.map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
   const mark=h=>h.replace(re,'<mark>$1</mark>');
@@ -371,16 +370,16 @@ function renderSearch(){
     if(terms.every(x=>t.includes(x)))out.push({r,si,ii,it,sec});
   }));
   const rhit=DATA.reports.filter(r=>{const t=[r.title,...(r.highlights||[])].join(' ').toLowerCase();return terms.every(x=>t.includes(x))});
-  if(!out.length&&!rhit.length){$('sres').innerHTML=`<div class="empty"><b>ما لقيت شي</b>جرّب كلمة تانية، أو بالإنجليزي.</div>`;return}
-  $('sres').innerHTML=(rhit.length?`<div class="sec-h">تقارير</div>`+rhit.map(rowHtml).join(''):'')+(out.length?`<div class="sec-h">${out.length} معلومة</div>`:'')+out.slice(0,80).map(o=>{const s=seriesOf(o.r.series),c=color(s);
-    return `<div class="box" style="padding:0;overflow:hidden;${c?'--c:'+c:''}"><div style="padding:12px 18px 0;display:flex;gap:8px;flex-wrap:wrap"><span class="sname"><i></i>${esc(s.short||s.name)}</span><span class="wk">${esc(week(o.r))} · ${esc(o.sec.title)}</span></div>${itemHtml(o.r,o.si,o.ii,o.it,mark).replace('class="item"','class="item" style="border:0"')}<button class="go" style="margin:0" data-hash="r-${esc(o.r.id)}~${o.si}-${o.ii}">افتح بالتقرير<span aria-hidden="true">←</span></button></div>`}).join('');
+  if(!out.length&&!rhit.length){$('sres').innerHTML=`<div class="empty"><b>Sonuç bulunamadı</b>Başka bir kelime deneyin ya da İngilizce yazın.</div>`;return}
+  $('sres').innerHTML=(rhit.length?`<div class="sec-h">Raporlar</div>`+rhit.map(rowHtml).join(''):'')+(out.length?`<div class="sec-h">${out.length} bilgi</div>`:'')+out.slice(0,80).map(o=>{const s=seriesOf(o.r.series),c=color(s);
+    return `<div class="box" style="padding:0;overflow:hidden;${c?'--c:'+c:''}"><div style="padding:12px 18px 0;display:flex;gap:8px;flex-wrap:wrap"><span class="sname"><i></i>${esc(s.short||s.name)}</span><span class="wk">${esc(week(o.r))} · ${esc(o.sec.title)}</span></div>${itemHtml(o.r,o.si,o.ii,o.it,mark).replace('class="item"','class="item" style="border:0"')}<button class="go" style="margin:0" data-hash="r-${esc(o.r.id)}~${o.si}-${o.ii}">Raporda aç<span aria-hidden="true">→</span></button></div>`}).join('');
 }
 let st;$('q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(renderSearch,180)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hash]');if(b)location.hash=b.dataset.hash});
 
 /* ---------- router ---------- */
 let view='home';
-const titles={home:'تقاريري',archive:'الأرشيف',search:'بحث',fav:'المفضلة'};
+const titles={home:'Raporlarım',archive:'Arşiv',search:'Ara',fav:'Favoriler'};
 function route(){
   const h=location.hash.slice(1)||'home';
   let v=h,id=null,focus=null;
@@ -408,29 +407,29 @@ async function dec(enc,key){const k=await crypto.subtle.importKey('raw',key,'AES
 function setData(d){
   DATA={series:Array.isArray(d.series)?d.series:[],reports:Array.isArray(d.reports)?d.reports:[],updated:d.updated};
   const up=d.updated?new Date(d.updated):null;
-  $('hsub').textContent=DATA.reports.length?(DATA.reports.length+' تقرير'+(up&&!isNaN(up)?' · آخر تحديث '+up.toLocaleDateString('ar',{day:'numeric',month:'long'}):'')):'ما في تقارير لسا';
+  $('hsub').textContent=DATA.reports.length?(DATA.reports.length+' rapor'+(up&&!isNaN(up)?' · son güncelleme '+up.toLocaleDateString('tr',{day:'numeric',month:'long'}):'')):'Henüz rapor yok';
   $('lock').classList.remove('on');
   route();
 }
 async function load(manual){
-  if(manual){$('hsub').textContent='عم حدّث…'}
+  if(manual){$('hsub').textContent='Yenileniyor…'}
   let raw;
   try{const res=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw 0;raw=await res.json()}
-  catch(e){$('hsub').textContent='ما في اتصال، وما في نسخة محفوظة.';if(DATA.reports.length)$('hsub').textContent='ما في نت · عم تقرأ النسخة المحفوظة';return}
+  catch(e){$('hsub').textContent='Bağlantı yok ve kayıtlı kopya da yok.';if(DATA.reports.length)$('hsub').textContent='İnternet yok · kayıtlı kopyayı okuyorsunuz';return}
   if(raw&&raw.ct){
     ENC=raw;$('forget').hidden=false;
     const k=ls.get('key',null);
     if(k&&ls.get('keySalt')===raw.salt){try{setData(await dec(raw,b64d(k)));return}catch(e){}}
-    $('lkErr').textContent=ls.get('keySalt')&&ls.get('keySalt')!==raw.salt?'كلمة السر تغيّرت. اكتب الجديدة.':'';
+    $('lkErr').textContent=ls.get('keySalt')&&ls.get('keySalt')!==raw.salt?'Şifre değişti. Yeni şifreyi yazın.':'';
     for(const s of document.querySelectorAll('.view'))s.classList.remove('on');
-    $('lock').classList.add('on');$('hsub').textContent='مقفول';return;
+    $('lock').classList.add('on');$('hsub').textContent='Kilitli';return;
   }
   ENC=null;$('forget').hidden=true;setData(raw||{});
 }
 $('lock').addEventListener('submit',async e=>{
-  e.preventDefault();if(!ENC)return;$('lkErr').textContent='عم افتح…';
+  e.preventDefault();if(!ENC)return;$('lkErr').textContent='Açılıyor…';
   try{const key=await derive($('lkPw').value,ENC.salt,ENC.iter);const d=await dec(ENC,key);ls.set('key',b64e(key));ls.set('keySalt',ENC.salt);$('lkPw').value='';$('lkErr').textContent='';setData(d)}
-  catch(err){$('lkErr').textContent='كلمة السر غلط، جرّب كمان مرة.';$('lkPw').select()}
+  catch(err){$('lkErr').textContent='Şifre yanlış, tekrar deneyin.';$('lkPw').select()}
 });
 $('refresh').onclick=()=>load(true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
