@@ -1,6 +1,6 @@
 /* Weekly reports app: opens fast and works offline. Network first, so a new
    report shows as soon as you're online; the last copy is kept for offline. */
-const CACHE = 'reports-v1';
+const CACHE = 'reports-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

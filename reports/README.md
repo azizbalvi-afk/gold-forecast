@@ -1,4 +1,4 @@
-# تقاريري: weekly reports app
+# Raporlarım (formerly تقاريري): weekly reports app
 
 A phone web app (PWA) under `/reports/` that shows the user's weekly research reports.
 Live at `https://azizbalvi-afk.github.io/gold-forecast/reports/`.
@@ -15,33 +15,33 @@ The reports are stored in the database of the user's private Claude page
 ## How a weekly task adds its report
 
 1. If its series doesn't exist yet, write `series/<seriesId>`:
-   `{"id","name","short","desc","color":"#rrggbb","day":"كل اتنين","order":N}`
+   `{"id","name","short","desc","color":"#rrggbb","day":"Her pazartesi","order":N}`
 2. Write the report as `reports/<seriesId>-<YYYY-MM-DD>` (week end date, Istanbul) with `db_write_files` (op `set`):
 
 ```json
 {
   "id": "transplant-2026-12-21",
   "series": "transplant",
-  "title": "Short headline for the week, in Arabic",
+  "title": "Short headline for the week, in Turkish",
   "weekStart": "2026-12-14",
   "weekEnd": "2026-12-21",
   "published": "2026-12-21T01:50:00Z",
   "highlights": ["takeaway 1", "takeaway 2", "takeaway 3"],
   "sections": [
     {"title": "Section title", "items": [
-      {"title": "", "summary": "", "evidence": "قوي|متوسط|ضعيف|ادعاء فقط",
+      {"title": "", "summary": "", "evidence": "Güçlü|Orta|Zayıf|Sadece iddia",
        "relevance": "", "url": "https://...", "source": "Journal / site", "date": "YYYY-MM-DD", "update": false}
     ]},
     {"title": "Empty section", "items": []}
   ],
-  "note": "هذا التقرير للمعلومات فقط وليس نصيحة طبية.",
+  "note": "Bu rapor yalnızca bilgilendirme amaçlıdır, tıbbi tavsiye değildir.",
   "docUrl": "https://docs.google.com/... (optional, full version)"
 }
 ```
 
-Optional `"lang"`: a report written in a left-to-right language sets `"lang": "tr"` (or `en`, `de`, `fr`).
-The app keeps its Arabic interface but shows that report's text left to right. Turkish evidence
-ratings are `Güçlü` / `Orta` / `Zayıf` / `Sadece iddia`; an empty section can carry `"note"` for the "nothing new" text.
+The app interface is in Turkish, and reports are written in Turkish: evidence ratings are
+`Güçlü` / `Orta` / `Zayıf` / `Sadece iddia`, and an empty section can carry `"note"` (e.g. "Bu hafta yeni bir gelişme yok").
+Series documents (`name`, `short`, `desc`, `day`) are in Turkish too. Optional `"lang": "ar"` shows one report's text right to left.
 
 3. Publish:
    - `db_list` collection `series` with `as_file: true` → file A
